@@ -7,7 +7,7 @@ import Proposal from "@/components/sections/agreements/Proposal";
 import TitleAgreementsPage from "@/components/sections/agreements/TitleAgreementsPage";
 
 import HeroAgreementsPage from "@/components/sections/hero/HeroAgreementsPage";
-import { BaseURL } from "@/constants/BaseUrl";
+import { fetchContacts } from "@/services/contactsService";
 import law from "@/data/law.json";
 import { getTranslations } from "next-intl/server";
 import { pageAlternates } from "@/utils/seo";
@@ -24,16 +24,6 @@ export async function generateMetadata({ params: { locale } }) {
       url: `/${locale}/kolektyvnyy-dohovir`,
     },
   };
-}
-
-async function fetchContacts() {
-  const res = await fetch(`${BaseURL}contacts`, { method: "GET", cache: "no-store" });
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch contacts");
-  }
-
-  return res.json();
 }
 
 export default async function CollectiveAgreementPage({ params }) {

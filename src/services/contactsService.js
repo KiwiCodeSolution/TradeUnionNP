@@ -27,16 +27,3 @@ export const updateContacts = async (updateData, token) => {
     }
   }
 };
-
-export const getContacts = async () => {
-  try {
-    const res = await axios.get(`${BaseURL}contacts`);
-
-    return res;
-  } catch (error) {
-    if (error.response && error.response.data) {
-      console.error("Сталася помилка при оновленні контактів.", error);
-      throw error.response.data;
-    }
-  }
-};

@@ -7,6 +7,7 @@ import StepsTwoAndThree from "@/components/sections/join/StepsTwoAndThree";
 import StepSeven from "@/components/sections/join/StepSeven";
 import ManagersActions from "@/components/sections/join/ManagersActions";
 import NewsSectionHomePage from "@/components/sections/news/NewsSectionHomePage";
+import { getHomeNews } from "@/services/newsCards";
 import { pageAlternates } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
@@ -23,7 +24,9 @@ export async function generateMetadata({ params: { locale } }) {
   };
 }
 
-export default function HowToJoinLayout({ params }) {
+export default async function HowToJoinLayout({ params }) {
+  const news = await getHomeNews(params.locale);
+
   return (
     <main className="w-full pb-[111px]">
       <HeroJoinPage />
@@ -33,7 +36,7 @@ export default function HowToJoinLayout({ params }) {
       <StepsFiveAndSix />
       <StepSeven />
       <ManagersActions />
-      <NewsSectionHomePage locale={params.locale} page={"join"} />
+      <NewsSectionHomePage locale={params.locale} page={"join"} items={news} />
     </main>
   );
 }

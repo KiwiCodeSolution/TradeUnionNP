@@ -16,6 +16,7 @@ module.exports = {
       colors: {
         main: "#222222",
         grey: "#666666",
+        // перекриває стокову палітру: red-500 тощо НЕ існують; відтінки — red/40, red/80
         red: "#ED1C24",
         bgBlack: "#333333",
         bgGrey: "#EEEEEE",

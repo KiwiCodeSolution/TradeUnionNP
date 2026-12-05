@@ -5,7 +5,7 @@ import Wrapper from "@/components/Wrapper";
 import FilterNews from "./FilterNews";
 import Title from "@/components/Title";
 
-const NewsSectionHomePage = ({ locale, page }) => {
+const NewsSectionHomePage = ({ locale, page, items }) => {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -35,7 +35,7 @@ const NewsSectionHomePage = ({ locale, page }) => {
         {page !== "join" && (
           <div className="absolute bottom-0 h-64 left-0 right-0 z-[5] bg-gradient-to-t from-bgGrey to-white" />
         )}
-        <FilterNews locale={locale} />
+        <FilterNews locale={locale} items={items} />
       </Wrapper>
       {page !== "join" && (
         <div className="absolute bottom-0 h-64 left-0 right-0 z-0 bg-gradient-to-t from-bgGrey to-white" />

@@ -1,17 +1,7 @@
 import AdminBaseSection from "@/components/sections/admin/AdminBaseSection";
 import TitleAdmin from "@/components/sections/admin/TitleAdmin";
 import AdminContactsForm from "@/components/sections/contacts/AdminContactsForm";
-import { BaseURL } from "@/constants/BaseUrl";
-
-async function fetchContacts() {
-  const res = await fetch(`${BaseURL}contacts`, { method: "GET", cache: "no-store" });
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch contacts");
-  }
-
-  return res.json();
-}
+import { fetchContacts } from "@/services/contactsService";
 
 export default async function AdminContactsPage() {
   const contacts = await fetchContacts();

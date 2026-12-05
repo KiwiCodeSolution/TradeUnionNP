@@ -4,7 +4,7 @@ import StatutoryDocuments from "@/components/sections/about/StatutoryDocuments";
 import VideoSection from "@/components/sections/about/VideoSection";
 import HeroAboutPage from "@/components/sections/hero/HeroAboutPage";
 import { getTranslations } from "next-intl/server";
-import { fetchNews } from "@/services/newsService";
+import { getNewsCards } from "@/services/newsCards";
 import BlogSection from "@/components/sections/blog/BlogSection";
 import { pageAlternates } from "@/utils/seo";
 
@@ -23,11 +23,9 @@ export async function generateMetadata({ params: { locale } }) {
 }
 
 export default async function AboutUsPage({ params }) {
-  const allNews = await fetchNews();
-  const blogItems = allNews
-    .filter(n => n.sections.includes("Інтерв`ю"))
-    .sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate))
-    .slice(0, 3);
+  // новини вже від нових до старих; бек недоступний — сторінка без блоку інтерв'ю
+  const allNews = await getNewsCards().catch(() => []);
+  const blogItems = allNews.filter(n => n.sections.includes("Інтерв`ю")).slice(0, 3);
 
   return (
     <main className="w-full">

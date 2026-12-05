@@ -10,7 +10,7 @@ import { roboto } from "./fonts";
 import "./globals.css";
 
 import ButtonsWrapper from "@/components/ButtonsWrapper";
-import { BaseURL } from "@/constants/BaseUrl";
+import { fetchContacts } from "@/services/contactsService";
 import { SITE_URL } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
@@ -29,16 +29,6 @@ export async function generateMetadata({ params: { locale } }) {
       icon: "/favicon.ico",
     },
   };
-}
-
-async function fetchContacts() {
-  const res = await fetch(`${BaseURL}contacts`, { method: "GET", cache: "no-store" });
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch contacts");
-  }
-
-  return res.json();
 }
 
 export default async function RootLayout({ children, params: { locale } }) {

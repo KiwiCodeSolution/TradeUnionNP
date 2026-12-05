@@ -7,11 +7,13 @@ import { extractFirstImage } from "@/utils/extractFirstImage";
 
 const BlogItem = ({ item, locale, part }) => {
   const filteredSrc = item.previewImg === 'src="/preview/qwerty.jpeg"';
-  const imageItemLink = extractFirstImage(item.content);
+  // картка новини (services/newsCards) приходить без тексту, з готовою обкладинкою
   const currentImage =
-    (item.previewImg && !filteredSrc && `${BaseURLImage}${item.previewImg}`) ||
-    imageItemLink ||
-    NoImage;
+    "cover" in item
+      ? item.cover || NoImage
+      : (item.previewImg && !filteredSrc && `${BaseURLImage}${item.previewImg}`) ||
+        extractFirstImage(item.content) ||
+        NoImage;
 
   const getMonthName = monthNumber => {
     const months = [

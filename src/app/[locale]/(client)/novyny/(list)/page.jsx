@@ -1,7 +1,7 @@
 import NewsPathHero from "@/components/sections/news/NewsPathHero";
 import NewsComponent from "@/components/sections/news/NewsComponent";
 import { getTranslations } from "next-intl/server";
-import { fetchNews } from "@/services/newsService";
+import { getNewsCards } from "@/services/newsCards";
 import { pageAlternates } from "@/utils/seo";
 
 // Генерація метаданих для сторінки
@@ -20,7 +20,8 @@ export async function generateMetadata({ params: { locale } }) {
 }
 
 export default async function NewsPage({ params: { locale } }) {
-  const allNews = await fetchNews();
+  // бек недоступний і кешу немає — показуємо текст «Новини відсутні, або виникла помилка»
+  const allNews = await getNewsCards().catch(() => []);
 
   const sorryText =
     locale === "uk"
