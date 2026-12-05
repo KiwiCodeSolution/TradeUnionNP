@@ -3,7 +3,7 @@ import BlogItem from "../blog/BlogItem";
 const PhotoReportList = ({ items, locale }) => {
   if (!Array.isArray(items) || items.length === 0) {
     return (
-      <p className="text-center text-red-500">
+      <p className="text-center text-red">
         Вибачте, при запиті сталася помилка, інформацію не отримано.
       </p>
     );
