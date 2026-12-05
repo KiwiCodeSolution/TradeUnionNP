@@ -8,26 +8,35 @@ import { Link } from "@/navigation";
 import { extractFirstImage } from "@/utils/extractFirstImage";
 import { BaseURLImage } from "@/constants/BaseUrl";
 
+// Дата в київському часі — однаково на сервері (UTC) і в браузері, без розбіжності при гідрації.
+const kyivDateParts = value => {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Kyiv",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(new Date(value));
+  const get = type => Number(parts.find(p => p.type === type)?.value);
+  return { year: get("year"), month: get("month") - 1, day: get("day") };
+};
+
 const NewsItem = ({ item, section, onToggleArchive, onDelete, part, locale }) => {
-  const [imageSrc, setImageSrc] = useState(NoImage);
   const hasCover = "cover" in item; // картка з services/newsCards: без тексту, обкладинка готова
   const imageItemLink = hasCover ? item.cover : extractFirstImage(item.content);
   const filteredSrc = item.previewImg === 'src="/preview/qwerty.jpeg"';
+  const initialSrc =
+    (!hasCover && item.previewImg && !filteredSrc && `${BaseURLImage}${item.previewImg}`) ||
+    imageItemLink ||
+    NoImage;
+  const [imageSrc, setImageSrc] = useState(initialSrc);
+
+  // адмінка оновлює item після редагування — тримаємо картинку в синхроні
   useEffect(() => {
-    const newSrc =
-      (!hasCover && item.previewImg && !filteredSrc && `${BaseURLImage}${item.previewImg}`) ||
-      (imageItemLink && imageItemLink) ||
-      NoImage;
-    setImageSrc(newSrc);
-  }, [item.previewImg, imageItemLink]);
+    setImageSrc(initialSrc);
+  }, [initialSrc]);
 
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  if (!isClient) return null;
+  const hasDate = item.publishDate && !Number.isNaN(Date.parse(item.publishDate));
+  const date = hasDate ? kyivDateParts(item.publishDate) : null;
 
   const getMonthName = monthNumber => {
     const months = [
@@ -56,11 +65,11 @@ const NewsItem = ({ item, section, onToggleArchive, onDelete, part, locale }) =>
     >
       <div className="w-12 h-full flex flex-col gap-y-10">
         <div className="flex flex-col">
-          <p className="text-[15px] text-center">{new Date(item.publishDate).getFullYear()}</p>
+          <p className="text-[15px] text-center">{date?.year}</p>
           <p className="text-[15px] text-center border-grey border-y-[2px] py">
-            {getMonthName(new Date(item.publishDate).getMonth())}
+            {date && getMonthName(date.month)}
           </p>
-          <p className="text-[15px] text-center">{new Date(item.publishDate).getDate()}</p>
+          <p className="text-[15px] text-center">{date?.day}</p>
         </div>
         {/* кнопки керування записом: редагування, архівування, видалення */}
         {section === "admin" && (
