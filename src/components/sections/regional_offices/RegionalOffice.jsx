@@ -2,7 +2,7 @@
 import RedDot from "@/components/UI/RedDot";
 import Users from "@/images/icon-users.svg";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import LinkButton from "@/components/UI/buttons/LinkButton";
 import ShowButton from "@/components/UI/buttons/ShowButton";
@@ -17,23 +17,11 @@ const RegionalOffice = ({ item, locale, section, source }) => {
   const [isShowAdmissionAddress, setIsShowAdmissionAddress] = useState(false);
   const [isShowApplicationAddress, setIsShowApplicationAddress] = useState(false);
   const [isShowCommittee, setIsShowCommittee] = useState(false);
-  const [imageSrc, setImageSrc] = useState(NoPhoto);
-  const [avatarSrc, setAvatarSrc] = useState(NoPhoto);
 
-  useEffect(() => {
-    const newSrcImage = (item.image && `${BaseURLImage}${item.image}`) || NoPhoto;
-    setImageSrc(newSrcImage);
-    const newSrcAvatar = (item.avatar && `${BaseURLImage}${item.avatar}`) || NoPhoto;
-    setAvatarSrc(newSrcAvatar);
-  }, [item.image, item.avatar]);
-
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  if (!isClient) return null;
+  const imageSrc = (item.image && `${BaseURLImage}${item.image}`) || NoPhoto;
+  const avatarSrc = (item.avatar && `${BaseURLImage}${item.avatar}`) || NoPhoto;
+  // на сторінці ППО (source="search") назва — головний заголовок сторінки
+  const TitleTag = source === "search" ? "h1" : "h2";
 
   const pattern = item.region.split(" ")[0].slice(0, -1);
   const isHidden = item.is_active === false && section === "admin";
@@ -83,7 +71,9 @@ const RegionalOffice = ({ item, locale, section, source }) => {
 
         <div className="w-full h-full absolute top-0 left-0 p-12 flex flex-col justify-end">
           <div className="flex flex-col gap-y-1">
-            <h2 className="text-2xl font-bold leading-[1.3] text-white">{item.region}</h2>
+            <TitleTag className="text-2xl font-bold leading-[1.3] text-white">
+              {item.region}
+            </TitleTag>
             {/* <p className="flex gap-x-4 items-center text-[15px] text-white opacity-75">
               <Image
                 src={Users}

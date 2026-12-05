@@ -48,8 +48,7 @@ export default async function RegionalCellsBySlugPage({ params: { slug } }) {
       {isPreview && <PreviewBanner />}
       <BaseSection style={"h-full"}>
         <Wrapper styles={"py-10"}>
-          {/* картка рендериться лише в браузері — h1 віддаємо з сервера; видима назва є в картці */}
-          <h1 className="sr-only">{office.region}</h1>
+          {/* h1 — назва ППО в картці */}
           <RegionalOffice item={office} source={"search"} />
         </Wrapper>
       </BaseSection>
