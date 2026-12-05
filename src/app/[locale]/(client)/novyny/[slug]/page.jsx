@@ -1,34 +1,51 @@
 import NewsPageComponent from "@/components/sections/news/NewsPageComponent";
 import { BaseURL } from "@/constants/BaseUrl";
+import { PREVIEW_ROBOTS, PreviewBanner, previewOrNotFound } from "@/utils/adminPreview";
+import { metaDescription } from "@/utils/seo";
+import { notFound } from "next/navigation";
 
-// Функція для отримання новини із серверу
-async function fetchNewsBySlug(slug) {
-  const response = await fetch(`${BaseURL}news/${slug}`, { method: "GET", cache: "no-store" });
+// Новина за slug; бек відповідає 404, якщо її немає → сторінка 404.
+// Next запам'ятовує однаковий fetch у межах запиту, тож generateMetadata і сторінка ходять на бек один раз.
+// Чернетку чи архів (як і в списку новин — лише published) бачить тільки адмін: isPreview = true.
+async function getNews(slug) {
+  const response = await fetch(`${BaseURL}news/${encodeURIComponent(slug)}`, {
+    method: "GET",
+    cache: "no-store",
+  });
+  if (response.status === 404) notFound();
+  if (!response.ok) throw new Error(`Failed to fetch news ${slug}: ${response.status}`);
+
   const news = await response.json();
+  const isPreview = await previewOrNotFound(news.status === "published");
 
-  return news;
+  return { news, isPreview };
 }
 
-// Функція для генерації метаданих
+// notFound() тут спрацьовує до стримінгу (loading.jsx), тому відповідь — справжній 404.
 export async function generateMetadata({ params: { slug } }) {
-  const news = await fetchNewsBySlug(slug);
-  const metaTags = news.metaTags.length < 2 ? [...news.metaTags, " "] : news.metaTags;
+  const { news, isPreview } = await getNews(slug);
+  const metaTags = news.metaTags ?? [];
+  // у кількох старих новин анонс порожній або «...» — тоді теги
+  const preview = metaDescription(news.previewText);
+  const description = preview.length >= 20 ? preview : metaTags.join(", ") || news.title;
 
   return {
     title: news.title,
-    description: metaTags.join(", "),
+    description,
     keywords: metaTags.join(", "),
+    ...(isPreview && { robots: PREVIEW_ROBOTS }),
     // текст новин лише українською — /en-версія вказує на /uk
     alternates: { canonical: `/uk/novyny/${slug}` },
-    openGraph: { title: news.title, url: `/uk/novyny/${slug}` },
+    openGraph: { title: news.title, description, url: `/uk/novyny/${slug}` },
   };
 }
 
 export default async function NewsPageBySlug({ params: { slug } }) {
-  const news = await fetchNewsBySlug(slug);
+  const { news, isPreview } = await getNews(slug);
 
   return (
     <main className="w-full bg-bgGrey news-page">
+      {isPreview && <PreviewBanner />}
       <NewsPageComponent news={news} />
     </main>
   );

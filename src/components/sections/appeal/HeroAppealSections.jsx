@@ -14,7 +14,7 @@ const HeroAppealSections = () => {
         <PathPage endPath={t(`path`)} />
         <div className="w-full flex flex-col md:flex-row items-center gap-y-4 gap-x-8">
           <div className="w-full md:w-3/5 xl:w-2/5 flex flex-col gap-y-4">
-            <Title tag={"h2"} styles={"text-center md:text-left"}>
+            <Title tag="h1" look="h2" styles={"text-center md:text-left"}>
               <span className="text-red">{t(`title.0`)}</span> {t(`title.1`)}
             </Title>
             <p className="text-lg text-grey text-center md:text-left">{t(`hero_text`)}</p>

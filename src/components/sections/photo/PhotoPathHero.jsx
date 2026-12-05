@@ -9,6 +9,8 @@ const PhotoPathHero = () => {
     <BaseSection style={""}>
       <Wrapper>
         <PathPage endPath={t(`path`)} />
+        {/* видимого заголовка в макеті немає — h1 для пошуковиків і скрінрідерів */}
+        <h1 className="sr-only">{t(`path`)}</h1>
       </Wrapper>
     </BaseSection>
   );

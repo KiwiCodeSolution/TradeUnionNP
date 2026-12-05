@@ -44,12 +44,10 @@ const TemplatesList = () => {
       <Wrapper styles={"flex flex-col"}>
         <PathPage endPath={t(`path`)} />
 
-        <Title tag="h2" styles="hidden md:inline-block text-center mb-8">
-          <span className="text-red">{t(`title_templates.0`)}</span> {t(`title_templates.1`)}
-          <br /> {t(`title_templates.2`)}
-        </Title>
-        <Title tag="h2" styles="md:hidden inline-block text-center mb-8">
-          <span className="text-red">{t(`title_templates.0`)}</span> {t(`title_templates.1`)}
+        {/* один заголовок для всіх екранів: перенос рядка лише з md */}
+        <Title tag="h1" look="h2" styles="text-center mb-8">
+          <span className="text-red">{t(`title_templates.0`)}</span> {t(`title_templates.1`)}{" "}
+          <br className="hidden md:inline" />
           {t(`title_templates.2`)}
         </Title>
         <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">

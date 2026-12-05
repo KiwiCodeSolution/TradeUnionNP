@@ -18,7 +18,7 @@ const HeroFinancialAidPage = () => {
         <PathPage endPath={t(`path`)} />
         <div className="flex flex-col md:flex-row gap-x-4 pt-10">
           <div className="w-full md:w-2/5 flex flex-col gap-y-8">
-            <Title tag={"h2"}>
+            <Title tag="h1" look="h2">
               {t(`title.0`)}
               <span className="text-red"> {t(`title.1`)}</span>
             </Title>
