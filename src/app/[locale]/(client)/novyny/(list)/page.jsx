@@ -20,7 +20,8 @@ export async function generateMetadata({ params: { locale } }) {
 }
 
 export default async function NewsPage({ params: { locale } }) {
-  const allNews = await getNewsCards();
+  // бек недоступний і кешу немає — показуємо текст «Новини відсутні, або виникла помилка»
+  const allNews = await getNewsCards().catch(() => []);
 
   const sorryText =
     locale === "uk"
