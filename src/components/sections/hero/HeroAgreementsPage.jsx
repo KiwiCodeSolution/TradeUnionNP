@@ -18,7 +18,7 @@ const HeroAgreementsPage = () => {
       <Wrapper styles={""}>
         <div className="w-full flex flex-col md:flex-row items-center gap-x-10 gap-y-8 xl:gap-y-10">
           <div className="flex flex-col gap-y-8 xl:gap-y-10">
-            <Title tag="h2">
+            <Title tag="h1" look="h2">
               {t(`title.0`)}
               <span className="text-red">{t(`title.1`)}</span>
             </Title>

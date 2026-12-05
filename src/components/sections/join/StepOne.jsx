@@ -42,7 +42,7 @@ const StepOne = () => {
   return (
     <BaseSection style={"bg-bgGrey pt-10"}>
       <Wrapper>
-        <Title tag={"h1"} styles={"text-center"}>
+        <Title tag="h2" look="h1" styles={"text-center"}>
           <span className="text-red">{t(`Join.step_1_title.0`)}</span>
           {t(`Join.step_1_title.1`)}
         </Title>

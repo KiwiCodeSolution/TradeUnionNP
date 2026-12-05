@@ -10,7 +10,7 @@ const RegionalOffices = ({ items }) => {
   return (
     <BaseSection style={""}>
       <Wrapper styles={"pt-16"}>
-        <Title tag="h1" styles="text-center">
+        <Title tag="h2" look="h1" styles="text-center">
           <span className="text-red">{t(`regional_offices_title.0`)}</span>{" "}
           {t(`regional_offices_title.1`)} <br /> {t(`regional_offices_title.2`)}
         </Title>
