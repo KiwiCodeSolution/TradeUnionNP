@@ -18,6 +18,9 @@ export async function generateMetadata({ params: { slug } }) {
 
   return {
     title: `${office.region}`,
+    // дані ППО лише українською — /en-версія вказує на /uk
+    alternates: { canonical: `/uk/ppo/${slug}` },
+    openGraph: { title: `${office.region}`, url: `/uk/ppo/${slug}` },
   };
 }
 

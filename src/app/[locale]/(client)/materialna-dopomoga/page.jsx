@@ -6,6 +6,7 @@ import Importantly from "@/components/sections/financialAid/Importantly";
 import Limitation from "@/components/sections/financialAid/Limitation";
 import Template from "@/components/sections/financialAid/Template";
 import { getTranslations } from "next-intl/server";
+import { pageAlternates } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
@@ -13,16 +14,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_FinancialAid_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/uk/materialna-dopomoga",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/materialna-dopomoga"),
     openGraph: {
       title: t("Root.Metadata_FinancialAid_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/materialna-dopomoga`,
     },
   };
 }

@@ -1,5 +1,6 @@
 import UserAgreement from "@/components/sections/userAgreement/UserAgreement";
 import { getTranslations } from "next-intl/server";
+import { pageAlternates } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
@@ -7,16 +8,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_UserAgreement_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/uhoda-korystuvacha",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/uhoda-korystuvacha"),
     openGraph: {
       title: t("Root.Metadata_UserAgreement_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/uhoda-korystuvacha`,
     },
   };
 }

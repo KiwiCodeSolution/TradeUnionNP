@@ -7,6 +7,7 @@ import StepsTwoAndThree from "@/components/sections/join/StepsTwoAndThree";
 import StepSeven from "@/components/sections/join/StepSeven";
 import ManagersActions from "@/components/sections/join/ManagersActions";
 import NewsSectionHomePage from "@/components/sections/news/NewsSectionHomePage";
+import { pageAlternates } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
@@ -14,9 +15,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_Join_Page"),
     metadataBase: new URL("https://profspilka.org"),
+    alternates: pageAlternates(locale, "/yak-vstupyty"),
     openGraph: {
       title: t("Root.Metadata_Join_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/yak-vstupyty`,
     },
   };
 }

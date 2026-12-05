@@ -6,6 +6,17 @@ import HeroHomePage from "@/components/sections/hero/HeroHomePage";
 import Interview from "@/components/sections/interview/Interview";
 import NewsSectionHomePage from "@/components/sections/news/NewsSectionHomePage";
 import Values from "@/components/sections/numbers/ValuesHomepage";
+import { pageAlternates } from "@/utils/seo";
+import { getTranslations } from "next-intl/server";
+
+export async function generateMetadata({ params: { locale } }) {
+  const t = await getTranslations({ locale });
+
+  return {
+    alternates: pageAlternates(locale, ""),
+    openGraph: { title: t("Root.Metadata_Home_Page"), url: `/${locale}` },
+  };
+}
 
 export default async function ClientHome({ params }) {
   return (

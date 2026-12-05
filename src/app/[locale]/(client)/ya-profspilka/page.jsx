@@ -11,6 +11,7 @@ import Subscription from "@/components/sections/iTradeUnion/Subscription";
 import TellUs from "@/components/sections/iTradeUnion/TellUs";
 import { BaseURL } from "@/constants/BaseUrl";
 import { getTranslations } from "next-intl/server";
+import { pageAlternates } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
@@ -18,16 +19,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_TradeUnionist_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/uk/ya-profspilka",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/ya-profspilka"),
     openGraph: {
       title: t("Root.Metadata_TradeUnionist_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/ya-profspilka`,
     },
   };
 }

@@ -10,6 +10,7 @@ import HeroAgreementsPage from "@/components/sections/hero/HeroAgreementsPage";
 import { BaseURL } from "@/constants/BaseUrl";
 import law from "@/data/law.json";
 import { getTranslations } from "next-intl/server";
+import { pageAlternates } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
@@ -17,16 +18,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_CollectiveAgreement_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/uk/kolektyvnyy-dohovir",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/kolektyvnyy-dohovir"),
     openGraph: {
       title: t("Root.Metadata_CollectiveAgreement_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/kolektyvnyy-dohovir`,
     },
   };
 }

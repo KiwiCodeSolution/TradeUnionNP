@@ -17,6 +17,9 @@ export async function generateMetadata({ params: { slug } }) {
     title: report.title,
     description: report.metaTags.join(", "),
     keywords: report.metaTags.join(", "),
+    // фотозвіти лише українською — /en-версія вказує на /uk
+    alternates: { canonical: `/uk/foto/${slug}` },
+    openGraph: { title: report.title, url: `/uk/foto/${slug}` },
   };
 }
 
