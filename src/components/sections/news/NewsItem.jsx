@@ -10,11 +10,12 @@ import { BaseURLImage } from "@/constants/BaseUrl";
 
 const NewsItem = ({ item, section, onToggleArchive, onDelete, part, locale }) => {
   const [imageSrc, setImageSrc] = useState(NoImage);
-  const imageItemLink = extractFirstImage(item.content);
+  const hasCover = "cover" in item; // картка з services/newsCards: без тексту, обкладинка готова
+  const imageItemLink = hasCover ? item.cover : extractFirstImage(item.content);
   const filteredSrc = item.previewImg === 'src="/preview/qwerty.jpeg"';
   useEffect(() => {
     const newSrc =
-      (item.previewImg && !filteredSrc && `${BaseURLImage}${item.previewImg}`) ||
+      (!hasCover && item.previewImg && !filteredSrc && `${BaseURLImage}${item.previewImg}`) ||
       (imageItemLink && imageItemLink) ||
       NoImage;
     setImageSrc(newSrc);

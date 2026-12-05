@@ -1,33 +1,13 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import BlogItem from "../blog/BlogItem";
 import { NEWS_SECTIONS } from "@/constants/news_sections";
 import LinkButton from "@/components/UI/buttons/LinkButton";
-import { BaseURL } from "@/constants/BaseUrl";
 
 const BUTTONS = NEWS_SECTIONS;
 
-export default function FilterNews({ locale }) {
-  const [allNews, setAllNews] = useState([]);
-  useEffect(() => {
-    const fetchNews = async () => {
-      try {
-        const res = await fetch(`${BaseURL}news`, { method: "GET", cache: "no-store" });
-
-        if (!res.ok) {
-          throw new Error("Failed to fetch news");
-        }
-
-        const data = await res.json();
-        setAllNews(data);
-      } catch (error) {
-        console.error("Error fetching news:", error);
-      }
-    };
-
-    fetchNews();
-  }, []);
-
+// items — картки з сервера (getHomeNews): по 3 найновіші загалом і в кожному розділі
+export default function FilterNews({ locale, items: allNews = [] }) {
   const [nameButton, setNameButton] = useState("Новини");
 
   // Якщо новин немає після завантаження
