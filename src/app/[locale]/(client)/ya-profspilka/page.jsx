@@ -9,7 +9,7 @@ import Invite from "@/components/sections/iTradeUnion/Invite";
 import ReviewsITrade from "@/components/sections/iTradeUnion/ReviewsITrade";
 import Subscription from "@/components/sections/iTradeUnion/Subscription";
 import TellUs from "@/components/sections/iTradeUnion/TellUs";
-import { BaseURL } from "@/constants/BaseUrl";
+import { fetchContacts } from "@/services/contactsService";
 import { getTranslations } from "next-intl/server";
 import { pageAlternates } from "@/utils/seo";
 
@@ -25,16 +25,6 @@ export async function generateMetadata({ params: { locale } }) {
       url: `/${locale}/ya-profspilka`,
     },
   };
-}
-
-async function fetchContacts() {
-  const res = await fetch(`${BaseURL}contacts`, { method: "GET", cache: "no-store" });
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch contacts");
-  }
-
-  return res.json();
 }
 
 export default async function TradeUnionistPage({ params: { locale } }) {

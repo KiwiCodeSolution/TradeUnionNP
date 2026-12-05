@@ -5,7 +5,7 @@ import HeroAppealSections from "@/components/sections/appeal/HeroAppealSections"
 import Reviews from "@/components/sections/appeal/Reviews";
 import ContactSection from "@/components/sections/contactForm/ContactSection";
 import Cases from "@/components/sections/protection/Cases";
-import { BaseURL } from "@/constants/BaseUrl";
+import { fetchContacts } from "@/services/contactsService";
 import { getTranslations } from "next-intl/server";
 import { pageAlternates } from "@/utils/seo";
 
@@ -21,16 +21,6 @@ export async function generateMetadata({ params: { locale } }) {
       url: `/${locale}/zvernennya`,
     },
   };
-}
-
-async function fetchContacts() {
-  const res = await fetch(`${BaseURL}contacts`, { method: "GET", cache: "no-store" });
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch contacts");
-  }
-
-  return res.json();
 }
 
 export default async function AppealPage() {
