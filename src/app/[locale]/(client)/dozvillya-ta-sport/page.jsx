@@ -7,6 +7,7 @@ import RecreationProjects from "@/components/sections/recreation/RecreationProje
 import StatuteRecreationPage from "@/components/sections/recreation/StatuteRecreationPage";
 import { BaseURL } from "@/constants/BaseUrl";
 import { getTranslations } from "next-intl/server";
+import { pageAlternates } from "@/utils/seo";
 
 async function fetchReports() {
   const res = await fetch(`${BaseURL}gallerey`, { method: "GET", cache: "no-store" });
@@ -24,16 +25,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_Recreation_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/uk/dozvillya-ta-sport",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/dozvillya-ta-sport"),
     openGraph: {
       title: t("Root.Metadata_Recreation_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/dozvillya-ta-sport`,
     },
   };
 }

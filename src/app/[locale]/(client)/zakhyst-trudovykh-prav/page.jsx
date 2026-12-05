@@ -12,21 +12,16 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_Protection_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/uk/zakhyst-trudovykh-prav",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/zakhyst-trudovykh-prav"),
     openGraph: {
       title: t("Root.Metadata_Protection_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/zakhyst-trudovykh-prav`,
     },
   };
 }
 
 import data from "@/data/law_protect.json";
+import { pageAlternates } from "@/utils/seo";
 
 export default function ProtectionPage({ params }) {
   return (

@@ -18,6 +18,9 @@ export async function generateMetadata({ params: { slug } }) {
     title: news.title,
     description: metaTags.join(", "),
     keywords: metaTags.join(", "),
+    // текст новин лише українською — /en-версія вказує на /uk
+    alternates: { canonical: `/uk/novyny/${slug}` },
+    openGraph: { title: news.title, url: `/uk/novyny/${slug}` },
   };
 }
 

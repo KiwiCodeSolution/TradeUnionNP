@@ -3,6 +3,11 @@ import { Toaster } from "react-hot-toast";
 import "../(client)/globals.css";
 import { Providers } from "@/components/Providers";
 
+// адмінка й вхід — не для пошуковиків
+export const metadata = {
+  robots: { index: false, follow: false },
+};
+
 export default async function RootLayout({ children }) {
   return (
     <html className="min-h-screen">

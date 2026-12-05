@@ -7,6 +7,7 @@ import ContactSection from "@/components/sections/contactForm/ContactSection";
 import Cases from "@/components/sections/protection/Cases";
 import { BaseURL } from "@/constants/BaseUrl";
 import { getTranslations } from "next-intl/server";
+import { pageAlternates } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
@@ -14,16 +15,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_Appeal_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/uk/zvernennya",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/zvernennya"),
     openGraph: {
       title: t("Root.Metadata_Appeal_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/zvernennya`,
     },
   };
 }

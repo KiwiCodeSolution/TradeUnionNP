@@ -2,6 +2,7 @@ import RegionalOffices from "@/components/sections/regional_offices/RegionalOffi
 import TitleRegionOfficesPage from "@/components/sections/regional_offices/TitleRegionOfficesPage";
 import { BaseURL } from "@/constants/BaseUrl";
 import { getTranslations } from "next-intl/server";
+import { pageAlternates } from "@/utils/seo";
 
 async function getRegionalOfficesData() {
   try {
@@ -27,16 +28,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_RegionalCells_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/uk/ppo",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/ppo"),
     openGraph: {
       title: t("Root.Metadata_RegionalCells_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/ppo`,
     },
   };
 }

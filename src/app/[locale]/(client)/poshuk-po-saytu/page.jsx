@@ -3,6 +3,7 @@ import Title from "@/components/Title";
 import Wrapper from "@/components/Wrapper";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { pageAlternates } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
@@ -10,9 +11,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_Search_Page"),
     metadataBase: new URL("https://profspilka.org"),
+    alternates: pageAlternates(locale, "/poshuk-po-saytu"),
     openGraph: {
       title: t("Root.Metadata_Search_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/poshuk-po-saytu`,
     },
   };
 }

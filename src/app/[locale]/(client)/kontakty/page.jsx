@@ -4,6 +4,7 @@ import RegionalOffices from "@/components/sections/contacts/RegionalOffices";
 import TitleContactsPage from "@/components/sections/contacts/TitleContactsPage";
 import { BaseURL } from "@/constants/BaseUrl";
 import { getTranslations } from "next-intl/server";
+import { pageAlternates } from "@/utils/seo";
 
 async function getRegionalOfficesData() {
   const res = await fetch(`${BaseURL}ppo`, {
@@ -24,16 +25,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_Contacts_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/uk/kontakty",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/kontakty"),
     openGraph: {
       title: t("Root.Metadata_Contacts_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/kontakty`,
     },
   };
 }

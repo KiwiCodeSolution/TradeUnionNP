@@ -6,6 +6,7 @@ import HeroAboutPage from "@/components/sections/hero/HeroAboutPage";
 import { getTranslations } from "next-intl/server";
 import { fetchNews } from "@/services/newsService";
 import BlogSection from "@/components/sections/blog/BlogSection";
+import { pageAlternates } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
@@ -13,16 +14,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_AboutUs_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/pro-nas",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/pro-nas"),
     openGraph: {
       title: t("Root.Metadata_AboutUs_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/pro-nas`,
     },
   };
 }

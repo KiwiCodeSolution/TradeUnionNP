@@ -8,6 +8,7 @@ import Projects from "@/components/sections/defenders/Projects";
 import RegularEvent from "@/components/sections/defenders/RegularEvent";
 import { BaseURL } from "@/constants/BaseUrl";
 import { getTranslations } from "next-intl/server";
+import { pageAlternates } from "@/utils/seo";
 
 async function getDefendersData() {
   try {
@@ -33,15 +34,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_Defenders_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/zakhysnyky"),
     openGraph: {
       title: t("Root.Metadata_Defenders_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/zakhysnyky`,
     },
   };
 }

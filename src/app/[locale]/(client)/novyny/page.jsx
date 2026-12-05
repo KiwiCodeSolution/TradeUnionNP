@@ -2,6 +2,7 @@ import NewsPathHero from "@/components/sections/news/NewsPathHero";
 import NewsComponent from "@/components/sections/news/NewsComponent";
 import { getTranslations } from "next-intl/server";
 import { fetchNews } from "@/services/newsService";
+import { pageAlternates } from "@/utils/seo";
 
 // Генерація метаданих для сторінки
 export async function generateMetadata({ params: { locale } }) {
@@ -10,16 +11,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_News_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/uk/novyny",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/novyny"),
     openGraph: {
       title: t("Root.Metadata_News_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/novyny`,
     },
   };
 }

@@ -11,12 +11,7 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_Subscription_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    robots: { index: false, follow: false },
     openGraph: {
       title: t("Root.Metadata_Subscription_Page"),
       url: "https://profspilka.org",

@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { BaseURL } from "@/constants/BaseUrl";
 import { StoreProvider } from "@/store/StoreProvider";
 import PhotoComponent from "@/components/sections/photo/PhotoComponent";
+import { pageAlternates } from "@/utils/seo";
 
 async function getAllReports() {
   const res = await fetch(`${BaseURL}gallerey`, { method: "GET", cache: "no-store" });
@@ -20,16 +21,10 @@ export async function generateMetadata({ params: { locale } }) {
   return {
     title: t("Root.Metadata_Photo_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/uk/foto",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    alternates: pageAlternates(locale, "/foto"),
     openGraph: {
       title: t("Root.Metadata_Photo_Page"),
-      url: "https://profspilka.org",
+      url: `/${locale}/foto`,
     },
   };
 }

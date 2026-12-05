@@ -11,6 +11,7 @@ import "./globals.css";
 
 import ButtonsWrapper from "@/components/ButtonsWrapper";
 import { BaseURL } from "@/constants/BaseUrl";
+import { SITE_URL } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
@@ -19,14 +20,7 @@ export async function generateMetadata({ params: { locale } }) {
     title: t("Root.Metadata_Home_Page"),
     description: t("Root.Description"),
     content: t("Root.Content"),
-    metadataBase: new URL("https://profspilka.org"),
-    alternates: {
-      canonical: "https://profspilka.org/uk/zvernennya",
-      languages: {
-        "en-US": "/en",
-        "uk-UA": "/uk",
-      },
-    },
+    metadataBase: new URL(SITE_URL),
     openGraph: {
       title: t("Root.Metadata_Home_Page"),
       url: "https://profspilka.org",
