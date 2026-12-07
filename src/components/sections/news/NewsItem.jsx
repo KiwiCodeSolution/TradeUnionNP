@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 import { Link } from "@/navigation";
 import { extractFirstImage } from "@/utils/extractFirstImage";
 import { BaseURLImage } from "@/constants/BaseUrl";
+import { sectionByName } from "@/constants/news_sections";
+import { listPath } from "@/utils/listParams";
 
 // Дата в київському часі — однаково на сервері (UTC) і в браузері, без розбіжності при гідрації.
 const kyivDateParts = value => {
@@ -20,8 +22,15 @@ const kyivDateParts = value => {
   return { year: get("year"), month: get("month") - 1, day: get("day") };
 };
 
-const NewsItem = ({ item, section, onToggleArchive, onDelete, part, locale }) => {
-  const hasCover = "cover" in item; // картка з services/newsCards: без тексту, обкладинка готова
+const NewsItem = ({
+  item,
+  section = "",
+  onToggleArchive = undefined,
+  onDelete = undefined,
+  part,
+  locale,
+}) => {
+  const hasCover = "cover" in item; // картка зі списку (services/newsApi): без тексту, обкладинка готова
   const imageItemLink = hasCover ? item.cover : extractFirstImage(item.content);
   const filteredSrc = item.previewImg === 'src="/preview/qwerty.jpeg"';
   const initialSrc =
@@ -120,19 +129,9 @@ const NewsItem = ({ item, section, onToggleArchive, onDelete, part, locale }) =>
       </div>
       <div className="absolute top-0 left-[88px] flex items-center ">
         {item.sections.map(el => {
-          const path = part === "photo" ? "foto" : "novyny";
-          const currentLink =
-            el === "Новини"
-              ? `/${path}`
-              : el === "Дозвілля"
-              ? `/${path}?section=dozvilla`
-              : el === "Інтерв`ю"
-              ? `/${path}?section=interview`
-              : el === "Звітність"
-              ? `/${path}?section=zvitnist`
-              : el === "Стаття"
-              ? `/${path}?section=statta`
-              : `/${path}`;
+          const basePath = part === "photo" ? "/foto" : "/novyny";
+          const section = sectionByName(el);
+          const currentLink = section ? listPath(basePath, section) : basePath;
           return (
             <Link
               href={currentLink}

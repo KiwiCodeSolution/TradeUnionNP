@@ -1,7 +1,7 @@
 "use client";
 
 import { BaseURLImage } from "@/constants/BaseUrl";
-import { NEWS_SECTIONS } from "@/constants/news_sections";
+import { SECTION_NAMES } from "@/constants/news_sections";
 import useAuth from "@/hooks/useAuth";
 import { useStore } from "@/store/StoreProvider";
 import { fixTinyMCEImages } from "@/utils/fixTinyMCEImages";
@@ -170,7 +170,7 @@ const NewsForm = observer(({ news, part }) => {
       <div>
         <label className="block font-medium mb-2">Розділи</label>
         <div className="flex flex-wrap gap-4">
-          {NEWS_SECTIONS.map(section => (
+          {SECTION_NAMES.map(section => (
             <div key={section} className="custom-checkbox-container">
               <input
                 type="checkbox"

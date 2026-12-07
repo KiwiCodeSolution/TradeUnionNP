@@ -5,19 +5,9 @@ import PrincipleRecreation from "@/components/sections/recreation/PrincipleRecre
 import RecreationActivity from "@/components/sections/recreation/RecreationActivity";
 import RecreationProjects from "@/components/sections/recreation/RecreationProjects";
 import StatuteRecreationPage from "@/components/sections/recreation/StatuteRecreationPage";
-import { BaseURL } from "@/constants/BaseUrl";
+import { getCardsPage } from "@/services/newsApi";
 import { getTranslations } from "next-intl/server";
 import { pageAlternates } from "@/utils/seo";
-
-async function fetchReports() {
-  const res = await fetch(`${BaseURL}gallerey`, { method: "GET", cache: "no-store" });
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch reports");
-  }
-
-  return res.json();
-}
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
@@ -34,14 +24,8 @@ export async function generateMetadata({ params: { locale } }) {
 }
 
 export default async function RecreationPage({ params }) {
-  const reports = await fetchReports();
-
-  const today = new Date();
-
-  const filteredReportsArray = reports
-    // .filter(item => item.status === "published" && new Date(item.publishDate) <= today)
-    .filter(item => item.status === "published")
-    .sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate));
+  // 3 найновіші фотозвіти; бек недоступний — блок покаже повідомлення про помилку
+  const reports = await getCardsPage("photo", { limit: 3 }).catch(() => null);
 
   return (
     <main className="w-full bg-bgGrey">
@@ -52,7 +36,7 @@ export default async function RecreationPage({ params }) {
       {params.locale === "uk" && <RecreationProjects />}
       <ContactSection bgStyle={"bg-bgGrey"} />
       {params.locale === "uk" && (
-        <PhotoReports items={filteredReportsArray} locale={params.locale} />
+        <PhotoReports items={reports?.items ?? []} locale={params.locale} />
       )}
     </main>
   );

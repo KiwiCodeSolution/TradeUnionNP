@@ -290,6 +290,13 @@ a:hover .back {
   color: white;
 }
 
+.pagination-gap {
+  margin: 0 5px;
+  font-size: 20px;
+  font-weight: 700;
+  color: theme("colors.red");
+}
+
 .pagination-active {
   border: 1px theme("colors.red") solid; /* Жирний шрифт для активної сторінки */
   /* Колір тексту */

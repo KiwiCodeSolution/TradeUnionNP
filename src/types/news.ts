@@ -23,3 +23,11 @@ export interface NewsCard {
   status: string;
   cover: string | null;
 }
+
+// Відповідь бека на GET /news?page&limit&section (і /gallerey): одна сторінка карток.
+export interface CardsPage {
+  items: NewsCard[];
+  total: number;
+  page: number;
+  limit: number;
+}

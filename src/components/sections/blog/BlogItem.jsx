@@ -7,7 +7,7 @@ import { extractFirstImage } from "@/utils/extractFirstImage";
 
 const BlogItem = ({ item, locale, part }) => {
   const filteredSrc = item.previewImg === 'src="/preview/qwerty.jpeg"';
-  // картка новини (services/newsCards) приходить без тексту, з готовою обкладинкою
+  // картка зі списку (services/newsApi) приходить без тексту, з готовою обкладинкою
   const currentImage =
     "cover" in item
       ? item.cover || NoImage
@@ -41,10 +41,10 @@ const BlogItem = ({ item, locale, part }) => {
   return (
     <article className="relative w-full h-full xl:min-h-[400px] bg-white rounded-xl shadow-standardShadow">
       <div className="absolute top-3 left-3 w-fit h-[29px] flex items-center justify-between px-2 bg-main bg-opacity-60 rounded-md z-[3]">
-        {item.sections.map((el, index) => (
+        {item.sections.map(el => (
           <h3
             className="text-[15px] tracking-widest mr-1 pr-1 text-white text-opacity-80 border-r border-r-white-opacity-80 last:border-none"
-            key={Date.now() + index}
+            key={el}
           >
             {el}
           </h3>

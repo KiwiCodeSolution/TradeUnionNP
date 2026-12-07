@@ -1,44 +1,43 @@
 import PhotoPathHero from "@/components/sections/photo/PhotoPathHero";
+import CardsView from "@/components/sections/list/CardsView";
+import { PHOTO_SECTIONS } from "@/constants/news_sections";
 import { getTranslations } from "next-intl/server";
-import { BaseURL } from "@/constants/BaseUrl";
-import { StoreProvider } from "@/store/StoreProvider";
-import PhotoComponent from "@/components/sections/photo/PhotoComponent";
+import { listPath } from "@/utils/listParams";
+import { loadList } from "@/utils/loadList";
 import { pageAlternates } from "@/utils/seo";
 
-async function getAllReports() {
-  const res = await fetch(`${BaseURL}gallerey`, { method: "GET", cache: "no-store" });
-
-  if (!res.ok) {
-    return [];
-  }
-
-  return res.json();
-}
-
-export async function generateMetadata({ params: { locale } }) {
+export async function generateMetadata({ params: { locale }, searchParams }) {
   const t = await getTranslations({ locale });
+  const { list } = await loadList("photo", searchParams, PHOTO_SECTIONS);
+  const path = listPath("/foto", list.section, list.page);
 
   return {
     title: t("Root.Metadata_Photo_Page"),
     metadataBase: new URL("https://profspilka.org"),
-    alternates: pageAlternates(locale, "/foto"),
+    alternates: pageAlternates(locale, path),
     openGraph: {
       title: t("Root.Metadata_Photo_Page"),
-      url: `/${locale}/foto`,
+      url: `/${locale}${path}`,
     },
   };
 }
 
-export default async function PhotoPage({ params: { locale } }) {
-  const allReports = await getAllReports();
+export default async function PhotoPage({ params: { locale }, searchParams }) {
+  // розділ без фотозвітів (напр. «Стаття») — немає такої сторінки → 404
+  const { list, data } = await loadList("photo", searchParams, PHOTO_SECTIONS);
 
   return (
     <main className="w-full bg-bgGrey">
       <PhotoPathHero />
-      {allReports.length > 0 ? (
-        <StoreProvider>
-          <PhotoComponent locale={locale} items={allReports} />
-        </StoreProvider>
+      {data ? (
+        <CardsView
+          kind="photo"
+          basePath="/foto"
+          sections={PHOTO_SECTIONS}
+          active={list.section}
+          data={data}
+          locale={locale}
+        />
       ) : (
         <p className="text-center py-10">Інформація відсутня</p>
       )}

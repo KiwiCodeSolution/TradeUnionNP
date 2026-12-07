@@ -1,0 +1,56 @@
+import { BaseURL } from "@/constants/BaseUrl";
+import { ALL_SECTION, SECTIONS, type Section } from "@/constants/news_sections";
+import type { CardsPage, NewsCard } from "@/types/news";
+
+// Лише для серверних компонентів. Бек віддає картки порціями (без повного тексту).
+
+export type ListKind = "news" | "photo";
+
+const ENDPOINT: Record<ListKind, string> = { news: "news", photo: "gallerey" };
+
+export const PAGE_SIZE = 9;
+
+// Публікація з адмінки з'являється на сайті не пізніше ніж за хвилину
+const REVALIDATE_SECONDS = 60;
+
+export async function getCardsPage(
+  kind: ListKind,
+  {
+    page = 1,
+    limit = PAGE_SIZE,
+    section = ALL_SECTION,
+  }: { page?: number; limit?: number; section?: Section } = {}
+): Promise<CardsPage> {
+  const query = new URLSearchParams({ page: String(page), limit: String(limit) });
+  if (section.slug !== ALL_SECTION.slug) query.set("section", section.name);
+
+  const res = await fetch(`${BaseURL}${ENDPOINT[kind]}?${query}`, {
+    next: { revalidate: REVALIDATE_SECONDS },
+  });
+  if (!res.ok) throw new Error(`Failed to fetch ${kind} page: ${res.status}`);
+  return res.json();
+}
+
+const time = (date: string | null) => Date.parse(date || "") || 0;
+
+// Блок «Новини» (головна, «Як вступити»): по 3 найновіші загалом і в кожному розділі-вкладці.
+// Блок є лише в укр. версії; бек недоступний — порожній список (блок покаже «не знайдені»).
+export async function getHomeNews(locale: string, perSection = 3): Promise<NewsCard[]> {
+  if (locale !== "uk") return [];
+  try {
+    const pages = await Promise.all(
+      SECTIONS.map(section => getCardsPage("news", { limit: perSection, section }))
+    );
+    const unique = new Map(pages.flatMap(page => page.items).map(card => [card._id, card]));
+    return [...unique.values()].sort((a, b) => time(b.publishDate) - time(a.publishDate));
+  } catch {
+    return [];
+  }
+}
+
+// Для sitemap: адреса й дати всіх опублікованих новин. Помилка має зламати генерацію.
+export async function getNewsSitemap(): Promise<{ slug: string; publishDate: string | null }[]> {
+  const res = await fetch(`${BaseURL}news/sitemap`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`sitemap: news/sitemap → ${res.status}`);
+  return res.json();
+}

@@ -3,7 +3,7 @@ import TitleAdmin from "@/components/sections/admin/TitleAdmin";
 import PageNavBar from "@/components/sections/admin/PageNavBar";
 import { useEffect, useState } from "react";
 
-import PaginatedItems from "@/components/sections/news/PaginatedItems";
+import AdminList from "@/components/sections/news/AdminList";
 import AdminBaseSection from "@/components/sections/admin/AdminBaseSection";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -73,8 +73,7 @@ const NewsAdminPageComponent = ({ items, onToggleArchive, onDelete, section }) =
           searchValue={searchValue}
           setSearchValue={setSearchValue}
         />
-        <PaginatedItems
-          section={"admin"}
+        <AdminList
           items={filteredNewsArray}
           onToggleArchive={onToggleArchive}
           isArchive={isArchive}

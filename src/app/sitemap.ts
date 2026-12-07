@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { BaseURL } from "@/constants/BaseUrl";
+import { getNewsSitemap } from "@/services/newsApi";
 import { LOCALES, SITE_URL } from "@/utils/seo";
 
-// Генерується на запит: build не залежить від доступності API (дані ~280 КБ, боти ходять рідко).
+// Генерується на запит: build не залежить від доступності API (боти ходять рідко).
 export const dynamic = "force-dynamic";
 
 // Публічні сторінки з обома мовами. Без пошуку й підписки (службові).
@@ -37,7 +38,8 @@ async function getJson<T>(path: string): Promise<T[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [reports, offices] = await Promise.all([
+  const [news, reports, offices] = await Promise.all([
+    getNewsSitemap(),
     getJson<Slugged>("gallerey"),
     getJson<Office>("ppo"),
   ]);
@@ -52,6 +54,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   // Ті самі умови, що й у списках на сайті. Контент лише українською → лише /uk.
+  const newsPages = news.map(item => ({
+    url: `${SITE_URL}/uk/novyny/${encodeURIComponent(item.slug)}`,
+    ...(item.publishDate && { lastModified: item.publishDate }),
+  }));
+
   const reportPages = reports
     .filter(item => item.status === "published" && item.slug)
     .map(item => ({ url: `${SITE_URL}/uk/foto/${encodeURIComponent(item.slug)}` }));
@@ -60,5 +67,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter(item => item.is_active !== false && item.link?.startsWith("/ppo/"))
     .map(item => ({ url: `${SITE_URL}/uk${item.link}` }));
 
-  return [...staticPages, ...reportPages, ...officePages];
+  return [...staticPages, ...newsPages, ...reportPages, ...officePages];
 }
