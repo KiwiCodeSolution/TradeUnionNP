@@ -17,10 +17,19 @@ export function sanitizeNewsHtml(html: string): string {
     }
   });
 
+  // у фотозвітах до 140 картинок — вантажимо лише ті, що наближаються до екрана
+  DOMPurify.addHook("afterSanitizeAttributes", node => {
+    if (node.tagName === "IMG") {
+      node.setAttribute("loading", "lazy");
+      node.setAttribute("decoding", "async");
+    }
+  });
+
   try {
     return DOMPurify.sanitize(html || "", SANITIZE_CONFIG);
   } finally {
     // хуки DOMPurify глобальні — прибираємо, щоб не впливати на інші виклики
     DOMPurify.removeHook("uponSanitizeElement");
+    DOMPurify.removeHook("afterSanitizeAttributes");
   }
 }
