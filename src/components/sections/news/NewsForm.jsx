@@ -5,10 +5,11 @@ import { SECTION_NAMES } from "@/constants/news_sections";
 import useAuth from "@/hooks/useAuth";
 import { useStore } from "@/store/StoreProvider";
 import { fixTinyMCEImages } from "@/utils/fixTinyMCEImages";
+import { uploadEditorImage } from "@/utils/uploadEditorImage";
 import { Editor } from "@tinymce/tinymce-react";
 import { observer } from "mobx-react-lite";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
 const NewsForm = observer(({ news, part }) => {
@@ -16,6 +17,7 @@ const NewsForm = observer(({ news, part }) => {
   const { token } = useAuth();
   const { newsStore, photoReportsStore } = useStore();
   const router = useRouter();
+  const editorRef = useRef(null);
 
   const [formData, setFormData] = useState({
     title: news?.title || "",
@@ -87,6 +89,15 @@ const NewsForm = observer(({ news, part }) => {
   const handleSubmit = async e => {
     e.preventDefault();
 
+    // картинки, що ще вантажаться (вставлені щойно), дочекатися до збереження
+    try {
+      await editorRef.current?.uploadImages();
+    } catch {
+      toast.error("Не всі зображення завантажилися. Видаліть їх з тексту або додайте знову.");
+      return;
+    }
+    const content = editorRef.current?.getContent() ?? formData.content;
+
     // Валідація форми
     if (!formData.title) {
       toast.error("Поле 'Назва' є обов'язковим полем");
@@ -96,7 +107,7 @@ const NewsForm = observer(({ news, part }) => {
       toast.error("Виберіть хоча б одну категорію");
       return;
     }
-    if (!formData.content) {
+    if (!content) {
       toast.error("Контент має бути заповненим");
       return;
     }
@@ -105,6 +116,7 @@ const NewsForm = observer(({ news, part }) => {
 
     const itemData = {
       ...formData,
+      content,
       metaTags: metaTagsArray,
     };
 
@@ -261,6 +273,9 @@ const NewsForm = observer(({ news, part }) => {
 
         <Editor
           apiKey={apiKey}
+          onInit={(_event, editor) => {
+            editorRef.current = editor;
+          }}
           // value={formData.content}
           value={formData.content}
           id="news-editor"
@@ -328,20 +343,18 @@ const NewsForm = observer(({ news, part }) => {
             //   wordcount: "/tinymce/plugins/wordcount/plugin.min.js",
             //   help: "/tinymce/plugins/help/plugin.min.js",
             // },
-            images_upload_handler: function (blobInfo, success, failure) {
-              // Конвертація зображення у Base64
-              const reader = new FileReader();
-              reader.readAsDataURL(blobInfo.blob()); // Читання зображення у форматі Base64
-              reader.onloadend = function () {
-                success(reader.result); // Повертаємо результат у форматі Base64
-              };
-              reader.onerror = function () {
-                failure("Failed to load image");
-              };
+            // Файл йде на бек (він зменшує його й робить WebP), у тексті лишається лише адреса
+            images_upload_handler: async blobInfo => {
+              try {
+                return await uploadEditorImage(blobInfo.blob(), part, token);
+              } catch (error) {
+                toast.error(error.message);
+                throw { message: error.message, remove: true };
+              }
             },
-            automatic_uploads: false, // Вимикаємо автоматичне завантаження через сервер
+            automatic_uploads: true,
+            paste_data_images: true,
             file_picker_types: "image", // Вибираємо тільки зображення
-            images_reuse_filename: true,
           }}
           onEditorChange={handleEditorChange}
         />
