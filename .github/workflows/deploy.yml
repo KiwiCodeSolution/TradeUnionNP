@@ -4,7 +4,7 @@ name: Deploy Frontend to Server
 on:
   push:
     branches:
-      - dev  # Пайплайн запускається тільки при push у гілку dev
+      - main  # Пайплайн запускається тільки при push у гілку main (реліз). dev — інтеграційна, не деплоїться
 
 jobs:
   # ----------------- ЕТАП 1: ТЕСТУВАННЯ -----------------
@@ -84,9 +84,9 @@ jobs:
             # Переконайтесь, що на сервері налаштований доступ до репозиторію по HTTPS з токеном
             eval \$(ssh-agent -s) &&
             ssh-add ~/.ssh/yevbober_rsa &&
-            git fetch origin dev &&
+            git fetch origin main &&
             git checkout front &&
-            git reset --hard origin/dev &&
+            git reset --hard origin/main &&
 
             echo 'Крок 3: Повертаємо збережені файли' &&
             mv ../.env_temp .env || true &&
