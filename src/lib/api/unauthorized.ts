@@ -1,6 +1,6 @@
 import axios from "axios";
-import { signOut } from "next-auth/react";
 import { BaseURL } from "@/constants/BaseUrl";
+import { signOutToSignin } from "./signOutToSignin";
 
 let installed = false;
 let signingOut = false;
@@ -20,7 +20,7 @@ export function installUnauthorizedHandler() {
 
       if (error?.response?.status === 401 && isOurApi && hadAuth && !signingOut) {
         signingOut = true;
-        signOut({ callbackUrl: "/signin" });
+        signOutToSignin();
       }
 
       return Promise.reject(error);
