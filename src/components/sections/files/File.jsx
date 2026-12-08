@@ -62,7 +62,7 @@ const FileExample = ({ file, token }) => {
         type="file"
         onChange={handleFileChange}
         className="w-1/4"
-        accept=".pdf,.png,.jpg,.jpeg"
+        accept=".pdf"
       />
       <button
         onClick={handleReplaceClick}
