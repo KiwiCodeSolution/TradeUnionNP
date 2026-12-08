@@ -1,0 +1,2266 @@
+{
+  "Root": {
+    "navBarLinks": [
+      { "title": "About us", "link": "/pro-nas" },
+      { "title": "Forms", "link": "/blanky" },
+      { "title": "News", "link": "/novyny" },
+      { "title": "Photo", "link": "/foto" },
+      { "title": "Contacts", "link": "/kontakty" },
+      { "title": "Search", "link": "/poshuk-po-saytu" }
+    ],
+    "aboutPageLinks": [
+      { "title": "Collective labor agreement", "link": "/kolektyvnyy-dohovir" },
+      { "title": "How to Enroll?", "link": "/yak-vstupyty" },
+      { "title": "PPO", "link": "/ppo" },
+      { "title": "Protection of labor rights", "link": "/zakhyst-trudovykh-prav" },
+      { "title": "Financial aid", "link": "/materialna-dopomoga" },
+      { "title": "Sports and leisure", "link": "/dozvillya-ta-sport" },
+      { "title": "I am the Trade Union", "link": "/ya-profspilka" },
+      { "title": "Appeal", "link": "/zvernennya" },
+      { "title": "Health improvement", "link": "/ozdorovlennya" },
+      { "title": "Help Defenders", "link": "/zakhysnyky" }
+    ],
+    "Metadata_Home_Page": "Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Description": "Official site of the Trade Union of the Nova Poshta group of companies | All-Ukrainian Professional Union of Employees of Nova Poshta LLC | VPSP 'Nova Poshta' LLC",
+    "Content": "Official site of the Trade Union of the Nova Poshta group of companies | All-Ukrainian Professional Union of Employees of Nova Poshta LLC | VPSP 'Nova Poshta' LLC",
+    "Metadata_Blanks_Page": "Forms | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_Recreation_Page": "Sports and leisure | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_Photo_Page": "Photo Reports | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_CollectiveAgreement_Page": "Collective Agreement | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_Contacts_Page": "Contacts | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_FinancialAid_Page": "Financial Aid | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_News_Page": "News | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_Search_Page": "Site search result | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_RegionalCells_Page": "Regional cells | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_AboutUs_Page": "About the Trade Union | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_UserAgreement_Page": "User Agreement | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_TradeUnionist_Page": "I am the Trade Union| Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_Protection_Page": "Protection of labor rights | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_Appeal_Page": "Appeals | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_Subscription_Page": "News subscription | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_Healthy_Page": "Health improvement | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_Join_Page": "How to Enroll? | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
+    "Metadata_Defenders_Page": "Help Defenders | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC"
+  },
+  "HomePage": {
+    "path": "Home",
+    "title": ["Trade Union", "«NOVA» Group of Companies"],
+    "heroText": {
+      "protect": ["Protection", " of rights and interests of Trade Union members"],
+      "achievement": ["Achieving high standards of", " working conditions"],
+      "sport": ["Diverse", " leisure", " of employees"],
+      "football": ["Development of sports", " and promotion of healthy lifestyle"]
+    },
+    "join": {
+      "title": "join",
+      "modalTitle": ["Leave", " your information ", "and we will contact you!"],
+      "confirmModalTitle": ["Your request ", "has been sent"],
+      "confirmModalText": ["Our representative", "will contact ", "you soon!"]
+    },
+    "financialAid": {
+      "title": [
+        "Financial assistance",
+        "from the Trade Union during the war",
+        "THE TRADE UNION IS WITH YOU!"
+      ],
+      "text": [
+        "The following persons",
+        "can receive",
+        " financial assistance under a simplified procedure:"
+      ],
+      "whoCanGet": [
+        "Only the members of the Trade Union",
+        "With the provided supporting documents",
+        "Being the member of the Trade Union for more than 6 months"
+      ],
+      "attention": "The final decision is made by the Central Committee of the Union based on the evidence provided, the ability to verify it and the availability of financial resources.",
+      "helps": ["However,", " any possible assistance will be provided:"],
+      "helpsItems": [
+        {
+          "title": "Informational",
+          "text": "To find out contacts, places, how to get there, how to use it, where to go, how it works;"
+        },
+        {
+          "title": "Other possible services",
+          "text": "To meet the basic needs of the Trade Union member and help them in a difficult situation."
+        }
+      ],
+      "newKindsTitle": "New types of financial assistance during the war",
+      "firstKind": [
+        "Trade Union members, who are displaced persons from war zones",
+        "(with a certificate of temporary registration of their place of residence)"
+      ],
+      "secondKind": [
+        "mobilized members of the Union ",
+        "who were injured (trauma/contusion, etc.) during participation in hostilities and other war-related actions"
+      ],
+      "thirdKind": ["trade union members", "in the temporarily occupied cities", "since 24.02.2022"]
+    },
+    "indexes": {
+      "title": [
+        "Best Collective Labor Agreement among the Trade Unions of the Country",
+        "according to Labor Initiatives Non-Governmental Organization"
+      ],
+      "texts": [
+        "Appeals for legal protection processed",
+        "Mass cultural events per year",
+        "Vacation vouchers issued",
+        "Financial aid provided"
+      ]
+    },
+    "collectiveAgreement": {
+      "title": [" Collective", "labor agreement"],
+      "text": "The provisions of this agreement apply to all employees and are binding on both the administration and each member of the labor collective. For the period of martial law, some provisions are suspended by the employer.",
+      "button": "REVIEW"
+    },
+
+    "directions": {
+      "title": "AREAS OF WORK",
+      "button": "LEARN MORE",
+      "items": [
+        {
+          "title": "Protection of labor rights",
+          "text": [
+            "The main and priority right of the Trade Union",
+            " is to represent and protect the labor and socio-economic rights and interests of the trade union members.",
+            "The feature of the trade union's human rights activism function is that employees unite independently and on a voluntary basis in order to protect their rights, freedoms, and interests. Human rights activism shall be carried out within the limits of the granted rights and obligations."
+          ]
+        },
+        {
+          "title": "Sports and leisure",
+          "text": [
+            "The trade union is constantly working to create conditions for the organized leisure and meaningful recreation of trade union members. We promote a healthy lifestyle, development of physical culture and sports. We organize mass cultural events (concerts, sightseeing tours, children's events), as well as sports competitions and games (offline/online)",
+            ""
+          ]
+        },
+        {
+          "title": "Financial aid",
+          "text": [
+            "Financial aid is provided to employees who are members of the All-Ukrainian Trade Union of Nova Poshta LLC Employees (are registered) and pay monthly membership fees. Financial aid:",
+            ""
+          ],
+          "list": [
+            "Birth of a Trade Union Member’s Child",
+            "Registration of a Trade Union Member’s Marriage",
+            "Death of a Close Relative of a Trade Union Member",
+            "Milestone Birthday Celebration",
+            "Reimbursement of Medical Expenses for Close Relatives",
+            "Reimbursement of Medical Expenses for a Trade Union Member",
+            "For Trade Union Members with IDP Status (since 2022) from Areas of Active Combat",
+            "Death of a Trade Union Member",
+            "Compensation for Material Damage",
+            "Assistance for Rehabilitation After Injury Due to Participation in Combat",
+            "Reimbursement of Expenses for Children's Health and Recreation (Summer Period)",
+            "For Defender’s Day of Ukraine (October)",
+            "For Trade Union Members in Temporarily Occupied Territories"
+          ]
+        }
+      ]
+    },
+    "interview": {
+      "text": [
+        "Every day we work for a common goal - to achieve high standards of working conditions and labour safety in the NOVA Group of Companies. We are united, we are a reliable support for each other, we care about a common goal and values.",
+        "We take care of you!"
+      ],
+      "name": "Serhii Hennadiiovych Ohanesian",
+      "position": "Head of the All-Ukrainian Trade Union of Employees of Nova Poshta",
+      "button": "FULL INTERVIEW"
+    },
+    "contact_section": {
+      "title": ["Want to join", "the Trade Union?"],
+      "subtitle": [
+        "Fill in ",
+        "the form!",
+        " Or leave your contact details and we will get in touch!"
+      ]
+    },
+    "contact_form": {
+      "placeholder_region": "Select a region from the list",
+      "button": "send",
+      "error_all_inputs": "Please fill in all fields",
+      "error_phone": "Check the phone number is correct",
+      "error_region": "Please select a region"
+    },
+    "footer": {
+      "titles": ["ABOUT US", "AREAS OF WORK", "CONTACTS"],
+      "rights": "All rights reserved",
+      "user_agreement": "User Agreement"
+    }
+  },
+  "About": {
+    "title": "About the Trade Union",
+    "path": "About the Trade Union",
+    "subtitle": [
+      "The Nova Poshta trade union is a voluntary non-profit public association that",
+      " protects the rights and interests of its members ",
+      "- employees of the NOVA group of companies."
+    ],
+    "all_about": [
+      {
+        "title": "Goal",
+        "text": [
+          "Representation and protection of labor",
+          "socio-economic rights and interests of the trade union members."
+        ]
+      },
+      {
+        "title": "Mission",
+        "text": [
+          "Achievement of ",
+          "high standards of working conditions and labour safety",
+          "in the NOVA Group of companies and active life position of employees."
+        ]
+      },
+      {
+        "title": ["Basic ", "principles"],
+        "text": [
+          "Representation and protection of the rights and interests of the trade union members.",
+          "Achieving high standards of working conditions in the NOVA Group.",
+          "Improving the level of culture and diversity of leisure of employees."
+        ]
+      },
+      {
+        "title": ["Principles ", "of the Trade Union"],
+        "text": [
+          "A Trade Union member is the main value of the Trade Union",
+          "Transparency of activity",
+          "A pro-active life attitude is the development of Trade Union members in terms of cultural leisure, sports, opportunities to positively change the company and its environment, achieving high professional and personal results."
+        ]
+      }
+    ],
+    "documents": {
+      "charter": ["Charter", "of Nova Poshta LLC VPSP"],
+      "agreement": ["Collective labour agreement", "of NOVA POSHTA LLC VPSP and NOVA POSHTA LLC"],
+      "button": "REVIEW"
+    },
+    "history": {
+      "title": ["Development history of the Trade Union", "of Nova Poshta LLC"],
+      "history_points": [
+        {
+          "year": "2025",
+          "appeal": "trade union appeals resolved",
+          "appeal_count": "0",
+          "events": [
+            "The decision was reviewed, and medical examination costs were reimbursed.",
+            "Payments for forced downtime were reinstated.",
+            "Medical treatment costs were compensated for an employee without health insurance.",
+            "Maternity benefits were expedited and restored following a loss of documents.",
+            "Final settlement payments for a part-time employee were secured upon resignation.",
+            "An additional 10,000 UAH was accrued, and a 20% bonus was established following a job transfer.",
+            "1,093 UAH was refunded after a payroll error.",
+            "A 10% bonus deduction was canceled, preserving the bonus portion of the salary.",
+            "The Violation Record (LFP) was annulled, allowing the 'Discipline' bonus to be maintained.",
+            "Bonuses were recalculated following a review of performance indicators.",
+            "An allowance for training/mentoring was assigned.",
+            "Restored Level 3 qualification for an employee upon their return to the company.",
+            "A 3,600 UAH compensation was paid for 7 shifts of forced downtime caused by a failure to provide proper schedule notification.",
+            "Frontline regional allowance was reinstated.",
+            "Prevented the dismissal of an employee following a conflict with a client.",
+            "Absences for a married couple were excused due to difficult family circumstances.",
+            "Exit interviews/clearance forms were canceled, and consultations were provided to avoid disciplinary action.",
+            "The Violation Record (LFP) was annulled.",
+            "Achieved the early removal of a formal reprimand.",
+            "Resolved conflicts between management and employees through internal investigations.",
+            "An employee denied work for refusing Face ID was granted access via magnetic card, with compensation for downtime.",
+            "Normal working hours were restored, and 'undertime' caused by management actions was eliminated.",
+            "Night shift schedules were adjusted to eliminate exhausting breaks.",
+            "Company-funded staff transportation was organized in various cities.",
+            "Discrepancies between documentation and the actual schedule in the 'Security' department were rectified.",
+            "Ensured the provision of days off in accordance with labor law.",
+            "Restored a cleaner's workload to the established standard/norm.",
+            "Replaced an emergency/unsafe bus on the staff commute route.",
+            "Repaired the carrier's vehicle and established a mechanism for reporting breakdowns.",
+            "Additional toilets and hand-washing stations were installed.",
+            "Expedited the repair of roller shutters that had been broken for over a month.",
+            "Issued 7 additional winter jackets to the branch staff.",
+            "Placed orders for protective gear and corporate uniforms for the delivery service.",
+            "Provided an employee with a uniform of the correct size.",
+            "The water limit for the department was doubled.",
+
+            "9326 trade union members."
+          ]
+        },
+        {
+          "year": "2024",
+          "appeal": "trade union appeals resolved",
+          "appeal_count": "1282",
+          "events": [
+            "Agreed that employees dismissed due to liquidation or reorganisation of the Company, reduction in the number or staff, in addition to severance pay provided for by the current legislation, shall be paid at the expense of the Company, depending on the total length of service at the company.",
+
+            "We ensured that all terminal employees were provided with free hot lunches.",
+
+            "We ensured that vacation schedules are drawn up by the employee and the head of the unit on a monthly basis so that the employee is granted at least 24 calendar days of annual leave per year, of which 14 calendar days are necessarily continuous.",
+
+            "We have ensured that, at the request of employees who start work in connection with their dismissal from military service, to which they were called up during mobilisation for a special period, the employer provides a one-time paid leave of up to 30 calendar days.",
+
+            "The parties agreed that the administration should provide psychological and legal counselling services at its own expense for employees who are combatants and their family members.",
+
+            "It was stipulated that it is not allowed to dismiss employees who have started work in connection with their dismissal from military service to which they were called up during mobilisation for a special period (signed a contract).",
+
+            "It was stipulated that employees are prohibited from threatening other employees with violence, the use of physical force, using violence against other employees, using profanity in communication with other employees, intentionally disseminating false information about other employees, or engaging in mobbing.",
+
+            "The list of positions that are entitled to additional paid leave of 2 days for working with a computer was expanded.",
+
+            "9667 trade union members."
+          ]
+        },
+        {
+          "year": "2023",
+          "appeal": "trade union appeals resolved",
+          "appeal_count": "860",
+          "events": [
+            "The most important clauses of the Collective Agreement, which had been suspended by the administration since the beginning of martial law, were reinstated.",
+
+            "New types of financial aid were added, including for mobilised trade unionists who were injured.",
+
+            "The amount of financial aid was increased in almost all cases.",
+
+            "Returned chairs to branch employees (i.e. the ability to work sitting down).",
+
+            "Introduced handcarts for targeted service employees to make deliveries much easier.",
+
+            "Implemented the Dry Shower project for mobilised trade unionists.",
+
+            "9702 trade union members."
+          ]
+        },
+        {
+          "year": "2022",
+          "appeal": "trade union appeals resolved",
+          "appeal_count": "404",
+          "events": [
+            "Expanded financial assistance for trade unionists, providing three times more financial assistance compared to last year due to the introduction of new types of wartime assistance (for internally displaced persons, people in the occupied territories, trade unionists from the territorial defence).",
+
+            "We introduced information support for trade unionists affected by the war. We organised assistance to mobilised trade unionists.",
+
+            "We implemented the Tent Cloaks project. We optimised costs. We started implementing grant projects.",
+
+            "Introduced a special membership status for mobilised trade unionists (retained membership without paying fees) and started comprehensive support for mobilised trade unionists.",
+
+            "9859 trade union members."
+          ]
+        },
+        {
+          "year": "2021",
+          "appeal": "trade union appeals resolved",
+          "appeal_count": "527",
+          "events": [
+            "We have ensured that employees who have been vaccinated against COVID-19 are granted a paid leave of 1 calendar day the day after the vaccination.",
+
+            "We also agreed on additional leave for parents with first-graders (1 calendar day on 1 September) and parents with high school graduates (1 calendar day on the day of graduation).",
+
+            "It was established that the schedule of annual paid leave is approved by the administration by 15 December for the following year in agreement with the Trade Union. When determining the order of holidays, family and other personal circumstances of each employee and the Company's production needs are taken into account.",
+
+            "It was agreed that employees subject to redundancy shall be offered available vacancies in accordance with their speciality/qualifications in the first instance.",
+
+            "11562 trade union members."
+          ]
+        },
+        {
+          "year": "2020",
+          "appeal": "trade union appeals resolved",
+          "appeal_count": "455",
+          "events": [
+            "The Union's Collective Agreement was recognised as the 'Best Collective Agreement 2020' by the NGO 'Labour Initiatives'.",
+
+            "We included clauses in the Collective Agreement that regulate remote work, in particular, we agreed to provide work equipment (laptop/system unit, monitor, manipulator, keyboard, Internet access), furniture, if necessary, and its delivery to employees working remotely.",
+
+            "We provided delivery of drinking water, tea, coffee and sugar to employees working remotely.",
+
+            "The administration undertook to provide the elected body of the trade union with a room equipped with the necessary equipment and furniture (at least 30 sq m), provide communication facilities, etc.",
+
+            "During the period of redundancy, the administration granted employees additional leave to look for a job while maintaining their average salary.",
+
+            "The administration is obliged to ensure prevention and guarantee the prevention of gender-based violence in the workplace. This clause of the Collective Bargaining Agreement stipulates that all employees in the company are equal, regardless of gender, and cannot be subjected to any form of violence (physical, psychological, sexual, or economic).",
+
+            "We ensured that employees receive from 20% to 100% of the absent employee's salary for performing the duties of a temporarily absent employee.",
+
+            "We managed to provide free hot lunches to all employees of innovative terminals.",
+
+            "Registered a trademark (the Union's logo). We held re-elections for all the PTOs during the year.",
+
+            "We agreed that the administration should provide employees with paid leave of up to 3 days in case of organisation and/or participation of employees in the Union's events of regional and national status.",
+
+            "Implemented the Union Online projects, held the first all-Ukrainian esports tournament and online quests for children.",
+
+            "Launched the Union Works During the Pandemic project.",
+
+            "We held the All-Ukrainian table tennis championship, regional and all-Ukrainian mini-football tournaments, and an all-Ukrainian bowling tournament.",
+
+            "10900 trade union members."
+          ]
+        },
+        {
+          "year": "2019",
+          "appeal": "trade union appeals resolved",
+          "appeal_count": "528",
+          "events": [
+            "Created a unified system for processing appeals at all trade union branches and centralised control over all trade union appeals.",
+
+            "Set a three-month timeframe for the trade union to agree on the dismissal of employees at the initiative of the company's administration (i.e. redundancies), and obliged them to provide information on the reasons for the following dismissals, the number and categories of employees to whom this may apply.",
+
+            "The law stipulates that simultaneously with the notice of dismissal due to changes in the organisation of production and labour, the administration must offer the employee another job at the enterprise, but at least three times.",
+
+            "We started to provide annual financial assistance to combatants for rehabilitation.",
+
+            "We managed to establish a +10% surcharge for office cleaners for working with chemicals.",
+
+            "Established schedules for the start and end of work, rest and meal breaks, which are communicated to each employee no later than one month before they are introduced.",
+
+            "Agreed to provide additional time off for employees of elected trade union bodies, paid for by the employer.",
+
+            "We secured the right to post our own information in the premises and on the territory of the enterprise in places accessible to employees.",
+
+            "We held the first all-Ukrainian table tennis championship (20 teams).",
+
+            "For the first time, we organised a winter holiday in the mountains and a holiday abroad (Bulgaria).",
+
+            "11558 trade union members."
+          ]
+        },
+        {
+          "year": "2018",
+          "appeal": "trade union appeals resolved",
+          "appeal_count": "723",
+          "events": [
+            "The list of occupations of employees who must undergo periodic medical examinations was expanded.",
+
+            "The collective agreement prohibited the employment of minors and any discrimination in the field of labour.",
+
+            "Ensured free access to drinking water, tea, coffee and sugar for all employees of the Company.",
+
+            "Ensured that employee training and development is paid for as working time.",
+
+            "We added to the list of professions and positions of employees that are provided with special clothing, special footwear and other personal protective equipment free of charge. We ensured that T-shirts, hats (caps, baseball caps), and shoes provided by the company cannot be returned and reused by another employee.",
+
+            "The requirement that the administration will take measures to prepare production facilities for work in the autumn and winter period by 15 October (including heating) and in the spring and summer period by 15 April (including air conditioning) of the current year was enshrined.",
+
+            "Created a club of mountain lovers - 'MY TOP'. We held 2 regional and 2 national mini-football championships. Created the Union's Facebook and YouTube groups.",
+
+            "11943 trade union members."
+          ]
+        },
+        {
+          "year": "2017",
+          "appeal": "trade union appeals resolved",
+          "appeal_count": "545",
+          "events": [
+            "Expanded the list of positions that are entitled to free special clothing, footwear and other personal protective equipment, and set shorter time limits for wearing overalls.",
+
+            "Improved the quality of personal protective equipment and accelerated the timeframe for its issuance.",
+
+            "We ensured that employees working with computers receive an additional 2 calendar days of annual leave.",
+
+            "We ensured that the administration could not dismiss persons elected to trade union bodies within a year after the end of the term for which they were elected.",
+
+            "Increased to 0.5 per cent of the payroll fund of the trade union members, which the administration transfers to the trade union for cultural, physical and recreational activities.",
+
+            "We introduced compensation for children's recreation in summer camps.",
+
+            "Launched the Trade Union Voucher project, under which the first 92 families went on vouchers organised and paid for by the Union.",
+
+            "We held 10 regional, 2 regional and 1 national football tournaments.",
+
+            "8700 trade union members."
+          ]
+        },
+        {
+          "year": "2016",
+          "appeal": "trade union appeals resolved",
+          "appeal_count": "322",
+          "events": [
+            "Signed the first Collective Bargaining Agreement between the trade union and the management.",
+
+            "We defined holidays and non-working days at the enterprise and ensured that work on these days was paid at double the rate (at the employee's request, an additional day off can be taken in lieu of money).",
+
+            "An additional payment for night work was introduced.",
+
+            "Employees started receiving payslips with each salary payment.",
+
+            "We ensured that salaries for annual leave were paid no later than 3 days before the start of the leave.",
+
+            "We created a plan of comprehensive occupational safety measures and a budget for improving working conditions at the enterprise.",
+
+            "We started to cooperate with partners and actively learned from colleagues.",
+
+            "We organised the provision of financial assistance.",
+
+            "We agreed that the employer should transfer funds to the trade union for cultural and sports events and healthcare in the amount of 0.3% of the payroll of the trade union members on a monthly basis.",
+
+            "The administration was obliged to develop with the participation of the trade union and approve all changes related to the social and economic rights of the company's employees, working conditions, remuneration systems, etc.",
+
+            "We secured the provision of workplaces, premises, equipment and other resources for the trade union bodies (including paid working time at the expense of the company).",
+
+            "6084 trade union members."
+          ]
+        },
+        {
+          "year": "2015",
+          "appeal_count": "0",
+          "appeal": "trade union appeals resolved",
+          "events": [
+            "We decided to establish the Trade Union. The constituent assembly was held. The decision to establish the Union was made. We created 24 trade unions.",
+            "Received the Certificate of Legalisation. Adopted the Statute of the Union.",
+            "2512 trade union members."
+          ]
+        }
+      ]
+    },
+    "blog": {
+      "title": ["News", "by topic"],
+      "button": "All news"
+    }
+  },
+  "Forms": {
+    "path": "Forms",
+    "title_templates": ["Forms", "for joining", "the Trade Union"],
+    "templates": [
+      "Application for joining 'Nova Poshta'",
+      "Application for joining 'NP Global'",
+      "Application for admission to 'NOVOBOX'",
+      "Application for admission to 'NP Center'",
+      "Application for admission to 'NP Digital'",
+      "Application for joining 'NovaPay'"
+    ],
+    "text_templates": [
+      "Download",
+      "Application for admission",
+      " print and send",
+      "according to the template 'Material assistance from the Trade Union'"
+    ],
+    "link": "Download statement",
+    "button": "Download",
+    "statement_title": ["Application ", "for financial", "aid"],
+    "statements": [
+      {
+        "title": "Birth of a child",
+        "text": "UAH 1,750 to UAH 3,500",
+        "file": ""
+      },
+      {
+        "title": "Marriage registration",
+        "text": "UAH 1,750 to UAH 3,500",
+        "file": ""
+      },
+      {
+        "title": "Health improvement of a child and recreation",
+        "text": "UAH 1,500 to UAH 3,000",
+        "file": ""
+      },
+      {
+        "title": "50-55-60-65-year anniversary",
+        "text": "UAH 1,000 to UAH 2,000",
+        "file": ""
+      },
+      {
+        "title": "Treatment in case of illness of the Trade Union member",
+        "text": "50% of confirmed medical expenses, but no more than UAH 5,000",
+        "file": ""
+      },
+      {
+        "title": "Treatment of close relatives of the Trade Union member",
+        "text": "50% of confirmed medical expenses, but no more than UAH 5,000",
+        "file": ""
+      },
+      {
+        "title": "Voucher",
+        "text": "For health improvement",
+        "file": ""
+      },
+      {
+        "title": "War veterans",
+        "text": "UAH 1,250 to UAH 2,500 (payment is made every year in October)",
+        "file": ""
+      },
+      {
+        "title": "Death of the Trade Union member",
+        "text": "UAH 5,000",
+        "file": ""
+      },
+      {
+        "title": "Death of a close relative of the Trade Union member",
+        "text": "UAH 1,750 to UAH 3,500",
+        "file": ""
+      },
+      {
+        "title": "Mobilized trade unionists who were injured",
+        "text": "UAH 1,500 to UAH 3,000",
+        "file": ""
+      },
+      {
+        "title": "To the trade unionists in the temporarily occupied territories",
+        "text": "UAH 1,500 to UAH 3,000",
+        "file": ""
+      },
+      {
+        "title": "Internally displaced person",
+        "text": "UAH 1,500 to UAH 3,000",
+        "file": ""
+      },
+      {
+        "title": "Other",
+        "text": "from UAH 1000 to UAH 5000",
+        "file": ""
+      }
+    ]
+  },
+  "Contacts": {
+    "path": "Contacts",
+    "title": ["Contacts", "details of the", " Trade Union regional centersи"],
+    "managers": [
+      {
+        "name": "Serhii Ohanesian",
+        "position": "Head of the Trade Union",
+        "details": "Legal work, management accounting, personnel issues, accounting, procurement, document management, contractual work, communication"
+      },
+
+      {
+        "name": "Ihor Poleshko",
+        "position": "Deputy Head of the Trade Union",
+        "details": "Sports and mass events, mass cultural events, health improvement projects, vouchers, audit work division"
+      }
+    ],
+    "regional_offices_title": ["List of heads", "of regional ", "centers"],
+    "form_placeholder": "Start entering the desired area...",
+    "form_button": "show more"
+  },
+  "Collective_labour_agreement": {
+    "path": "Collective labour agreement",
+    "first_items": [
+      "additional guarantees for mobilised employees",
+      "additional holidays for certain categories of employees",
+      "additional guarantees for trade union activities",
+      "counteracting discrimination, mobbing and spreading disinformation",
+      "counteraction to redundancies and additional guarantees in case of redundancy",
+      "regulated remote work",
+      "free water, tea, coffee; free hot lunches for terminal employees"
+    ],
+    "second_items": [
+      "additional payments for working on holidays and at night",
+      "additional holidays for social categories of employees",
+      "additional payments to certain categories of employees"
+    ],
+    "hero_button": "review",
+    "title": ["Collective ", "labour agreement"],
+    "hero_text": [
+      "In fulfilling its representative function, the Union has enshrined a system of social protection for every employee in the Collective Agreement. It sets out all the benefits, allowances and compensations in place at the company beyond the requirements of the law, turns your labour rights into concrete social benefits, and protects you from unilateral decisions by the administration.",
+      "Know your rights — take advantage of the benefits we have secured for you!"
+    ],
+    "button": "View the Collective Agreement",
+    "points_title": [
+      "New horizons of protection: ",
+      "additional privileges and guarantees under the Collective Agreement"
+    ],
+    "collective_agreement": [
+      {
+        "title": "Additional guarantees for mobilised trade unionists",
+        "texts": [
+          "With the beginning of Russia's full-scale invasion of Ukraine, the Union pays special attention to mobilised trade unionists and enshrines additional guarantees in the Collective Agreement. In particular, the document stipulates that, at the request of employees who resume work in connection with their dismissal from military service, to which they were called up during mobilisation for a special period, the employer shall provide a one-time paid leave of up to 30 calendar days.",
+
+          "In addition, the administration must provide psychological and legal counselling services at its own expense for employees who are combatants and their family members.",
+
+          "At the same time, it is not allowed to dismiss employees who start work in connection with their dismissal from military service to which they were called up during mobilisation for a special period (signed a contract)."
+        ]
+      },
+      {
+        "title": "Additional guarantees in case of redundancy",
+        "texts": [
+          "This Collective Agreement is also unique in that employees have fixed guarantees in case of redundancy. In accordance with the law and court practice, the employer must offer all other relevant vacant positions at the company when making employees redundant.",
+          "The collective agreement of Nova Poshta LLC is the only one in Ukraine that protects employees from possible violations and lengthy litigation. It was based on the court practice that the provision was formulated that in the event of redundancy, 'employees shall be offered vacancies at the company at least three times within two months after the employee is notified of the redundancy' (clause 3.9).",
+          "The collective agreement set the timeframe for the trade union to agree on the dismissal of employees at the initiative of the company's administration (i.e. redundancy) at three months, and also obliged to provide information on the reasons for the following dismissals, the number and categories of employees to whom it may apply, i.e. employees will be notified three months before the redundancy (instead of two months as stated in the Labour Code).",
+          "At the same time, the Law stipulates that employees subject to redundancy shall be offered available vacancies in accordance with their speciality/qualifications in",
+          "the first instance and at least three times.",
+          "Another innovation is paid leave in the last month of employment to search for a new job in the event of redundancy for at least one day on Sunday. This means that an employee can take time off for a job interview without fear of being fired for absenteeism.",
+          "Another important provision is that employees dismissed in connection with the liquidation or reorganisation of the Company, reduction in the number or staff, in addition to severance pay provided for by applicable law, are paid an allowance, the amount of which depends on the total length of service at the company:",
+          "These provisions are primarily positive for the employee and also for the company, as they build employee loyalty by guaranteeing security in the event of structural changes in the company and significantly encourage the employer to do everything possible to preserve the employee's job, and if not, to provide him or her with another suitable job."
+        ],
+        "list": [
+          "3 to 5 years + 1 average monthly salary",
+          "5 to 8 years + 2 average monthly salaries",
+          "8 to 10 years + 3 average monthly wages",
+          "10 years + 4 average monthly wages"
+        ]
+      },
+      {
+        "title": "Additional payments for work on holidays and non-working days",
+        "texts": [
+          "The Collective Bargaining Agreement also contains clauses regulating the working conditions of employees during holidays, non-working days and weekends. In particular, the collective agreement defines holidays and non-working days at the enterprise, and work on these days is paid at double time (at the employee's request, an additional day off may be taken in lieu of payment).",
+
+          "It is stipulated that training and development of employees is paid as working time."
+        ]
+      },
+      {
+        "title": "Additional payments to employees",
+        "texts": [
+          "The Collective Bargaining Agreement also provides for an additional payment for night work. If an employee performs the duties of another temporarily absent employee, he or she receives 20% to 100% of the absent employee's salary.",
+
+          "The Collective Agreement also provides for a +10% surcharge for office cleaners for working with chemicals."
+        ]
+      },
+      {
+        "title": "Additional types of leave",
+        "texts": [
+          "The collective agreement also regulates the possibility for employees to take additional leave. In particular, the document stipulates that the schedule of annual paid leave is approved by the management by 15 December for the following year in agreement with the Trade Union. When determining the order of holidays, family and other personal circumstances of each employee and the Company's production needs are taken into account. Vacation schedules shall be drawn up by the employee and the head of the unit on a monthly basis so that the employee is granted at least 24 calendar days of annual leave per year, of which 14 calendar days shall be taken as a continuous part. Salary for the period of annual leave must be paid no later than 3 days before the start of the leave.",
+
+          "At the request of employees who start work due to dismissal from military service to which they were called up during mobilisation for a special period, the employer granted a one-time paid leave of up to 30 calendar days.",
+
+          "For the period of trade union training, employees elected to elected trade union bodies are granted additional leave of up to 8 calendar days with pay at the expense of the company. Employees are also granted paid leave of up to 3 days if they organised or participated in events of the Trade Union of regional and national status.",
+
+          "Additional leave is granted to parents with first-graders (1 calendar day on 1 September) and parents with high school graduates (1 calendar day on the day of graduation).",
+
+          "The Collective Agreement sets out a list of positions that are entitled to an additional 2 days' paid leave for working with computers.",
+          "Employees who were vaccinated against COVID-19 were granted a paid leave of 1 calendar day the day after the vaccination.",
+
+          "In addition, the Collective Agreement provides for 3 days of additional leave for members of volunteer fire brigades.",
+
+          "Another innovation is paid leave in the last month of employment to search for a new job in the event of redundancy for at least one day on Sunday. This means that an employee can take time off for a job interview without fear of being fired for absenteeism."
+        ]
+      },
+      {
+        "title": "Working conditions",
+        "texts": [
+          "Certain clauses of the Collective Agreement also regulate the provision of comfortable working conditions for all employees. For example, the agreement requires the management to take measures to prepare the production facilities for work in the autumn and winter period by 15 October (including heating) and in the spring and summer period by 15 April (including air conditioning) of the current year.",
+
+          "Similar provisions are widely used in collective bargaining agreements of leading Western companies and NGOs. In particular, the Collective Bargaining Agreement between the Trade Union and the administration ensures free access to drinking water, tea, coffee and sugar for all employees of the Company.",
+
+          "The document also regulates the provision of free hot lunches to all terminal employees."
+        ]
+      },
+      {
+        "title": "Free clothing and personal protective equipment",
+        "texts": [
+          "Since special clothing and personal protective equipment are important for Nova Poshta employees, the Collective Agreement also controls their provision. For example, the document sets out the list of positions that should be provided with special clothing, footwear and other personal protective equipment free of charge, and also sets out the shortened periods of wearing the overalls.",
+
+          "It also states that T-shirts, hats (caps, baseball caps), and shoes provided by the company cannot be returned or reused by another employee."
+        ]
+      },
+      {
+        "title": "Guarantees for remote work",
+        "texts": [
+          "Only at the end of February 2021 did the amendments to the Labour Code on remote and home work come into force in Ukraine. The changes appeared earlier in the Nova Poshta Collective Agreement. In addition, certain developments of the collective agreement were cited as a positive practice during the preparation of Draft Law No. 4051 on the regulation of remote work in Ukraine.",
+
+          "The collective agreement, in particular, provides for the provision of work equipment (laptop/system unit, monitor, manipulator, keyboard, Internet access) and furniture, if necessary, and its delivery to employees working remotely.",
+
+          "The agreement also regulates the delivery of drinking water, tea, coffee and sugar to employees working remotely."
+        ]
+      },
+      {
+        "title": "Combating discrimination",
+        "texts": [
+          "Our Collective Agreement is the first in Ukraine to include a clause on the employer's obligation to prevent gender-based violence in the workplace. This clause states that all employees in the company are equal, regardless of gender, and cannot be subjected to any form of violence (physical, psychological, sexual, economic). This provision is not declarative, as the employer has additionally assumed the obligation to implement specific prevention measures: informing, emphasising, surveying, and checking. The very wording 'gender-based violence' shows that both the Union and the employer follow current trends in the field of labour. The administration undertakes not only to prevent but also to guarantee the prevention of gender-based violence in the workplace.",
+
+          "It is specifically stipulated that employees are prohibited from threatening other employees with violence, the use of physical force, using violence against other employees, using profanity in communication with other employees, intentionally spreading false information about other employees, or engaging in mobbing."
+        ]
+      },
+      {
+        "title": "Additional guarantees for trade union activities",
+        "texts": [
+          "Additional benefits for employees who are actively involved in trade union activities are also enshrined in the Collective Agreement. For example, the employer has to transfer funds to the trade union on a monthly basis for cultural and sports events, as well as for the health improvement of trade unionists in the amount of 0.5% of the payroll of the members of the trade union organisation of the enterprise.",
+
+          "At the same time, the administration must provide the elected body of the trade union with premises equipped with the necessary equipment and furniture (at least 30 sq m), provide communication facilities, etc.",
+
+          "For the period of trade union training, employees elected to elected trade union bodies are granted additional leave of up to 8 calendar days with pay at the expense of the enterprise.",
+
+          "At the same time, the Trade Union has the right to post its own information in the premises and on the territory of the enterprise in places accessible to employees.",
+
+          "The management also pays for additional working time for employees of elected trade union bodies. Employees are also granted paid holidays of up to 3 days if they organise or participate in events of the Trade Union of regional and national status.",
+
+          "The Collective Agreement also stipulates that the administration cannot dismiss persons elected to trade union bodies within a year after the end of the term for which the person is elected."
+        ]
+      }
+    ],
+    "law_title": "Law of Ukraine",
+    "law_subtitle": ["On ", "Collective Labour Agreement ", "and Contracts"],
+    "law": [
+      {
+        "title": "Article 1",
+        "text": "A collective labour agreement, contract shall be entered into based on the current legislation, obligations assumed by the parties to regulate industrial, labour and socio-economic relations and alignment of interests of employees and employers."
+      },
+      {
+        "title": "Article 3",
+        "text": "A collective labour agreement shall be entered into by and between an employer and one or more trade union bodies, and in the absence of such bodies — by employees' representatives elected and authorized by the staff."
+      },
+      {
+        "title": "Article 5",
+        "text": "The terms and conditions of collective labour agreements and contracts entered into pursuant to the current legislation shall be binding upon the enterprises to which they apply and parties who have entered into them."
+      },
+      {
+        "title": "Article 9",
+        "text": "The provisions of a collective labour agreement shall apply to all employees of enterprises, regardless of whether or not they are members of a trade union, and shall be binding upon both the employer and employees of the enterprise. The provisions of general, sectoral (intersectoral), territorial agreements shall apply directly and shall be binding upon all entities within the area of activity of the parties who have signed the agreement."
+      }
+    ],
+    "about": [
+      {
+        "title": "Parties to the Collective Labour Agreement:",
+        "text": "the employer and the trade union operating in accordance with the charter."
+      },
+      {
+        "title": "Term of the Collective Labour Agreement:",
+        "text": "it shall enter into force upon its signing and shall survive the expiration date until the parties enter into a new or revise the existing agreement. It shall also remain in full and effect in case of change of composition, structure, name of the body authorized by the owner, on whose behalf this agreement has been entered into."
+      },
+      {
+        "title": "Correlation between the legislation and collective labour agreement:",
+        "text": "employment agreements shall only include terms and conditions that improve the position of employees."
+      }
+    ],
+    "our_agreement_title": ["Our ", "collective labour agreement"],
+    "our_agreement": [
+      {
+        "title": "LEGAL VALIDITY",
+        "text": [
+          "This ",
+          "Collective Labour Agreement has been made pursuant to the Law of Ukraine ",
+          "'On Collective Labour Agreements and Contracts', determines the mutual industrial, labour and socio-economic relations between the Administration and the Trade Union Party."
+        ]
+      },
+      {
+        "title": "BINDING NATURE",
+        "text": [
+          "The terms and conditions of the Collective Labour Agreement ",
+          "shall be binding ",
+          "on the Parties who have signed it. In case of any disputes and disagreements, these conditions may not deteriorate the position of employees in comparison with the current legislation of Ukraine."
+        ]
+      },
+      {
+        "title": "UNIVERSAL NATURE",
+        "text": [
+          "The provisions of this Collective Labour Agreement shall apply to all employees and shall be binding upon both ",
+          "the Administration and each member ",
+          "of the staff."
+        ]
+      },
+      {
+        "title": "UNILATERAL CONTINUITY",
+        "text": [
+          "Neither Party who has signed the Collective Labour Agreement ",
+          "may unilaterally stop the compliance ",
+          "with the provisions thereof."
+        ]
+      },
+      {
+        "title": "VALIDITY",
+        "text": [
+          "This Collective Labour Agreement shall be valid in case of change in the composition, structure, and name of the Company, and in case of its reorganization, it may be revised subject to agreement of the Parties. ",
+          "The provisions of this Collective Labour Agreement shall be valid until a new agreement is signed.",
+          ""
+        ]
+      },
+      {
+        "title": "COLLECTIVE NATURE",
+        "text": [
+          "The highest body of the staff shall be ",
+          "the Staff Conference. ",
+          "Delegates to the staff conference shall be elected according to the rules of representation: 60 (sixty) delegates from the Operations Directorate in proportion to the number of employees in the regional network, and 1 (one) delegate from each other Directorate."
+        ]
+      }
+    ],
+    "warning": [
+      "In accordance with Article 11 of the Law of Ukraine",
+      "“On the Organisation of Labour Relations under Martial Law” No. 2136-IX",
+      "at the initiative of the employer",
+      " (or by mutual agreement of the parties), certain provisions of the collective agreement have been suspended"
+    ],
+    "honors": [
+      "According to Labor Initiatives NGO, the Collective Labour Agreement of NOVA POSHTA LLC VPSP has been recognized as the",
+      "“Best Collective Labour Agreement among the Trade Unions of the Country”."
+    ],
+    "proposal": "Want to suggest an improvement to the Collective Agreement? Write to "
+  },
+  "Protection": {
+    "path": "Protection of labor rights",
+    "title": ["Protection", "of labor rights"],
+    "subtitle": [
+      "The main and priority right of the Trade Union ",
+      "is to represent and protect the labor and socio-economic rights and interests of the trade union members."
+    ],
+    "hero_text": [
+      "over",
+      "Appeals for legal protection processed",
+      "The feature of the trade union's human rights activism function is that ",
+      "employees unite independently and on a voluntary basis in order to protect their rights, ",
+      "freedoms, and interests. Human rights activism shall be carried out within the limits of the granted rights and obligations."
+    ],
+    "appeals_chart_title": "Number of appeals by year",
+    "law_subtitle": ["On Trade Unions,", "Their Rights ", "and Guarantees of Activity"],
+    "law": [
+      {
+        "title": "Article 2",
+        "text": "Trade unions shall be set up for the purpose of representing and protecting the labor, socio-economic rights and interests of trade union members."
+      },
+      {
+        "title": "Article 13",
+        "text": "The state shall facilitate to the training of trade union staff, together with trade unions ensure the increase in their knowledge in terms of legal, economic and social protection of employees."
+      },
+      {
+        "title": "Article 21, part 6",
+        "text": "Trade unions shall exercise public control over the payment of salary, compliance with the legislation on labor and occupational health and safety, creation of safe and harmless working conditions, proper production and sanitary conditions, providing the employees with protective clothing, footwear and other means of individual and collective protection."
+      },
+      {
+        "title": "Article 26",
+        "text": "Trade unions and their associations shall have the right to represent the interests of employees in bodies that consider individual labor disputes. Trade unions and their associations shall have the right to represent the interests of employees in resolving collective labor disputes (conflicts) in accordance with the procedure established by legislation. Representatives of trade unions shall participate in the activities of mediation commissions, labor arbitrations and other bodies that consider collective labor disputes (conflicts)."
+      }
+    ],
+    "agreement_title": ["Collective", "labor agreement"],
+    "agreement_text": "The collective labor agreement shall be an agreement between the Administration of Nova Poshta LLC and the Trade Union of Nova Poshta LLC (Nova Poshta LLC VPSP ), which represents the staff. The collective bargaining agreement shall define the mutual production, labor and socio-economic relations between two parties. The provisions of theCollective Bargaining Agreement shall apply to all employees and shall be binding upon them.",
+    "agreement_button": "review",
+    "cases": [
+      {
+        "title": "Bonus reduction",
+        "details": [
+          {
+            "title": "Bonus reduced",
+            "text": "The employee's bonus was reduced by UAH 1,200, he applied for protection to the Trade Union"
+          },
+          { "title": "Applied", "text": "We received the appeal and entered it into the log" },
+          {
+            "title": "Submitting the request",
+            "text": "We wrote to the Director of the Labor Department and Director of HR Management"
+          },
+          {
+            "title": "Providing arguments",
+            "text": "Based on the laws, regulations and Collective Bargaining Agreement, we demand to accrue the deducted funds"
+          },
+          {
+            "title": "Cancelling",
+            "text": "We receive the response on cancellation of the bonus reduction"
+          },
+          {
+            "title": "Resolved",
+            "text": "The employee receives the deducted funds along with the salary"
+          }
+        ]
+      },
+      {
+        "title": "Sick pay",
+        "details": [
+          {
+            "title": "Sick pay",
+            "text": "It was explained to the employee in the salary explanation that the sick pay was accrued, yet it was not credited"
+          },
+          { "title": "Applied", "text": "The employee applied for help to the Trade Union" },
+          {
+            "title": "Submitting the request",
+            "text": "We submitting a request to the accounting department for an explanation of sick pay accrual"
+          },
+          {
+            "title": "Received a response",
+            "text": "The sick and vacation pay accrual department paid part of the salary, and the part for which the social insurance fund is responsible will be paid after consideration of the application"
+          },
+          {
+            "title": "Resolved",
+            "text": "The appeal was resolved, the employee received the explanation"
+          }
+        ]
+      },
+      {
+        "title": "Salary",
+        "details": [
+          {
+            "title": "Incorrect Salary Calculation.",
+            "text": "A Trade Union member complained about unaccounted working hours."
+          },
+          { "title": "Complaint received:", "text": "We logged the member’s complaint." },
+          {
+            "title": "Request submitted:",
+            "text": "Addressed the Motivation Department, conducted analysis, and monitored data verification."
+          },
+          {
+            "title": "Argumentation:",
+            "text": "Based on laws, regulatory acts, and the Collective Agreement, we demanded the funds be recalculated."
+          },
+          {
+            "title": "Result:",
+            "text": "40 hours were added to the salary calculation, and the difference was paid out."
+          },
+          {
+            "title": "Resolution:",
+            "text": "The Trade Union corrected the error and ensured accurate payments."
+          }
+        ]
+      },
+      {
+        "title": "Change in Working Conditions",
+        "details": [
+          {
+            "title": "Change in Working Conditions Due to Health Issues",
+            "text": "An employee with a disability required adjusted working conditions based on medical recommendations."
+          },
+          { "title": "Complaint received:", "text": "We logged the request." },
+          {
+            "title": "Request submitted:",
+            "text": "Prepared inquiries to the employer and provided legal consultations."
+          },
+          {
+            "title": "Argumentation:",
+            "text": "Citing laws, regulatory acts, and the Collective Agreement, we demanded the working conditions be revised."
+          },
+          {
+            "title": "Result:",
+            "text": "Working conditions were adjusted in compliance with medical advice."
+          },
+          {
+            "title": "Resolution:",
+            "text": "The Trade Union successfully defended the employee’s right to a comfortable working environment."
+          }
+        ]
+      },
+      {
+        "title": "Ammunition procurement",
+        "details": [
+          {
+            "title": "Ammunition procurement",
+            "text": "Procurement of Additional Equipment for a Mobilized Member"
+          },
+          { "title": "Complaint received:", "text": "The request was logged." },
+          {
+            "title": "Request submitted:",
+            "text": "Inquiries were prepared and sent to the employer."
+          },
+          {
+            "title": "Actions:",
+            "text": "Referred the request to specialists and negotiated with the employer."
+          },
+          {
+            "title": "Result:",
+            "text": "The necessary equipment was purchased and delivered to the employee."
+          },
+          {
+            "title": "Resolution:",
+            "text": "The Trade Union promptly addressed the member’s needs."
+          }
+        ]
+      },
+      {
+        "title": "Replacement of a Cooler and Increased Water Supply Limit",
+        "details": [
+          {
+            "title": "Replacement of a Cooler",
+            "text": "Employees complained about an old water cooler and insufficient water supply."
+          },
+          { "title": "Complaint received:", "text": "The issue was logged." },
+          { "title": "Request submitted:", "text": "Prepared inquiries to the employer." },
+          {
+            "title": "Actions:",
+            "text": "Initiated a request to the Supply Department and negotiated with the employer."
+          },
+          {
+            "title": "Result:",
+            "text": "The cooler was replaced, and the water supply limit was increased."
+          },
+          {
+            "title": "Resolution:",
+            "text": "The Trade Union’s prompt intervention improved working conditions."
+          }
+        ]
+      },
+      {
+        "title": "Compensation",
+        "details": [
+          {
+            "title": "Compensation for Downtime Due to a Cyberattack.",
+            "text": "Employees were left unable to work due to the unavailability of equipment."
+          },
+          { "title": "Complaint received:", "text": "The issue was logged." },
+          {
+            "title": "Request submitted:",
+            "text": "Inquiries were prepared and sent to the employer."
+          },
+          {
+            "title": "Actions:",
+            "text": "Negotiated with management for compensation during the downtime."
+          },
+          { "title": "Result:", "text": "Employees received bonuses for the downtime period." },
+
+          {
+            "title": "Resolution:",
+            "text": "The Trade Union protected employees’ rights to compensation."
+          }
+        ]
+      },
+      {
+        "title": "Restoration of Labor Rights",
+        "details": [
+          {
+            "title": "Restoration of Labor Rights After Illegal Suspension of Employment Relations.",
+            "text": "An employee discovered their employment relations had been suspended without prior notice."
+          },
+          { "title": "Complaint received:", "text": "The case was logged." },
+          { "title": "Request submitted:", "text": "Prepared inquiries to the employer." },
+          {
+            "title": "Actions:",
+            "text": "Conducted an investigation and requested explanations from the employer."
+          },
+          {
+            "title": "Result:",
+            "text": "The suspension was canceled, and the employee was paid for the downtime period."
+          },
+          {
+            "title": "Resolution:",
+            "text": "The Trade Union restored the employee’s rights through effective advocacy."
+          }
+        ]
+      }
+    ],
+    "rights_title": ["Each employee ", "shall have the right to:"],
+    "rights_list": {
+      "1": [
+        "Protection of his/her labor rights ",
+        "in accordance with the procedure established by the current legislation of Ukraine;"
+      ],
+      "2": ["Working conditions", "meeting sanitary, ", "safety and hygiene requirements;"],
+      "3": ["Social ", "insurance assistance"],
+      "4": [
+        "Rest ",
+        "which is guaranteed by the duration of working hours set by the current legislation of Ukraine and is ensured by the provision of days off, holidays and non-business days, paid annual leave;"
+      ],
+      "5": [
+        "Remuneration of labor without any discrimination ",
+        "and no lower than the minimum amount set by the current legislation of Ukraine;"
+      ],
+      "6": [
+        "Social security in case of disability ",
+        "additional labor and social benefits stipulated by the current legislation of Ukraine and Collective Bargaining Agreement."
+      ]
+    },
+    "appeals_title": ["Most ", "common appeals:"],
+    "appeals": [
+      "Trade union activities",
+      "Financial assistance",
+      "Dismissal",
+      "Salary",
+      "Working conditions",
+      "Mobilisation",
+      "Other",
+      "Leave",
+      "Work schedule"
+    ],
+    "cases_title": "Cases",
+    "first_slide_title": "Bonus reduction",
+    "first_slide": [
+      {
+        "title": "Bonus reduced",
+        "text": "The employee's bonus was reduced by UAH 1,200, he applied for protection to the Trade Union"
+      },
+      { "title": "Applied", "text": "We received the appeal and entered it into the log" },
+      {
+        "title": "Submitting the request",
+        "text": "We wrote to the Director of the Labor Department and Director of HR Management"
+      },
+      {
+        "title": "Providing arguments",
+        "text": "Based on the laws, regulations and Collective Bargaining Agreement, we demand to accrue the deducted funds"
+      },
+      {
+        "title": "Cancelling",
+        "text": "We receive the response on cancellation of the bonus reduction"
+      },
+      {
+        "title": "Resolved",
+        "text": "The employee receives the deducted funds along with the salary"
+      }
+    ],
+    "second_slide_title": "Sick pay",
+    "second_slide": [
+      {
+        "title": "Sick pay",
+        "text": "It was explained to the employee in the salary explanation that the sick pay was accrued, yet it was not credited"
+      },
+      { "title": "Applied", "text": "The employee applied for help to the Trade Union" },
+      {
+        "title": "Submitting the request",
+        "text": "We submitting a request to the accounting department for an explanation of sick pay accrual"
+      },
+      {
+        "title": "Received a response",
+        "text": "The sick and vacation pay accrual department paid part of the salary, and the part for which the social insurance fund is responsible will be paid after consideration of the application"
+      },
+      {
+        "title": "Resolved",
+        "text": "The appeal was resolved, the employee received the explanation"
+      }
+    ],
+    "algorithm_title": ["Algorithm and ", "chronology", " of processing ", "the appeals"],
+    "step": "step",
+    "algorithm_steps": [
+      {
+        "title": "1st day",
+        "text": "We accept your appeal (Facebook, telephone, Viber, request to the Head of PTU, e-mail, etc.)"
+      },
+      {
+        "title": "1st day",
+        "text": "We verify your membership in Nova Poshta LLC VPSP"
+      },
+      {
+        "title": "2nd-3rd day",
+        "text": "We create an algorithm for resolution, consult with the Head of PTU"
+      },
+      {
+        "title": "5th-7th day",
+        "text": "Drawing up a relevant list (appeal/request/submission) for the management"
+      },
+      {
+        "title": "up to the 7th day",
+        "text": "Response to your e-mail that the request is under processing and term of response"
+      },
+      {
+        "title": "7th day",
+        "text": "Closing the appeal requiring no further requests"
+      }
+    ],
+    "period_title": ["Usually, simple appeals", "are resolved in two letters!"],
+    "first_list": [
+      "A detailed explanation of salary",
+      "Leave-related issues",
+      "Consultations on explanatory notes",
+      "Consultations on job description",
+      "Request for contact details with a specific department",
+      "Consultations on financial aid",
+      "Consultations on caring for a sick relative",
+      "Consultation on restoration after parental leave",
+      "Consultation on employment record"
+    ],
+    "first_list_title": ["Appeals resolved", "up to the 7 days"],
+    "second_list_title": ["Appeals resolved", "7th-31st day"],
+    "second_list": [
+      "Reprimands",
+      "Sick pay",
+      "Reduction of employee's working hours",
+      "Transfer of employee to a rate system",
+      "Bonus reduction",
+      "Conflict with a manager",
+      "Ensuring security of employees",
+      "Redundancy",
+      "Working conditions"
+    ]
+  },
+  "Financial_Aid": {
+    "path": "Financial aid",
+    "title": ["Financial", "aid"],
+    "subtitle": [
+      "Financial aid is provided to employees ",
+      "who are members of the Trade Union ",
+      "(are registered) and pay monthly membership fees."
+    ],
+    "button": "get help",
+    "currency": "UAH",
+    "list": [
+      "Birth of a Trade Union Member’s Child",
+      "Registration of a Trade Union Member’s Marriage",
+      "Funeral assistance for a close relative of a trade union member",
+      "Funeral assistance for a trade union member",
+      "Milestone Birthday Celebration",
+      "Reimbursement of Medical Expenses for Close Relatives",
+      "Reimbursement of Medical Expenses for a Trade Union Member",
+      "For Trade Union Members with IDP Status (since 2022) from Areas of Active Combat",
+      "Compensation for Material Damage",
+      "Rehabilitation assistance after injuries sustained while participating in hostilities",
+      "Reimbursement of Expenses for Children's Health and Recreation (Summer Period)",
+      "For Defender’s Day of Ukraine (October)",
+      "For Trade Union Members in Temporarily Occupied Territories"
+    ],
+    "conditions_title": ["Conditions", "for providing financial aid"],
+    "conditions_text": [
+      "The grounds for providing financial aid is an application of a trade union member, his/her relative* or head of the primary trade union with the indication of the actual circumstances in connection with which financial aid",
+      "and a full set of relevant supporting documents are provided."
+    ],
+    "conditions_term_title": [
+      "How long do I need to be a member of the Trade Union",
+      "and pay membership fees to receive the aid?"
+    ],
+    "conditions_term_first_term": "6 months",
+    "conditions_term_first_text": [
+      "Financial aid is provided to employees who",
+      "are members of the Trade Union ",
+      "(are registered) and pay monthly membership fees for more than 6 (six) calendar months."
+    ],
+    "conditions_term_second_term": "12 months",
+    "conditions_term_second_text": [
+      "Medical expenses in case of illness of close relatives",
+      "of a trade union member are compensated to employees who are members of the Trade Union (are registered) for more than 12 (twelve) calendar months."
+    ],
+    "note": [
+      "* — Close relatives of a trade union member include: parents, spouse, children.",
+      "Official and documented",
+      "proof of kinship is required!"
+    ],
+    "limitation_title": ["What are", "the time limits", "for getting the aid"],
+    "first_limit": "2 times a year",
+    "first_limit_text": [
+      "Financial assistance is provided to a member of the Trade Union",
+      "no more than twice a year.",
+      "In exceptional cases (emergency, serious illness, simultaneous coincidence of several events), financial assistance may be provided additionally upon submission of the trade union committee of the PTUO (primary trade union organization) and by decision of the Chairperson of the Trade Union."
+    ],
+    "second_limit": "2 months",
+    "second_limit_text": "The full set of documents for financial aid is accepted no later than 2 months after the date of the event (case).",
+    "documents_title": ["Documents", "for receiving", "financial aid"],
+    "doc_button": "Regulations on the procedure and conditions for providing financial aid ",
+    "docs_modal_button": "Review document",
+    "docs_modal_link": "Download the application",
+    "docs": [
+      {
+        "title": "Treatment of a Trade Union Member",
+        "text": "50% of confirmed expenses, but not more than UAH 6,000",
+        "points": [
+          "Application from the trade union member;",
+          "Copy of passport and tax identification number, or a copy of an ID card (passport in ID-card format);",
+          "Copy of a medical document (extract from an outpatient/inpatient medical record, or a certificate, or a medical report/epicrisis);",
+          "Original financial documents confirming expenses for treatment and/or medications."
+        ]
+      },
+      {
+        "title": "Treatment of a Close Relative",
+        "text": "50% of confirmed expenses, but not more than 6,000 hryvnias",
+        "points": [
+          "Application from the trade union member;",
+          "Copy of passport and tax identification number, or a copy of an ID card (passport in ID-card format);",
+          "Copy of a document confirming family relationship, namely: a copy of a birth certificate / marriage certificate (in case of surname change, include the marriage certificate);",
+          "Copy of a medical document (extract from an outpatient/inpatient medical record, or a certificate, or a medical report/epicrisis);",
+          "Original financial documents."
+        ]
+      },
+      {
+        "title": "Funeral assistance for a trade union member ",
+        "text": "UAH 5,000",
+        "points": [
+          "Statement of a relative of the deceased;",
+          "A copy of the applicant's passport and identification code/a copy of the passport in the form of an ID card;",
+          "Copy of death certificate;",
+          "A copy of a document confirming family ties, namely: a copy of a birth certificate/marriage certificate/relative's passport;",
+          "Certificate from the bank on the opening of the applicant's card account in IBAN format."
+        ]
+      },
+      {
+        "title": "Funeral assistance for a close relative of a trade union member",
+        "text": "from UAH 1750 to UAH 3500",
+        "points": [
+          "Application from the trade union member;",
+          "A copy of the applicant's passport and identification code/a copy of the passport in the form of an ID card;",
+          "A copy of a document confirming family ties, namely: a copy of a birth certificate/marriage certificate/relative's passport;",
+          "Copy of death certificate;"
+        ]
+      },
+      {
+        "title": "Marriage registration",
+        "text": "from UAH 1750 to UAH 3500",
+        "points": [
+          "Application from the trade union member;",
+          "A copy of the applicant's passport and identification code/a copy of the passport in the form of an ID card;",
+          "Copy of marriage certificate;"
+        ]
+      },
+      {
+        "title": "Birth of a child",
+        "text": "from UAH 1750 to UAH 3500",
+        "points": [
+          "Application from the trade union member;",
+          "A copy of the applicant's passport and identification code/a copy of the passport in the form of an ID card;",
+          "Copy of the child's birth certificate"
+        ]
+      },
+      {
+        "title": "50-60-65-year anniversary",
+        "text": "from 1250 to 2500 UAH",
+        "points": [
+          "Statement of the head of the primary trade union organization or jubilee;",
+          "A copy of the passport and identification code of a member of the Trade Union receiving material assistance;"
+        ]
+      },
+      {
+        "title": "Health improvement of a child and recreation",
+        "text": "from UAH 1500 to UAH 3000",
+        "health_text": "up to UAH 3000",
+        "points": [
+          "Application from the trade union member;",
+          "A copy of the applicant's passport and identification code/a copy of the passport in the form of an ID card;",
+          "Copy of the child's birth certificate;",
+          "A copy of the voucher form or a copy of the referral for rehabilitation;",
+          "Copy of medical certificate form No. 079/o;",
+          "Originals of fiscal checks for the payment of the trip, or bank payment orders;"
+        ]
+      },
+      {
+        "title": "War veterans",
+        "text": "from 1250 to 2500 UAH (payment is made annually in October)",
+        "health_text": "up to UAH 2500",
+        "points": [
+          "Application from the trade union member;",
+          "A copy of the applicant's passport and identification code/a copy of the passport in the form of an ID card;",
+          "Copies of documents confirming the participation of a member of the Trade Union in ATO or OOS (certificate of a participant in hostilities of the established model);"
+        ]
+      },
+      {
+        "title": "Trip",
+        "text": "For health improvement",
+        "points": [
+          "Copy of passport and identification code/copy of passport in the form of an ID card;",
+          "Excerpt from the leave order/copy of the application for leave with a manager's visa;",
+          "A copy of the receipt for the payment of part of the ticket price"
+        ]
+      },
+      {
+        "title": "To the mobilized wounded trade unionists",
+        "text": "from UAH 1500 to UAH 3000",
+        "health_text": "up to UAH 3000",
+        "points": [
+          "A copy of the applicant's passport and identification code or a copy of the passport in the form of an ID card;",
+          "A copy of the certificate on the circumstances of the injury/injury;",
+          "A screenshot of the bank details from the application (or a copy of the certificate from the bank) indicating the account IBAN"
+        ]
+      },
+      {
+        "title": "To trade union members in the TOT of Ukraine",
+        "text": "from UAH 1500 to UAH 3000",
+        "points": [
+          "A copy of the applicant's passport and identification code or a copy of the passport in the form of an ID card;",
+          "A copy of the documents confirming the stay in the occupied city/village after 02/24/2022. In the absence of official documents, you can provide a photo of a receipt from a store/gas station against the background of the first page of the passport and geolocation screens;",
+          "A screen of bank details from the application (or a copy of a certificate from the bank) indicating the account IBAN"
+        ]
+      },
+      {
+        "title": "Internally displaced persons",
+        "text": "from UAH 1500 to UAH 3000",
+        "points": [
+          "A copy of the applicant's passport and identification code or a copy of the passport in the form of an ID card;",
+          "A copy of the certificate on the temporary registration of the place of residence or stay of a member of the Trade Union;",
+          "A screen of bank details from the application (or a copy of a certificate from the bank) indicating the account IBAN"
+        ],
+        "additional_text": "* Assistance is not granted based on a screenshot from the 'Diia' mobile application, as such a format of document has no legal validity."
+      },
+      {
+        "title": "Other",
+        "text": "from UAH 1000 to UAH 5000",
+        "points": [
+          "A copy of the applicant's passport and identification code or a copy of the passport in the form of an ID card;",
+          "A copy of documents confirming difficult life circumstances that require compensation**;"
+        ]
+      }
+    ],
+    "template_title": ["Internal", "submission", "template"],
+    "template_text": "Send a package of documents for financial assistance using the template for internal shipments ‘Financial assistance from the Union’.",
+    "template_additional_text": "You can apply for financial assistance using our chatbot.",
+    "points": [
+      "the payment is made to the trade union member’s salary card. You can apply for financial assistance using our chatbot;",
+
+      "payment of aid is made every Friday (or the day before, if it is a public holiday);",
+
+      "if we have any questions about the documents, we will be sure to contact you;",
+
+      "in case of refusal to pay the aid, you will definitely receive feedback on the reason for refusal;",
+
+      " if you have any further questions — feel free to contact the Head of the Trade Union center."
+    ],
+    "important_title": "Please note!",
+    "important_subtitle": ["The Trade Union provides aid", "only to the Trade Union members!"],
+    "important_text": [
+      "To join please fill in the relevant ",
+      "form",
+      "and send it",
+      "Heads of PTUO (primary trade union organization)."
+    ],
+    "link": "DOWNLOAD THE APPLICATION",
+    "conditions_title_healthy": ["Conditions ", "for providing financial assistance for recovery"],
+    "doc_button_healthy": "Regulations on health recovery"
+  },
+  "Sport": {
+    "path": "Sports and leisure",
+    "title": ["Sports and ", "leisure"],
+    "subtitle": [
+      "The Trade Union ",
+      "creates conditions for organized leisure ",
+      "and meaningful recreation of trade union members."
+    ],
+    "first_text": [
+      "We promote the ideas of a healthy lifestyle",
+      "development of physical culture and sports."
+    ],
+    "second_text": [
+      "We organize mass cultural events",
+      "(concerts, excursions, children's events), as well as sports competitions and games (offline/online)."
+    ],
+    "value": ["over", "Mass cultural events"],
+    "statute_recreation_title": "Charter",
+    "statute_recreation_subtitle": ["Main tasks of the", "Trade Union:"],
+    "statute_recreation_text": ["The statutory activity of the", "Trade Union includes:"],
+    "tasks": [
+      "promotion of a healthy and active lifestyle;",
+      "promotion and organization of sports events and competitions;",
+      "promotion and organization of mass cultural events;",
+      "organization of events in the areas of education and personal development of Trade Union members."
+    ],
+    "statutory_activity": [
+      "organization, carrying out and providing cultural and educational, health improvement, physical culture, sports, other work aimed at the satisfaction of social rights and interests of the Trade Union members."
+    ],
+    "activity": [
+      "gifts for nation-wide holidays",
+      "national futsal championships",
+      "regional futsal championships",
+      "national cyber sports tournaments",
+      "national table tennis championships",
+      "national bowling championships"
+    ],
+    "principle_recreation": [
+      "Our principle:",
+      "pro-active attitude is the development of Trade Union members in terms of cultural leisure, sports, opportunities to positively change the company and its environment, achieving high professional and personal results."
+    ]
+  },
+  "I": {
+    "path": "I am the Trade Union",
+    "title": ["I am ", "the Trade Union"],
+    "subtitle": [
+      "You are the Trade Union.",
+      "We are uniting to change working conditions for the better",
+      "Here the",
+      "rights and interests of trade union members of Nova Poshta Group of Companies are protected",
+      ""
+    ],
+    "list": [
+      {
+        "text": "Trade Union is",
+        "text_accent": "legal protection"
+      },
+      {
+        "text": "Trade Union is",
+        "text_accent": "financial aid"
+      },
+      {
+        "text": "Trade Union is",
+        "text_accent": "sports, recreation, leisure"
+      }
+    ],
+    "link": "Use the contact form",
+    "channels_bots_label": "Write to us - we will answer immediately",
+    "channels_socials_label": "Social networks and mail",
+    "about_title": ["About the Trade Union of Employees ", "NOVA POHSTA”"],
+    "about": [
+      "The Trade Union of Employees of NOVA POHSTA is an association of people who ensure the daily work of one of the largest logistics companies in Ukraine and want to have a strong common voice on issues of labor, safety and fair conditions.",
+      "Our goal is to protect the labor rights of employees, support in difficult situations, constructive dialogue with the employer and create transparent rules where the interests of people are taken into account at all levels.",
+      "We are not uniting against the company, but for respect for employees, decent working conditions, a safe working environment and the opportunity for everyone to be heard."
+    ],
+    "abuot_link": "Contact us",
+    "channels_title": "Communication channels",
+    "channels_subtitle": "Choose a convenient way to contact you",
+    "channels_text": [
+      "Follow news and promotions",
+      "Beautiful photos and interesting stories",
+      "Video about the trade union and advice",
+      "Telegram-bot Trade Union - all answers quickly and conveniently",
+      "Viber-bot Trade Union - all answers quickly and conveniently",
+      "Secure messages",
+      "help@profspilka.org",
+      "+38 (044) 591-11-11",
+      "Kyiv, Naberezhna st., 1",
+      "Join our Viber community",
+      "Subscribe to our Telegram channel",
+      "More information on our website"
+    ],
+    "channels_subtitles": ["Social networks", "Messengers & e-mail", "Official contacts"],
+    "channels": [
+      "Facebook",
+      "Instagram",
+      "Youtube",
+      "Telegram",
+      "Viber",
+      "WhatsApp",
+      "Email",
+      "Phone",
+      "Head office",
+      "Viber community",
+      "Telegram channel",
+      "Our website"
+    ],
+    "channels_link_text": "Go",
+    "advantages_title": ["Benefits", "of being a trade union member"],
+
+    "advantages": [
+      {
+        "first_text": "",
+        "accent_text": "receiving free legal advice",
+        "second_text": "on labor law, active protection of rights;"
+      },
+      {
+        "first_text": "",
+        "accent_text": "being protected",
+        "second_text": "from violations of labor rights (from dismissals, redundancies, etc.);"
+      },
+      {
+        "first_text": "receiving ",
+        "accent_text": "assistance in restoring rights,",
+        "second_text": " exercising rights and enforcing laws;"
+      },
+      {
+        "first_text": "",
+        "accent_text": "influencing the positive changes",
+        "second_text": " in the company in which you work;"
+      },
+      {
+        "first_text": "influencing",
+        "accent_text": "the formation of corporate culture;",
+        "second_text": ""
+      },
+      {
+        "first_text": "",
+        "accent_text": "being a part of a great team",
+        "second_text": "with common ideas and beliefs;"
+      },
+      { "first_text": "receiving  ", "accent_text": "financial aid;", "second_text": "" },
+      {
+        "first_text": "being able to",
+        "accent_text": "win a vacation voucher ",
+        "second_text": "(summer/winter);"
+      },
+      {
+        "first_text": "",
+        "accent_text": "participating in cultural,",
+        "second_text": "sports, online events of the Trade Union;"
+      },
+      {
+        "first_text": "receiving ",
+        "accent_text": "gifts for yourself and your children;",
+        "second_text": ""
+      }
+    ],
+    "tell_title": ["Tell us ", "what you are", " in the Trade Union"],
+    "tell_text": "Send a link to a friend or colleague, let him/her join too!",
+    "review_title": ["Feedback and thanks", " from our trade union members"],
+    "reviews": [
+      {
+        "text": "Good afternoon, the issue has been resolved, the funds have been returned. Thank you for your help.",
+        "name": "Kseniia L.",
+        "address": "Dnipropetrovsk dep."
+      },
+      {
+        "text": "Your team and you did a good deed, I was reinstated at work. Thank you so much 🙏🏼",
+        "name": "Denys Kh.",
+        "address": "Zaporizhzhia dep."
+      },
+      {
+        "text": "Thank you for the information. I was not aware of the bonus for “loading/unloading a vehicle outside working hours at the branch”. I am familiar with the methodology and have no complaints.",
+        "name": "Ivan H.",
+        "address": "Lviv dep."
+      },
+      {
+        "text": "Thank you for your help. The problem has been resolved. If it weren't for the Trade Union, I would have been charged for a large amount of clothing that I never used.",
+        "name": "Illia K.",
+        "address": "Poltava dep."
+      },
+      {
+        "text": "Good afternoon! The reprimand has been withdrawn! I'm very grateful for your help, I wouldn't have managed this without you.",
+        "name": "Mariia S.",
+        "address": "Kharkiv dep."
+      },
+      {
+        "text": "Thank you so much! Thanks to the Trade Union's help, we managed to get a positive resolution. The funds have been returned.",
+        "name": "Viktor B.",
+        "address": "Kyiv dep."
+      },
+      {
+        "text": "I want to thank you for the help with the booking, it was booked yesterday evening. Thank you so much for the prompt help, the issue was resolved quickly and fairly. Thank you.",
+        "name": "Rostyslav K.",
+        "address": "Kyiv dep."
+      }
+    ],
+    "invite_title": ["Invite friends", "and get incentives!"],
+    "first": ["Invite a friend to join the", "Trade Union"],
+    "second": ["Help him/her", "fill in", "the Application Form"],
+    "third": ["Send the Application to the", "Trade Union", "head of your regional center"],
+    "fourth": [
+      "E-mail us",
+      "at",
+      " and indicate that you have invited a friend and would like to receive an incentive"
+    ],
+    "fifth": ["Get", "a branded gift or certificate for active leisure"],
+    "subscription_title": ["Want", "to receive news?"],
+    "subscription_text": "Follow the news in messengers:",
+    "subscription_button": "subscribe",
+    "subscription_error": "Please enter your email.",
+    "subscription_chat_bot_text": "Our chatbot is here"
+  },
+  "Appeal": {
+    "path": "Appeal",
+    "title": ["Appeal", "to the Trade Union"],
+    "hero_text": "An employee's appeal to the Trade Union is an official statement of a request, proposal, or complaint addressed to the elected body of the primary trade union organisation for the protection of labour and socio-economic rights and interests.",
+    "appeal_types_title": [
+      "There are ",
+      "three types of appeals",
+      ", which differ in the complexity of the request, the time needed to resolve it, and the ways it is resolved"
+    ],
+    "appeal_types": [
+      {
+        "name": "“Question and Answer”",
+        "text": "A type of appeal with simple questions that usually do not require additional resources to resolve.",
+        "term": "The processing time is 24 hours from the date of receipt.",
+        "examples_title": "Most often these are:",
+        "examples": [
+          "consultations on providing financial assistance",
+          "appeals regarding sick leave payments",
+          "consultations on leave",
+          "appeals regarding Trade Union competitions and projects",
+          "consultations on explanatory notes",
+          "and so on"
+        ]
+      },
+      {
+        "name": "“Consultation”",
+        "text": "A type of appeal where the actions listed under “Question and Answer” are not enough to provide an answer/consultation, and it is necessary to study the legal and regulatory framework, involve an external resource (including consultants) and/or send a request to the support office/management in order to provide an exhaustive answer to the trade union member's request.",
+        "term": "The processing time is up to 7 days from the date of receipt.",
+        "examples_title": "Most often these are:",
+        "examples": [
+          "appeals regarding salary",
+          "consultations on redundancy",
+          "requests for contact information from a specific department",
+          "consultation on reinstatement after maternity leave",
+          "consultation on length of service",
+          "and so on"
+        ]
+      },
+      {
+        "name": "“Request”",
+        "text": "A type of appeal where, in addition to the actions listed under “Consultation”, additional measures are required (a series of correspondence, presenting a legal position, defending the employee's interests, writing official requests or submissions, etc.) to restore the employee's lawful labour or socio-economic rights, their legal protection, representation of their interests, etc.",
+        "term": "The processing time is up to 27 days from the date of receipt (in some cases the period may be longer).",
+        "examples_title": "Most often these are:",
+        "examples": [
+          "appeals regarding a reprimand",
+          "unlawful dismissal of an employee",
+          "reduction of an employee's working hours",
+          "appeals regarding bonus reduction",
+          "appeals regarding the provision of PPE (personal protective equipment)",
+          "appeals regarding working conditions",
+          "and so on"
+        ]
+      }
+    ],
+    "cta_title": "Want to contact the Trade Union for help?",
+    "cta_text_before": "Send your question to ",
+    "cta_text_middle": " or use our ",
+    "cta_chatbot_label": "chatbot",
+    "cta_chatbot_button": "chatbot",
+    "faq": [
+      {
+        "title": ["A detailed explanation", "of salary"],
+        "points": [
+          {
+            "name": "Payslips are sent to everyone's corporate email. If you are not receiving them, please submit a request to the Service Desk.",
+            "information": []
+          },
+
+          {
+            "name": "Nova Poshta employees have access to the Nova Workspace mobile app. To view your payslip, go to the 'Salary' > 'Payslip' section and select the relevant period.",
+            "information": []
+          },
+
+          {
+            "name": "If you do not have a corporate login and password, please contact your manager or submit a request to the employee support line.",
+            "information": []
+          }
+        ]
+      },
+      {
+        "title": ["Why no ", "sick pay is accrued?"],
+        "points": [
+          {
+            "name": "The decision to pay aid or deny assigning the aid is made by the commission or employer's representative within 10 calendar days.",
+            "information": []
+          },
+
+          {
+            "name": "The first 5 days are paid by the employer and this amount is paid together with the salary. Payment for other days of sick leave will be made after compensation by the social insurance fund following the application.",
+            "information": []
+          },
+
+          {
+            "name": "From September 1, 2021, all sick leaves are issued in a digital way. It is necessary to notify the employer of sick leave opening.",
+            "information": []
+          }
+        ]
+      },
+      {
+        "title": ["Should I write an", "explanatory note?"],
+        "points": [
+          {
+            "name": "Yes, one should write an explanatory note, as it is a crucial factor in the further protection by the Trade Union. It should be noted:",
+            "information": [
+              "Is there a violation and to what extent is it significant/insignificant (what does it affect and has it caused damage)?",
+              "All the reasons, facts and arguments about the impossibility of avoiding the violation (and why you are not guilty of such an offense) and provide confirmation (photos, screenshots, etc.);",
+              "Other excusable circumstances.",
+              "",
+              "",
+              ""
+            ]
+          },
+
+          {
+            "name": "In addition, the law fails to specify the time limit for providing an explanation, yet it is necessary to respond to each letter that you will provide an explanation.",
+            "information": []
+          }
+        ]
+      },
+      {
+        "title": ["How to receive", "financial aid?"],
+        "points": [
+          {
+            "name": "In order to receive financial aid you need to:",
+            "information": [
+              "Be a member of the Trade Union for more than six calendar months (in some cases for one calendar year);",
+              "Submit a set of documents for financial aid no later than 2 months after the date of the event.",
+              "Send the set of documents for financial aid using the internal submission template 'Financial aid from the Trade Union'.",
+              "",
+              "",
+              ""
+            ]
+          },
+
+          {
+            "name": "More information about financial aid from the Trade Union and the internal submission template is available on the Financial aid.",
+            "information": []
+          },
+
+          {
+            "name": "If you have any further questions — feel free to contact the Head of your Trade Union center.",
+            "information": []
+          }
+        ]
+      },
+      {
+        "title": ["Leave-related", " issues"],
+        "points": [
+          {
+            "name": "The basic annual leave can be divided into parts. One vacation must be at least 14 calendar days. This indivisible part does not have to be used first. That is, if the leave is 24 calendar days, the legal option is to first use 10 calendar days of leave, for example, by one-two days, and then — the indivisible 14 days.",
+            "information": []
+          },
+
+          {
+            "name": "Annual leave is granted based on the leave schedule. Yet this schedule can at any time be amended if the employee so desires and unless the employer objects thereto.",
+            "information": []
+          },
+
+          {
+            "name": "Term of leave pay — 3 calendar days prior to the commencement of leave. Leave pay is paid to the employee before the leave, unless otherwise stipulated by the agreement between the employee and the employer. The employee may specify the desired period of leave in the application.",
+            "information": []
+          },
+
+          {
+            "name": "The employer may not forcibly send an employee on leave at his/her own expense.",
+            "information": []
+          }
+        ]
+      },
+      {
+        "title": ["Issues on ", "a job description"],
+        "points": [
+          {
+            "name": "Job descriptions are mandatory HR documents. To be developed for all positions stipulated by the staffing schedule. To be drawn up in two copies: the first one is to be kept with the HR department, the second one is to be kept with the head of the subdivision.",
+            "information": []
+          },
+          {
+            "name": "As a rule, the job description consists of the following sections:",
+            "information": [
+              "Tasks and responsibilities.",
+              "Rights.",
+              "Liability.",
+              "Must-know.",
+              "Qualification requirements.",
+              "If necessary, it can be supplemented with other sections."
+            ]
+          },
+
+          {
+            "name": "Making any amendments is possible only under the order of the head subject to the consent of the employee. The description and amendments thereto are approved by the trade union or another authorized body of the staff.",
+            "information": []
+          }
+        ]
+      }
+    ]
+  },
+  "User_agreement": {
+    "title": "User Agreement",
+    "description": [
+      "This Agreement defines the terms of use of materials and services of the site by Users",
+      "(hereinafter - 'Site')."
+    ],
+    "first_title": "General Terms",
+    "first_text": [
+      "The use of materials and services of the Site is regulated by the norms of the current legislation of Ukraine.",
+      "This Agreement is a public offer. By accessing the materials of the Site, the User is considered to have joined this Agreement.",
+      "The Administration of the Site has the right to unilaterally change the terms of this Agreement at any time. Such changes become effective after 3 (Three) days from the moment of posting the new version of the Agreement on the site. If the User disagrees with the changes made, he must refuse access to the Site, stop using the materials and services of the Site."
+    ],
+    "second_title": "User Obligations",
+    "second_text": [
+      "The user agrees not to take actions that may be considered as violating Ukrainian legislation or norms of international law, including in the field of intellectual property, copyright and/or related rights, as well as any actions that lead or may lead to a violation normal operation of the Site and the services of the Site.",
+      "Using the materials of the Site without the consent of the rights holders is not allowed. For the lawful use of the materials of the Site, it is necessary to conclude license agreements (obtain licenses) from the Rights Holders.",
+      "When citing materials from the Site, including copyrighted works, a reference to the Site is mandatory.",
+      "Comments and other entries of the User on the Site must not conflict with the requirements of the legislation of Ukraine and generally accepted norms of morality and morality.",
+      "The user is warned that the Site Administration is not responsible for visiting and using external resources, links to which may be contained on the site.",
+      "The User agrees that the Site Administration is not responsible and has no direct or indirect obligations to the User in connection with any possible or incurred losses or damages related to any content of the Site, registration of copyright rights and information about such registration, goods or services available on or obtained through external sites or resources or other contacts of the User, which he entered using the information posted on the Site or links to external resources."
+    ],
+    "third_title": "Other Terms",
+    "third_text": [
+      "All possible disputes arising from this Agreement or related to it shall be resolved in accordance with the current legislation of Ukraine.",
+      "Nothing in the Agreement can be understood as the establishment between the User and the Site Administration of agency relations, partnership relations, joint activity relations, personal employment relations, or any other relations not expressly provided for in the Agreement.",
+      "Recognition by the court of any provision of the Agreement as invalid or unenforceable does not imply the invalidation of other provisions of the Agreement.",
+      "Inaction on the part of the Site Administration in the event of a violation by any of the Users of the provisions of the Agreement does not deprive the Site Administration of the right to later take appropriate actions to protect its interests and protect copyrights on the Site's materials, which are protected in accordance with the law."
+    ],
+    "last_point": "The user confirms that he is familiar with all clauses of this Agreement and unconditionally accepts them."
+  },
+  "News": { "path": "News" },
+  "Photo": { "path": "Photo" },
+  "Search": {
+    "title": ["Result", "search by query:"],
+    "text": "The request was for the following words:",
+    "warning": [
+      "Please note",
+      "search is currently running in test mode. The database connection is not configured."
+    ]
+  },
+  "Subscription": {
+    "title": "Congratulations!",
+    "successText": ["Subscription to the news at the e-mail address ", " completed!"],
+    "errorText": ["Subscription to news by e-mail address", " checkout failed. Please try again."],
+    "existsText": [
+      "Subscription to news by e-mail address",
+      " registration failed. This address is already in use."
+    ],
+    "confirmationSuccess": "Subscription successful",
+    "confirmationError": "Failed to subscribe. Please try again later.",
+    "confirmationExists": "This address has already been subscribed to."
+  },
+  "UnSubscription": {
+    "title": "Congratulations!",
+    "successText": [
+      "You have unsubscribed from the newsletter at the email address ",
+      " has been canceled!"
+    ],
+    "errorText": [
+      "Unable to unsubscribe from the newsletter at the email address ",
+      ". Please try again."
+    ],
+    "existsText": [
+      "Unable to unsubscribe from the newsletter at the email address ",
+      ". This address is already in use."
+    ],
+    "confirmationSuccess": "Unsubscribe successfully",
+    "confirmationError": "Unable to unsubscribe. Please try again later.",
+    "confirmationExists": "This email address has already been unsubscribed before."
+  },
+  "Health": {
+    "title": "Health improvement",
+    "path": "Health improvement",
+    "wellnessTrips": "Wellness trips <strong>{season}</strong>",
+    "materialHelp": "Material aid for wellness <strong>{participants}</strong> on Defender of Ukraine Day and rehabilitation after injuries during military action",
+    "helpForChildren": "Material aid <strong>{help}</strong> for children of Union members",
+    "season": "in summer and winter",
+    "participants": "military personnel",
+    "help": "for wellness and recreation",
+    "variant_title": ["Rehabilitation ", "of trade union members"],
+    "wellnessTrips_details": {
+      "title": "Health care vouchers for trade union members",
+      "text": [
+        "Health care vouchers ",
+        "are distributed among primary trade union organizations",
+        " by decision of the central committee according to quotas in proportion to the number of PPO members and the PPO budget."
+      ]
+    },
+    "materialHelp_details": {
+      "title": "Rehabilitation for combatants",
+      "text": [
+        "Payment of material assistance for the recovery of combatants - members of the Trade Union ",
+        "on the occasion of the Day of the Defender of Ukraine"
+      ]
+    },
+    "rehabilitationHelp": {
+      "title": "Rehabilitation of mobilized trade unionists",
+      "text": [
+        "Compensation for the rehabilitation of mobilized trade unionists after ",
+        "being injured while participating in hostilities",
+        " and other war-related cases."
+      ]
+    },
+    "childrenRehabilitation": {
+      "title": "Healthcare for children",
+      "text": [
+        "Compensation of expenses for health care in Ukraine during the summer period (from 01.06 to 31.08) for children of Trade Union members",
+        "aged 6 to 13 years inclusive."
+      ]
+    },
+    "treatment": {
+      "title": "Compensation of costs related to the treatment of a Trade Union member",
+      "text": ["Compensation of costs related to the treatment of a Trade Union member"]
+    },
+    "treatmentRelative": {
+      "title": "Compensation of costs related to the treatment of relatives",
+      "text": [
+        "Compensation of costs related to the treatment of a close relative (children, parents, spouse) of a Trade Union member;"
+      ]
+    },
+    "periods": {
+      "summer_winter": "annually, summer and winter",
+      "october": "annually, October",
+      "as_needed": "as needed",
+      "summer": "annually, June - August"
+    },
+    "documents": "Required documents",
+    "template_title": ["Internal ", "shipping", " template"],
+    "template_subtitle": [
+      "Send a package of documents to receive financial assistance using the internal mailing template ",
+      "Material Assistance from the Trade Union"
+    ],
+    "template_points": [
+      "payment is made to the salary card of the Trade Union member.;",
+      "the payment of benefits is made every Friday (or the day before, if it is a holiday);",
+      "if we have any questions regarding the documents, we will definitely contact you;",
+      "in the event of a refusal to pay the benefit, you will definitely receive feedback with the reason for the refusal;",
+      "if you have additional questions, contact the Head of the Trade Union Branch."
+    ],
+    "template_desc": "You can apply for financial assistance using our chatbot",
+    "quantity_title": ["Number ", "of vouchers issued"],
+    "places_title": ["Recreation facilities selected ", "for vouchers during 2017–2026"],
+    "places_subtitle": [
+      "Each boarding house is rated by trade union members using a specially developed system from 1 to 5 points. ",
+      "From 4.3 to 5 points",
+      " - this is how our employees rated the boarding houses where they rested"
+    ],
+    "places_title_second": [
+      "What to do if you didn't win a voucher? The trade union ",
+      "offers preferential terms",
+      " for purchasing vouchers to partner boarding houses!"
+    ],
+    "about_voucher": [
+      "The trip includes accommodation for two people in a standard room and three meals a day for 7 days. The union pays 80% of the cost of the trip, and the union member must pay 20% of the cost of the trip, round-trip travel, and personal expenses.",
+      "The trip includes accommodation for two people in a standard room and three meals a day for 7 days. ",
+      "he union pays 80% of the cost of the trip, and the union member must pay 20% of the cost of the trip, round-trip travel, and personal expenses."
+    ],
+    "participation_rules": [
+      "joined the Trade Union at least one year before the date of submission of the application for participation in the draw;",
+      "continuously pay dues to the Trade Union throughout the year;",
+      "did not receive financial assistance during the last year prior to the draw (exceptions are UBD, anniversary benefits, burial benefits, and newly introduced financial assistance for wartime);",
+      "have not received travel vouchers for the past four years."
+    ],
+    "participation_titles": ["Who can participate in the draw? ", "Trade union members", " who:"],
+    "participation_details": [
+      "The draw of vouchers is held in the “live” mode in the Facebook group of each branch, which guarantees transparency and fairness in the distribution of vouchers. We also invite observers from trade union committee members, trade union group organizers, participants of the draw and independent persons to the draw. Winners are selected using the website random.org.",
+      "If the winner refuses to use the received voucher, the right to receive such a voucher passes to the next trade union member in the draw list, who will be selected at random. The voucher is provided only to a member of the Trade Union, without the right to transfer it to other persons."
+    ],
+    "places": [
+      {
+        "name": "Recreation center “Source of Health”",
+        "description": "The cost of the tour includes accommodation in rooms of the “junior suite” category, three meals a day in the own dining room, children's entertainment programs, free Wi-Fi, access to the pool and parking. The recreation center has a playground, gazebos with barbecues, a relaxation area, a parking lot, as well as a bicycle rental point.",
+        "address": "Kherson region, Genichesky district, Genicheska girka village, Azovskaya st., 97."
+      },
+      {
+        "name": "Sadiba “Chersak”",
+        "description": "Accommodation in comfortable junior suite rooms with three meals a day in the dining room, as well as access to Wi-Fi and the pool is included in the price of the tour. In addition, guests are offered children's animation, parking, a barbecue area, gazebos, a playground and bicycle rental.",
+        "address": "Ivano-Frankivsk region, Mykulychyn village"
+      },
+      {
+        "name": "Golden Sands Resort",
+        "description": "The cost of the holiday includes accommodation in cozy junior suite rooms, three meals a day in the dining room, as well as access to the pool, parking and Wi-Fi. The territory has a playground, picnic areas with barbecues, gazebos for relaxation, a relaxation area and bicycle rental. Animation programs are provided for children.",
+        "address": "Zaporizhzhya region, Akimovsky district, Kyrylivka village, kosa Peresyp,36"
+      },
+      {
+        "name": "Recreation center “Amulet”",
+        "description": "Accommodation in rooms of the “junior suite” category with three meals a day in the dining room is included in the price of the tour. You will also get access to Wi-Fi, a swimming pool, a car park, children's animation and bicycle rental. The base is equipped with a playground, barbecue areas, picnic pavilions and a recreation area.",
+        "address": "Kherson region, Holoprystan district, Zaliznyi Port village, Shkilna st., 2A"
+      },
+      {
+        "name": "Health spa complex “Trembita",
+        "description": "The tour price includes accommodation in comfortable rooms of the “junior suite” category, three meals a day in the dining room, access to the pool and Wi-Fi. The territory of the recreation center includes a playground, barbecue areas, gazebos, a car park and bicycle rental. Entertainment animation programs are available for children.",
+        "address": "Transcarpathian region, Khust district, village of Velyatino, Dumentsi tract."
+      },
+      {
+        "name": "Hotel complex “Nebokray”",
+        "description": "The cost of the tour includes accommodation in junior suites, meals three times a day in the dining room, children's animation, use of the pool, Wi-Fi and parking. The territory has a playground, barbecue areas with gazebos, bike rental and a recreation area for the whole family.",
+        "address": "Ivano-Frankivsk region, city of Yaremche"
+      }
+    ],
+    "reviews_title": ["Reviews of trade union members about", " vacationing with the Trade Union"],
+    "reviews": [
+      {
+        "author": "Dmytro Ralets",
+        "address": "Manor 'Chersak' village of Mykulychyn, summer vacation 2023",
+        "description": "The impressions are wonderful, the summer Carpathians are simply incredible. I rested in 'Chersak', the room is clean, tidy. The food is quite acceptable, on the territory there is a swimming pool, a bathhouse, a kolyba for relaxation, a playground."
+      },
+      {
+        "author": "Natalia Glushko",
+        "address": "Hotel complex 'Nebokray' village Yaremche, summer vacation 2024",
+        "description": "The recreation center is very comfortable and tidy. The staff is friendly and will always advise and tell you who to contact about excursions. The location of the base is in a good place, nearby there are enclosures with wild animals, the Carpathians in miniature, the Maiden's Tears waterfall. I am satisfied with my vacation, I liked everything very much, the food is delicious and varied. I would be happy to come back here!"
+      },
+      {
+        "author": "Sushko Yuliya",
+        "address": "Manor 'Chersak' village of Mykulychyn",
+        "description": "This is a true reset for the soul and body, especially for Kharkiv residents who have endured difficult times under shelling. The hotel is located in a picturesque area, surrounded by mountains, creating a unique atmosphere of peace and safety. Clean air, breathtaking views, and caring staff helped me fully recover from the stress caused by the war. The hotel rooms are equipped with everything necessary for a comfortable stay, and the food is a separate delight! Hiking on mountain trails restores both physical and psychological health. For Kharkiv residents looking for a place to relax and recover from stress, 'Chersak' is the perfect spot. You can visit with family or friends, and everyone will find something special. Kharkiv residents seeking peace and rest after tough events will definitely appreciate this little paradise. Thanks to the Union for the incredible vacation!"
+      },
+      {
+        "author": "Suslo Yuliya",
+        "address": "Manor 'Chersak' village of Mykulychyn",
+        "description": "I rate everything 5 out of 5. My family and I really enjoyed it. If there is another opportunity to visit, I would definitely take advantage of it. There is only one downside, though it is not related to you – the poor road when driving up or down the estate. It feels like the suspension might fall apart. Other than that, everything was great. Another downside, though again not related to you, was the poor guide who took us up the mountains. Other than that, everything was perfect. Thank you very much for the opportunity to relax in such a paradise-like place. Everything was truly amazing. Thanks again!"
+      },
+      {
+        "author": "Stychynska Tetiana",
+        "address": "Manor 'Chersak' village of Mykulychyn",
+        "description": "Great thanks to the union and the Chersak Estate staff for the individual approach to everyone, even the children. The staff is friendly, welcoming, smiling, and polite. I can't find enough words to express my gratitude. Everything felt very homey. I had some issues with my eye, and at 10 PM, the administration even found us chamomile tea. They truly deserve the highest ratings!"
+      },
+      {
+        "author": "Smorshok Marina",
+        "address": "Manor 'Chersak' village of Mykulychyn",
+        "description": "My family and I are very satisfied with our stay at Chersak Estate. Everything is clean, with a well-kept territory, very delicious food, and large portions. We, two adults and a 5-year-old child, were completely full after two portions! A special thanks to the staff, all of whom are very polite and friendly, especially the admin-waiter, Hennadiy. He is a great guy and helped us with everything. 🤗 We all became one big family, one team, one great movement! 👍🏻✌🏻😁 Thank you very much for the wonderful vacation! I hope we will come back again!"
+      }
+    ]
+  },
+  "Join": {
+    "title": ["Hello!", " We are glad that you have decided ", "to join our team!"],
+    "subtitle": "Here, you will find a convenient, step-by-step guide for filling out an application to join the trade union group of companies 'NOVA'",
+    "path": "How to Enroll?",
+    "step_1_title": [
+      "Step 1.",
+      " First, choose the form you need. It depends on who your employer is."
+    ],
+    "step_2_title": [
+      "Step 2.",
+      " Print the selected application and fill it out. We explain how to fill it out correctly below."
+    ],
+    "step_3_title": ["Step 3.", " Filling out the forms."],
+    "step_4_title": [
+      "Step 4.",
+      " Leave the upper left corner empty; the head of your cell should fill it."
+    ],
+    "step_5_title": ["Step 5.", " Enter today&#39;s date below and sign."],
+    "step_6_title": [
+      "Step 6.",
+      " Below the dotted line you will see an additional statement. You must also fill it out."
+    ],
+    "step_7_title": ["Step 7.", " Check if everything is filled out."],
+    "step_3_text": [
+      "In ",
+      "the upper right corner",
+      ", fill in your information: the region in which you work, your last name, first name, patronymic in Ukrainian in the genitive case, indicate your taxpayer registration card number (you know it as TIN or identification number), as well as the contact phone number on which Viber or Telegram is open."
+    ],
+    "step_5_text": "Be sure to put a cross in the appropriate box indicating whether you have children under the age of 14. If so, enter their date of birth and last name, first name, and patronymic in Ukrainian in the nominative case.",
+    "step_6_text": "Write your last name, first name, and patronymic in Ukrainian in the genitive case. Below, put today's date and your signature.",
+    "step_7_text": "Make sure that all fields marked with red elements are filled in.",
+    "heading": [
+      "Region in which you work",
+      "Last name, First name, Patronary name",
+      "Last name, First name,",
+      "Patronary name"
+    ],
+    "congratulations": "Congratulations! You have completed the application for joining the Trade Union. We are almost there! You should take this application to your manager, who will help you send it using the internal mailing template to the Head of your Trade Union branch. Welcome to the family of trade unionists!",
+    "managers_text": [
+      "What should you do if you are a ",
+      "manager",
+      " who has been presented with an application for membership in the Trade Union? We will explain it step by step below. ",
+      "The application for membership must be sent using the",
+      "“Documents in ___PPO” template.",
+      "Choose your software"
+    ],
+    "modal_awis": [
+      "Step 1. If you have the “Avis” version of the software, click “documents” in the menu.",
+      "Step 2. Select “express invoice”",
+      "year 3. In the open express invoice window, click “CREATE” – “INTERNAL SHIPMENT”",
+      "Step 4. Click the “Trade Union” folder and select the desired option from the templates. Select the “Documents in ___PPO” template. Please note that the name and recipient will be different for each PPO, it depends on the region in which you work. That is, if you are in Lviv, the template will be called “Documents in Lviv PPO” – Poleshko Ihor, etc."
+    ]
+  },
+  "Defenders": {
+    "title": "Our Heroes",
+    "subtitle": "We support every union member serving in the defense of Ukraine.",
+    "btn": "Join",
+    "path": "Our Heroes",
+    "join": ["Join ", "our fundraisers"],
+    "current": {
+      "title": "The Union is always there for its own!",
+
+      "support": "We support our union members in the most crucial moments. Here, you can contribute to current fundraisers and the needs of our mobilized colleagues as part of the <red>“One of Our Own for Our Own”</red> project.",
+      "target_title": "These are targeted fundraisers for real requests:",
+      "points": [
+        "cars and repairs",
+        "charging stations",
+        "drones and equipment",
+        "other urgent needs."
+      ]
+    },
+    "numbers": [
+      "Total amount of aid provided",
+      "Mobilized trade union members",
+      "Projects completed",
+      "Financial assistance",
+      "Potentially lost membership contributions"
+    ],
+    "project_name": "Project",
+    "project_title": ["Support", " Projects"],
+    "projects": [
+      {
+        "name": "Protect the Defende",
+        "description": "<b2>The </b2> <b1>«Protect the Defender»</b1> project helped fulfill <b2>246 combat needs</b2> — from gear to ammunition. Implemented jointly with Nova Poshta, the project provided soldiers with everything necessary to carry out combat missions.",
+        "text": "Total aid"
+      },
+      {
+        "name": "Poncho-Tent",
+        "description": "In 2022, we ensured our defenders had everything they needed for field conditions. <b1>500 poncho-tents</b1> <b2>made of waterproof material have already been delivered to the military.</b2>",
+        "text": "Project cost"
+      },
+      {
+        "name": "Waterless Shower",
+        "description": "<b2>In 2023, the union delivered</b2> <b1>700 waterless shower kits</b1> <b2>and energy bars</b2> to support fighters on the front line - essentials that help maintain hygiene and restore strength in field conditions.",
+        "text": "Initiative cost"
+      },
+      {
+        "name": "Folding Knives",
+        "description": "<b2>In 2024, mobilized</b2> <b1>colleagues received folding knives.</b1> These gifts served as a token of support and gratitude, as well as a practical tool useful in everyday service.",
+        "text": "Project cost"
+      },
+      {
+        "name": "Tourniquets ",
+        "description": "<b2>In 2025, we launched a new aid initiative —</b2> the purchase of Ukrainian-made <b1>tourniquets</b1>. 801 tourniquets have been purchased, which can save lives.",
+        "text": "Total aid"
+      }
+    ],
+    "projects_text": "Projects ongoing",
+    "dynamic_title": ["General ", "Financial Indicators"],
+    "helps_title": ["Profile-Based", " Professional Support:"],
+    "helps_items": [
+      {
+        "title": "Free Legal Aid and Military Rights",
+        "text": [
+          "<b1>Specialized professional assistance is required</b1> to address the needs of mobilized employees during their military service. Please note that the Trade Union specializes exclusively in labor law.",
+          "<b1>For free legal assistance and information</b1> regarding the rights and guarantees of service members, veterans, and their families, we recommend contacting the following NGOs:",
+          "Legal Hundred (Yurydychna Sotnya):",
+          "Feedback Request: Please share the outcomes of your interactions with these organizations. This helps us monitor and analyze the effectiveness of our partners’ work."
+        ]
+      },
+      {
+        "title": "Assistance from the Employer",
+        "text": [
+          "<b1>Gear and Financial Assistance For inquiries regarding gear</b1> (uniforms, footwear, body armor, first aid kits, etc.) and",
+          "<b1>the disbursement of material aid</b1>",
+          "(salary replacement) contacts:",
+          "Anna Holovchenko"
+        ]
+      },
+      {
+        "title": "Contacts from Nova Poshta",
+        "text": [
+          "Employee Support Hotline",
+          "Fundraising for Specialized Needs:",
+          "“By Our Own for Our Own” Project",
+          "For organizing fundraisers for high-value items (vehicles, power stations, drones, repairs, etc.).",
+          "<b1>Please note:</b1> Participation in specific fundraising requests may require official documentation from the mobilized employee’s military unit.",
+          "Ivan Polishchuk (Coordinator)"
+        ]
+      }
+    ],
+    "regular_title": ["Permanent", " fundraising drive"],
+    "regular_texts": [
+      "<b1>“By Our Own for Our Own“ The Nova Post team</b1> has united to create the <b1>«By Our Own for Our Own»</b1>",
+      "<b1>By Our Own for Our Own</b1> project a large-scale volunteer movement dedicated to supporting colleagues on the front lines.",
+      "As part of this initiative, employees personally raise funds and purchase drones, gear, vehicles, and other essentials for our defenders.",
+      "It is a platform where every company employee can contribute to supporting mobilized colleagues and bring our shared victory closer. Donate now. The lives of our colleagues depend on you."
+    ],
+    "regular_btn": "Donate now",
+    "history_title": ["Stories", " of our union members"],
+    "currency": "UAH"
+  },
+  "BotsTexts": {
+    "telegram_header": ["Telegram-bot Trade Union - all answers quickly and conveniently"],
+    "viber_header": ["Viber-bot Trade Union - all answers quickly and conveniently"],
+    "telegram-bot_text": "Telegram-bot",
+    "viber-bot_text": " Viber-bot"
+  }
+}
