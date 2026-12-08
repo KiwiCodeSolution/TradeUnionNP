@@ -15,7 +15,7 @@ export default async function AdminLayout({ children }) {
 
   return (
     <div className="w-screen h-full flex ">
-      <NavAdmin username={session.user.username} />
+      <NavAdmin username={session.user.username} isRoot={session.user.role === "root"} />
       {children}
     </div>
   );
