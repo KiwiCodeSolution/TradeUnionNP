@@ -1,9 +1,9 @@
 "use client";
 
-import { signOut } from "next-auth/react";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import toast from "react-hot-toast";
 import useAuth from "@/hooks/useAuth";
+import { signOutToSignin } from "@/lib/api/signOutToSignin";
 import { apiErrorMessage, createUser, deleteUser, updateUser } from "@/services/usersService";
 import { MIN_PASSWORD_LENGTH, type AdminUser, type UserFormValues } from "@/types/user";
 
@@ -85,7 +85,7 @@ export default function UsersManager({ initialUsers }: { initialUsers: AdminUser
     try {
       await deleteUser(user._id, token);
       if (isSelf) {
-        signOut({ callbackUrl: "/signin" });
+        signOutToSignin();
         return;
       }
       setUsers(prev => prev.filter(u => u._id !== user._id));

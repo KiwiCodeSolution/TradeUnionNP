@@ -1,7 +1,7 @@
 "use client";
 
 import Logo from "@/images/menu-logo.svg";
-import { signOut } from "next-auth/react";
+import { signOutToSignin } from "@/lib/api/signOutToSignin";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,7 +10,7 @@ const NavAdmin = ({ username, isRoot }) => {
   const pathname = usePathname();
 
   const handleLogout = async () => {
-    signOut({ callbackUrl: "/signin" });
+    signOutToSignin();
   };
 
   return (
