@@ -27,9 +27,9 @@ export default function getCroppedImg(imageSrc, pixelCrop) {
           reject(new Error("Canvas is empty"));
           return;
         }
-        blob.name = "avatar.jpg";
+        blob.name = "avatar.webp";
         resolve(blob);
-      }, "image/jpeg");
+      }, "image/webp", 0.85);
     };
     image.onerror = error => reject(error);
   });
