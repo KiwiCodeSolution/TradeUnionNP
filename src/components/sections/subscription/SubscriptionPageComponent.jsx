@@ -13,6 +13,7 @@ const SubscriptionPageComponent = ({ text }) => {
 
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
+  const token = searchParams.get("token");
 
   const didRun = useRef(false);
 
@@ -21,14 +22,14 @@ const SubscriptionPageComponent = ({ text }) => {
     didRun.current = true;
 
     const confirm = async () => {
-      if (!email) {
+      if (!email || !token) {
         setStatus("error");
         setIsLoading(false);
         return;
       }
 
       try {
-        await confirmSubscription({ email });
+        await confirmSubscription({ email, token });
         setStatus("success");
         toast.success(text.confirmationSuccess);
       } catch (error) {
@@ -45,7 +46,7 @@ const SubscriptionPageComponent = ({ text }) => {
     };
 
     confirm();
-  }, [email]);
+  }, [email, token]);
 
   // --- ПРАВИЛЬНО: нічого не показувати, поки статус = null або isLoading ---
   if (isLoading || status === null) {
