@@ -8,6 +8,7 @@ import useAuth from "@/hooks/useAuth";
 import { observer } from "mobx-react-lite";
 import Loader from "@/components/UI/loader/Loader";
 import { StoreProvider, useStore } from "@/store/StoreProvider";
+import { useConfirmDelete } from "@/hooks/useConfirmDelete";
 
 const NewsContent = observer(() => {
   const { newsStore } = useStore();
@@ -52,45 +53,20 @@ const NewsContent = observer(() => {
     });
   }, [allNews]);
 
-  const handleDelete = async slug => {
-    const toastId = toast.custom(t => (
-      <div
-        className={`bg-white p-4 rounded shadow-lg flex flex-col ${
-          t.visible ? "animate-enter" : "animate-leave"
-        }`}
-      >
-        <p className="mb-3">Ви дійсно бажаєте видалити цей запис?</p>
-        <div className="flex justify-end gap-2">
-          <button
-            onClick={async () => {
-              toast.dismiss(t.id);
-              try {
-                await deleteNews(slug, username, token);
-                toast.success("Новину видалено!");
-                newsStore.fetchAllNews();
-              } catch (error) {
-                console.error("Error deleting news:", error);
-                if (error.message === "News not found") {
-                  toast.error("Таку новину не знайдено.");
-                } else {
-                  toast.error("Щось пішло не так. Спробуйте ще раз.");
-                }
-              }
-            }}
-            className="bg-red text-white px-3 py-1 rounded"
-          >
-            Так
-          </button>
-          <button
-            onClick={() => toast.dismiss(t.id)}
-            className="bg-black text-white px-3 py-1 rounded"
-          >
-            Ні
-          </button>
-        </div>
-      </div>
-    ));
-  };
+  const { askDelete, dialog } = useConfirmDelete(async slug => {
+    try {
+      await deleteNews(slug, username, token);
+      toast.success("Новину видалено!");
+      newsStore.fetchAllNews();
+    } catch (error) {
+      console.error("Error deleting news:", error);
+      if (error.message === "News not found") {
+        toast.error("Таку новину не знайдено.");
+      } else {
+        toast.error("Щось пішло не так. Спробуйте ще раз.");
+      }
+    }
+  }, "Ви дійсно бажаєте видалити цю новину?");
 
   if (!isHydrated) {
     return null;
@@ -106,9 +82,10 @@ const NewsContent = observer(() => {
         section={"news"}
         items={sortedNews}
         onToggleArchive={handleArchiveToggle}
-        onDelete={handleDelete}
+        onDelete={askDelete}
         token={token}
       />
+      {dialog}
     </main>
   );
 });

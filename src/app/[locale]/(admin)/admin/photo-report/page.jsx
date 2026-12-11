@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { deleteReport } from "@/services/photoService";
 import useAuth from "@/hooks/useAuth";
 import { StoreProvider, useStore } from "@/store/StoreProvider";
+import { useConfirmDelete } from "@/hooks/useConfirmDelete";
 import { observer } from "mobx-react-lite";
 import Loader from "@/components/UI/loader/Loader";
 
@@ -52,45 +53,20 @@ const PhotoReportsComponenTPage = observer(() => {
     });
   }, [allReports]);
 
-  const handleDelete = async slug => {
-    const toastId = toast.custom(t => (
-      <div
-        className={`bg-white p-4 rounded shadow-lg flex flex-col ${
-          t.visible ? "animate-enter" : "animate-leave"
-        }`}
-      >
-        <p className="mb-3">Ви дійсно бажаєте видалити цей запис?</p>
-        <div className="flex justify-end gap-2">
-          <button
-            onClick={async () => {
-              toast.dismiss(t.id);
-              try {
-                await deleteReport(slug, username, token);
-                toast.success("Запис видалено!");
-                photoReportsStore.fetchAllReports();
-              } catch (error) {
-                console.error("Error deleting news:", error);
-                if (error.message === "News not found") {
-                  toast.error("Такий запис не знайдено.");
-                } else {
-                  toast.error("Щось пішло не так. Спробуйте ще раз.");
-                }
-              }
-            }}
-            className="bg-red text-white px-3 py-1 rounded"
-          >
-            Так
-          </button>
-          <button
-            onClick={() => toast.dismiss(t.id)}
-            className="bg-black text-white px-3 py-1 rounded"
-          >
-            Ні
-          </button>
-        </div>
-      </div>
-    ));
-  };
+  const { askDelete, dialog } = useConfirmDelete(async slug => {
+    try {
+      await deleteReport(slug, username, token);
+      toast.success("Запис видалено!");
+      photoReportsStore.fetchAllReports();
+    } catch (error) {
+      console.error("Error deleting news:", error);
+      if (error.message === "News not found") {
+        toast.error("Такий запис не знайдено.");
+      } else {
+        toast.error("Щось пішло не так. Спробуйте ще раз.");
+      }
+    }
+  });
 
   if (!isHydrated) {
     return null;
@@ -106,9 +82,10 @@ const PhotoReportsComponenTPage = observer(() => {
         section={"photo"}
         items={sortedReports}
         onToggleArchive={handleArchiveToggle}
-        onDelete={handleDelete}
+        onDelete={askDelete}
         token={token}
       />
+      {dialog}
     </main>
   );
 });

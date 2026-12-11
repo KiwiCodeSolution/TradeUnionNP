@@ -86,6 +86,7 @@ const NewsItem = ({
             <div className="relative group w-full">
               <Link
                 href={`/admin/${part === "photo" ? "photo-report" : "news"}/${item._id}`}
+                aria-label="Редагування"
                 className="outline outline-1 outline-red rounded-xl text-red text-base hover:bg-red hover:text-white font-medium w-full py-2 flex items-center justify-center"
               >
                 <Edit className={"w-8 h-8"} />
@@ -97,6 +98,8 @@ const NewsItem = ({
 
             <div className="relative group w-full">
               <button
+                type="button"
+                aria-label={item.status === "archived" ? "Деархівувати" : "Архівувати"}
                 className="outline outline-1 outline-red rounded-xl text-red text-base hover:bg-red hover:text-white font-medium w-full py-2 flex items-center justify-center"
                 onClick={() => onToggleArchive(item.slug, item.status)}
               >
@@ -109,6 +112,8 @@ const NewsItem = ({
 
             <div className="relative group w-full">
               <button
+                type="button"
+                aria-label="Видалити"
                 className="outline outline-1 outline-red rounded-xl text-red text-base hover:bg-red hover:text-white font-medium w-full py-2 flex items-center justify-center"
                 onClick={() => onDelete(item.slug)}
               >

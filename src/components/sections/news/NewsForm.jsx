@@ -31,6 +31,10 @@ const NewsForm = observer(({ news, part }) => {
     content: news?.content || "",
   });
 
+  // Редактор показуємо лише після виправлення адрес картинок (../../../uploads → повна адреса),
+  // інакше він спершу вантажить їх відносно адмінки і ловить 404
+  const [editorReady, setEditorReady] = useState(false);
+
   useEffect(() => {
     if (news?.content) {
       setFormData(prev => ({
@@ -38,6 +42,7 @@ const NewsForm = observer(({ news, part }) => {
         content: fixTinyMCEImages(news.content, BaseURLImage),
       }));
     }
+    setEditorReady(true);
   }, [news?.content]);
 
   // Обробник зміни текстових полів
@@ -271,93 +276,97 @@ const NewsForm = observer(({ news, part }) => {
           Контент
         </label>
 
-        <Editor
-          apiKey={apiKey}
-          onInit={(_event, editor) => {
-            editorRef.current = editor;
-          }}
-          // value={formData.content}
-          value={formData.content}
-          id="news-editor"
-          init={{
-            height: 1000,
-            menubar: true,
-            language: "uk",
-            plugins: [
-              "advlist autolink lists link image charmap print preview anchor",
-              "searchreplace visualblocks code fullscreen",
-              "insertdatetime media table paste code help wordcount",
-              "emoticons textpattern template imagetools quickbars codesample",
-              "fontsize",
-              "fullscreen",
-              "emoticons",
-              "advlist",
-              "autolink",
-              "link",
-              "image",
-              "lists",
-              "charmap",
-              "preview",
-              "anchor",
-              "pagebreak",
-              "searchreplace",
-              "wordcount",
-              "visualblocks",
-              "visualchars",
-              "code",
-              "fullscreen",
-              "insertdatetime",
-              "media",
-              "table",
-              "emoticons",
-              "help",
-            ],
-            toolbar:
-              "undo redo | styles | fontsize | bold italic backcolor forecolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | link image | emoticons | help | fullscreen |",
-            fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
-            style_formats: [
-              { title: "Заголовок 1", format: "h1" },
-              { title: "Заголовок 2", format: "h2" },
-              { title: "Заголовок 3", format: "h3" },
-              { title: "Заголовок 4", format: "h4" },
-              { title: "Заголовок 5", format: "h5" },
-              { title: "Заголовок 6", format: "h6" },
-              { title: "Параграф", format: "p" },
-            ],
-            // external_plugins: {
-            //   preview: "/tinymce/plugins/preview/plugin.min.js",
-            //   searchreplace: "/tinymce/plugins/searchreplace/plugin.min.js",
-            //   directionality: "/tinymce/plugins/directionality/plugin.min.js",
-            //   visualchars: "/tinymce/plugins/visualchars/plugin.min.js",
-            //   visualblocks: "/tinymce/plugins/visualblocks/plugin.min.js",
-            //   autolink: "/tinymce/plugins/autolink/plugin.min.js",
-            //   fullscreen: "/tinymce/plugins/fullscreen/plugin.min.js",
-            //   media: "/tinymce/plugins/media/plugin.min.js",
-            //   codesample: "/tinymce/plugins/codesample/plugin.min.js",
-            //   charmap: "/tinymce/plugins/charmap/plugin.min.js",
-            //   pagebreak: "/tinymce/plugins/pagebreak/plugin.min.js",
-            //   anchor: "/tinymce/plugins/anchor/plugin.min.js",
-            //   nonbreaking: "/tinymce/plugins/nonbreaking/plugin.min.js",
-            //   insertdatetime: "/tinymce/plugins/insertdatetime/plugin.min.js",
-            //   advlist: "/tinymce/plugins/advlist/plugin.min.js",
-            //   wordcount: "/tinymce/plugins/wordcount/plugin.min.js",
-            //   help: "/tinymce/plugins/help/plugin.min.js",
-            // },
-            // Файл йде на бек (він зменшує його й робить WebP), у тексті лишається лише адреса
-            images_upload_handler: async blobInfo => {
-              try {
-                return await uploadEditorImage(blobInfo.blob(), part, token);
-              } catch (error) {
-                toast.error(error.message);
-                throw { message: error.message, remove: true };
-              }
-            },
-            automatic_uploads: true,
-            paste_data_images: true,
-            file_picker_types: "image", // Вибираємо тільки зображення
-          }}
-          onEditorChange={handleEditorChange}
-        />
+        {editorReady && (
+          <Editor
+            apiKey={apiKey}
+            onInit={(_event, editor) => {
+              editorRef.current = editor;
+            }}
+            // value={formData.content}
+            value={formData.content}
+            id="news-editor"
+            init={{
+              height: 1000,
+              menubar: true,
+              language: "uk",
+              plugins: [
+                "advlist autolink lists link image charmap print preview anchor",
+                "searchreplace visualblocks code fullscreen",
+                "insertdatetime media table paste code help wordcount",
+                "emoticons textpattern template imagetools quickbars codesample",
+                "fontsize",
+                "fullscreen",
+                "emoticons",
+                "advlist",
+                "autolink",
+                "link",
+                "image",
+                "lists",
+                "charmap",
+                "preview",
+                "anchor",
+                "pagebreak",
+                "searchreplace",
+                "wordcount",
+                "visualblocks",
+                "visualchars",
+                "code",
+                "fullscreen",
+                "insertdatetime",
+                "media",
+                "table",
+                "emoticons",
+                "help",
+              ],
+              toolbar:
+                "undo redo | styles | fontsize | bold italic backcolor forecolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | link image | emoticons | help | fullscreen |",
+              fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
+              style_formats: [
+                { title: "Заголовок 1", format: "h1" },
+                { title: "Заголовок 2", format: "h2" },
+                { title: "Заголовок 3", format: "h3" },
+                { title: "Заголовок 4", format: "h4" },
+                { title: "Заголовок 5", format: "h5" },
+                { title: "Заголовок 6", format: "h6" },
+                { title: "Параграф", format: "p" },
+              ],
+              // external_plugins: {
+              //   preview: "/tinymce/plugins/preview/plugin.min.js",
+              //   searchreplace: "/tinymce/plugins/searchreplace/plugin.min.js",
+              //   directionality: "/tinymce/plugins/directionality/plugin.min.js",
+              //   visualchars: "/tinymce/plugins/visualchars/plugin.min.js",
+              //   visualblocks: "/tinymce/plugins/visualblocks/plugin.min.js",
+              //   autolink: "/tinymce/plugins/autolink/plugin.min.js",
+              //   fullscreen: "/tinymce/plugins/fullscreen/plugin.min.js",
+              //   media: "/tinymce/plugins/media/plugin.min.js",
+              //   codesample: "/tinymce/plugins/codesample/plugin.min.js",
+              //   charmap: "/tinymce/plugins/charmap/plugin.min.js",
+              //   pagebreak: "/tinymce/plugins/pagebreak/plugin.min.js",
+              //   anchor: "/tinymce/plugins/anchor/plugin.min.js",
+              //   nonbreaking: "/tinymce/plugins/nonbreaking/plugin.min.js",
+              //   insertdatetime: "/tinymce/plugins/insertdatetime/plugin.min.js",
+              //   advlist: "/tinymce/plugins/advlist/plugin.min.js",
+              //   wordcount: "/tinymce/plugins/wordcount/plugin.min.js",
+              //   help: "/tinymce/plugins/help/plugin.min.js",
+              // },
+              // Файл йде на бек (він зменшує його й робить WebP), у тексті лишається лише адреса
+              images_upload_handler: async blobInfo => {
+                try {
+                  return await uploadEditorImage(blobInfo.blob(), part, token);
+                } catch (error) {
+                  toast.error(error.message);
+                  throw { message: error.message, remove: true };
+                }
+              },
+              // вантажимо лише при збереженні (uploadImages у handleSubmit), інакше кожне
+              // відкриття старої новини з base64 лишало б зайві файли на сервері
+              automatic_uploads: false,
+              paste_data_images: true,
+              file_picker_types: "image", // Вибираємо тільки зображення
+            }}
+            onEditorChange={handleEditorChange}
+          />
+        )}
       </div>
 
       {/* Кнопка для відправки */}
