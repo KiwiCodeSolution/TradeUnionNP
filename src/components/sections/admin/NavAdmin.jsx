@@ -1,16 +1,16 @@
 "use client";
 
 import Logo from "@/images/menu-logo.svg";
-import { signOut } from "next-auth/react";
+import { signOutToSignin } from "@/lib/api/signOutToSignin";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const NavAdmin = ({ username }) => {
+const NavAdmin = ({ username, isRoot }) => {
   const pathname = usePathname();
 
   const handleLogout = async () => {
-    signOut({ callbackUrl: "/signin" });
+    signOutToSignin();
   };
 
   return (
@@ -39,6 +39,11 @@ const NavAdmin = ({ username }) => {
         <NavLink href="/uk/admin/defenders" currentPath={pathname}>
           Збори
         </NavLink>
+        {isRoot && (
+          <NavLink href="/uk/admin/users" currentPath={pathname}>
+            Користувачі
+          </NavLink>
+        )}
       </nav>
       <button
         className="w-full h-20 mx-auto flex items-center justify-center border border-white text-red font-semibold text-xl bg-white rounded-md hover:bg-red hover:text-white"

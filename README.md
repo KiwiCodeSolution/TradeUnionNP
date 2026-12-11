@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Профспілка працівників Нової пошти — сайт (фронтенд)
 
-## Getting Started
+Публічний сайт і адмінка [profspilka.org](https://profspilka.org): новини, фотозвіти, первинні профспілкові організації (ППО), контакти, бланки, форми звернень і вступу.
 
-First, run the development server:
+Бекенд — окремий репозиторій [`nova_poshta_server`](https://github.com/KiwiCodeSolution/nova_poshta_server) (NestJS + MongoDB), на проді доступний за `https://profspilka.org/bc/`.
+
+## Стек
+
+- Next.js 14 (App Router), React 18
+- next-intl — мови `uk` (за замовчуванням) і `en`, префікс мови в URL завжди (`/uk/...`, `/en/...`)
+- next-auth v4 (Credentials, JWT) — вхід в адмінку; бековий токен лежить у сесії
+- Tailwind CSS 3, MobX (стан адмінки), TinyMCE (редактор новин)
+- JS/JSX, нові файли — TypeScript (`allowJs: true`, `strict: false`)
+
+## Швидкий старт
+
+Потрібен Node.js 18+.
 
 ```bash
+npm install
+# створити .env за прикладом з .env.example (див. нижче)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Сайт: <http://localhost:3000/uk>. Порт саме 3000: прод-бекенд дозволяє браузерні запити (CORS) лише з `http://localhost:3000`, на інших портах контакти в шапці й підвалі не завантажаться.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Інші команди:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Команда            | Що робить                                             |
+| ------------------ | ----------------------------------------------------- |
+| `npm run build`    | Продакшн-збірка. **Обов'язкова перед кожним комітом** |
+| `npm start`        | Запуск зібраної версії (`next start`)                 |
+| `npm run lint`     | ESLint                                                |
+| `npx tsc --noEmit` | Перевірка типів                                       |
 
-## Learn More
+> 404-сторінки й лоадери перевіряти лише на `build` + `start`, а не на `dev`: у `dev` статуси відповідей інші.
 
-To learn more about Next.js, take a look at the following resources:
+## Змінні оточення
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Файл `.env` у корені (значення не комітимо, див. `.env.example`):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+| Змінна                       | Призначення                                              |
+| ---------------------------- | -------------------------------------------------------- |
+| `NEXTAUTH_SECRET`            | Секрет підпису сесій next-auth                           |
+| `NEXTAUTH_URL`               | Публічна адреса сайту (локально `http://localhost:3000`) |
+| `NEXT_PUBLIC_EDITOR_API_KEY` | Ключ TinyMCE Cloud для редактора в адмінці               |
 
-## Deploy on Vercel
+## Підключення до бекенда
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Адреса бекенда й картинок — у [`src/constants/BaseUrl.js`](src/constants/BaseUrl.js). За замовчуванням це **прод**: `https://profspilka.org/bc/`. Увага: локальний фронт із цими налаштуваннями працює з бойовою базою, тому в адмінці нічого не змінюйте й не видаляйте.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Для роботи з локальним бекендом закоментуйте прод-рядки та розкоментуйте `http://localhost:5000` (бекенд за замовчуванням слухає порт 5000).
+
+## Структура
+
+```text
+src/
+  app/[locale]/
+    (client)/        публічний сайт (серверні компоненти)
+    (admin)/admin/   адмінка: новини, фото, ППО, контакти, захисники, файли
+  components/        UI, секції сторінок (sections/<розділ>), іконки
+  services/          запити до бекенда (contactsService, newsCards, ...)
+  store/             MobX-сторі адмінки
+  utils/             seo.ts, adminPreview.tsx, допоміжні функції
+  types/             типи (відповіді API, next-auth)
+  middleware.ts      мови + захист /admin
+messages/            переклади (uk.json, en.json)
+public/images/       статичні зображення й SVG-ілюстрації
+```
+
+## Важливі рішення
+
+- **Публічні сторінки — серверні компоненти** з даними на сервері. Клієнтські — лише для інтерактиву.
+- **Адмінка** закрита middleware (`/admin`, з мовою й без). Неопубліковане (чернетка, архів, прихована ППО) публічно дає 404, а залогіненому адміну показується з плашкою «Не опубліковано» й `noindex` (`src/utils/adminPreview.tsx`; токен перевіряється на беку).
+- **Новини в списках** отримують лише прев'ю без повного тексту (`src/services/newsCards.ts`, кеш 1 хв). Тимчасове рішення до пагінації на беку.
+- **SEO:** canonical і hreflang від поточного шляху (`src/utils/seo.ts`), `sitemap.ts`, `robots.js`, справжній 404 для відсутніх сторінок, один `h1` на сторінці. Контент новин, фото й ППО — лише українською, тому canonical англомовних адрес веде на `/uk/...`.
+- **Tailwind:** колір `red` у `tailwind.config.js` перекриває стокову палітру — `red-500` не існує, відтінки робимо через `red/40`.
+- **Кордони України** на картах і в геоданих — 1991 року (включно з Кримом).
+
+## Гілки й деплой
+
+| Гілка                                         | Призначення                                                               |
+| --------------------------------------------- | ------------------------------------------------------------------------- |
+| `main`                                        | **Прод — робочий код.** Push або мердж у `main` автоматично деплоїть сайт |
+| `dev`                                         | Інтеграційна гілка: збираємо поточну розробку, **не деплоїться**          |
+| `feature_*`, `bugfix_*`, `seo_*`, `release_*` | Гілки під задачу від свіжого `dev`, зливаються в `dev` через PR           |
+
+Процес: гілка задачі → PR у `dev` → коли набралося кілька перевірених змін, один PR `dev` → `main` — це і є реліз.
+
+Деплой (GitHub Actions, лише при push у `main`): збірка для перевірки → SSH на сервер → оновлення коду → `npm install` → `npm run build` → перезапуск pm2 → сповіщення в Telegram. Staging немає, відкат — revert-коміт у `main`.
+
+## Перед комітом
+
+1. `npx tsc --noEmit` і `npx eslint <змінені файли>`
+2. `npx prettier --check --end-of-line auto <змінені файли>`
+3. `npm run build` — без помилок
+4. Перевірити зачеплені сторінки на зібраній версії (`npm start`): статус відповіді, консоль браузера, неіснуючий slug → 404
+
+Нові файли пишемо на TypeScript. Секрети й значення з `.env` у коміти, PR і issue не потрапляють.
