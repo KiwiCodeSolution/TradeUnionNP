@@ -4,13 +4,22 @@ import { Arrow } from "@/components/icons/IconsComponents";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { startTransition, useEffect, useMemo, useState } from "react";
 import ReactPaginate from "react-paginate";
+import type { News } from "@/types/news";
 import NewsItem from "./NewsItem";
 
 const ITEMS_PER_PAGE = 3;
 
+interface Props {
+  items: News[];
+  onToggleArchive: (slug: string, status: string) => void;
+  isArchive: boolean;
+  onDelete: (id: string) => void;
+  part: "news" | "photo";
+}
+
 // Список новин і фотозвітів в адмінці (усі статуси, пагінація на клієнті; адреса ?page=&archive=).
 // Публічні списки — серверні, див. components/sections/list.
-const AdminList = ({ items, onToggleArchive, isArchive, onDelete, part }) => {
+const AdminList = ({ items, onToggleArchive, isArchive, onDelete, part }: Props) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
@@ -19,7 +28,8 @@ const AdminList = ({ items, onToggleArchive, isArchive, onDelete, part }) => {
   const [currentPage, setCurrentPage] = useState(currentPageFromURL);
 
   const adminPath = `/uk/admin/${part === "news" ? "news" : "photo-report"}`;
-  const adminUrl = page => `${adminPath}?page=${page}&archive=${isArchive ? "true" : "false"}`;
+  const adminUrl = (page: number) =>
+    `${adminPath}?page=${page}&archive=${isArchive ? "true" : "false"}`;
 
   // синхронізація сторінки з URL
   useEffect(() => {
@@ -40,7 +50,7 @@ const AdminList = ({ items, onToggleArchive, isArchive, onDelete, part }) => {
     return items.slice(start, start + ITEMS_PER_PAGE);
   }, [items, currentPage]);
 
-  const handlePageClick = event => {
+  const handlePageClick = (event: { selected: number }) => {
     const selectedPage = event.selected + 1;
     setCurrentPage(selectedPage);
     startTransition(() => router.replace(adminUrl(selectedPage), { scroll: false }));
@@ -67,7 +77,7 @@ const AdminList = ({ items, onToggleArchive, isArchive, onDelete, part }) => {
             breakLabel="..."
             nextLabel={
               <div className="pagination-page">
-                <Arrow />
+                <Arrow className="" />
               </div>
             }
             onPageChange={handlePageClick}

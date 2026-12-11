@@ -22,14 +22,23 @@ export default function getCroppedImg(imageSrc, pixelCrop) {
         pixelCrop.height
       );
 
-      canvas.toBlob(blob => {
+      const done = blob => {
         if (!blob) {
           reject(new Error("Canvas is empty"));
           return;
         }
-        blob.name = "avatar.webp";
+        blob.name = blob.type === "image/webp" ? "avatar.webp" : "avatar.jpg";
         resolve(blob);
-      }, "image/webp", 0.85);
+      };
+      canvas.toBlob(
+        blob => {
+          // старий Safari не вміє кодувати WebP і мовчки віддає великий PNG — тоді JPEG
+          if (blob && blob.type !== "image/webp") canvas.toBlob(done, "image/jpeg", 0.9);
+          else done(blob);
+        },
+        "image/webp",
+        0.85
+      );
     };
     image.onerror = error => reject(error);
   });

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@/navigation";
 import { extractFirstImage } from "@/utils/extractFirstImage";
 import { BaseURLImage } from "@/constants/BaseUrl";
-import { sectionByName } from "@/constants/news_sections";
+import { PHOTO_SECTIONS, sectionByName } from "@/constants/news_sections";
 import { listPath } from "@/utils/listParams";
 
 // Дата в київському часі — однаково на сервері (UTC) і в браузері, без розбіжності при гідрації.
@@ -28,7 +28,7 @@ const NewsItem = ({
   onToggleArchive = undefined,
   onDelete = undefined,
   part,
-  locale,
+  locale = undefined,
 }) => {
   const hasCover = "cover" in item; // картка зі списку (services/newsApi): без тексту, обкладинка готова
   const imageItemLink = hasCover ? item.cover : extractFirstImage(item.content);
@@ -135,7 +135,10 @@ const NewsItem = ({
       <div className="absolute top-0 left-[88px] flex items-center ">
         {item.sections.map(el => {
           const basePath = part === "photo" ? "/foto" : "/novyny";
-          const section = sectionByName(el);
+          // на /foto є лише вкладки PHOTO_SECTIONS: інший розділ дав би 404
+          const found = sectionByName(el);
+          const section =
+            part === "photo" && !PHOTO_SECTIONS.includes(found) ? undefined : found;
           const currentLink = section ? listPath(basePath, section) : basePath;
           return (
             <Link

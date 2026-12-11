@@ -18,6 +18,10 @@ const NewsForm = observer(({ news, part }) => {
   const { newsStore, photoReportsStore } = useStore();
   const router = useRouter();
   const editorRef = useRef(null);
+  // init редактора зчитується один раз: обробник має бачити актуальний токен, а не токен першого рендеру
+  const tokenRef = useRef(token);
+  tokenRef.current = token;
+  const [submitting, setSubmitting] = useState(false);
 
   const [formData, setFormData] = useState({
     title: news?.title || "",
@@ -93,17 +97,9 @@ const NewsForm = observer(({ news, part }) => {
 
   const handleSubmit = async e => {
     e.preventDefault();
+    if (submitting) return;
 
-    // картинки, що ще вантажаться (вставлені щойно), дочекатися до збереження
-    try {
-      await editorRef.current?.uploadImages();
-    } catch {
-      toast.error("Не всі зображення завантажилися. Видаліть їх з тексту або додайте знову.");
-      return;
-    }
-    const content = editorRef.current?.getContent() ?? formData.content;
-
-    // Валідація форми
+    // Валідація форми — до завантаження картинок, щоб не лишати зайвих файлів на сервері
     if (!formData.title) {
       toast.error("Поле 'Назва' є обов'язковим полем");
       return;
@@ -112,10 +108,28 @@ const NewsForm = observer(({ news, part }) => {
       toast.error("Виберіть хоча б одну категорію");
       return;
     }
-    if (!content) {
+    if (!(editorRef.current?.getContent() ?? formData.content)) {
       toast.error("Контент має бути заповненим");
       return;
     }
+
+    setSubmitting(true);
+    try {
+      await saveItem();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const saveItem = async () => {
+    // картинки, що ще вантажаться (вставлені щойно), дочекатися до збереження
+    try {
+      await editorRef.current?.uploadImages();
+    } catch {
+      toast.error("Не всі зображення завантажилися. Видаліть їх з тексту або додайте знову.");
+      return;
+    }
+    const content = editorRef.current?.getContent() ?? formData.content;
 
     const metaTagsArray = formData.metaTags.split(", ").map(tag => tag.trim());
 
@@ -352,7 +366,7 @@ const NewsForm = observer(({ news, part }) => {
               // Файл йде на бек (він зменшує його й робить WebP), у тексті лишається лише адреса
               images_upload_handler: async blobInfo => {
                 try {
-                  return await uploadEditorImage(blobInfo.blob(), part, token);
+                  return await uploadEditorImage(blobInfo.blob(), part, tokenRef.current);
                 } catch (error) {
                   toast.error(error.message);
                   throw { message: error.message, remove: true };
@@ -370,7 +384,11 @@ const NewsForm = observer(({ news, part }) => {
       </div>
 
       {/* Кнопка для відправки */}
-      <button type="submit" className="px-4 py-2 bg-red text-white rounded hover:shadow-redButton">
+      <button
+        type="submit"
+        disabled={submitting}
+        className="px-4 py-2 bg-red text-white rounded hover:shadow-redButton disabled:opacity-50"
+      >
         {part === "news" && news && "Оновити новину"}
         {part === "news" && !news && "Створити новину"}
         {part === "photo" && news && "Оновити запис"}

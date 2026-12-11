@@ -17,10 +17,12 @@ export function sanitizeNewsHtml(html: string): string {
     }
   });
 
-  // у фотозвітах до 140 картинок — вантажимо лише ті, що наближаються до екрана
+  // у фотозвітах до 140 картинок — вантажимо лише ті, що наближаються до екрана;
+  // перша зазвичай у першому екрані (LCP), її не відкладаємо
+  let imageIndex = 0;
   DOMPurify.addHook("afterSanitizeAttributes", node => {
     if (node.tagName === "IMG") {
-      node.setAttribute("loading", "lazy");
+      if (imageIndex++ > 0) node.setAttribute("loading", "lazy");
       node.setAttribute("decoding", "async");
     }
   });

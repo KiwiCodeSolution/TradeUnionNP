@@ -22,16 +22,22 @@ const ConfirmDialog = ({
   onCancel,
 }: Props) => {
   const cancelRef = useRef<HTMLButtonElement>(null);
+  // onCancel приходить новим на кожен рендер сторінки: у ref, щоб не перевішувати слухач і не відбирати фокус
+  const onCancelRef = useRef(onCancel);
+  onCancelRef.current = onCancel;
+
+  useEffect(() => {
+    if (open) cancelRef.current?.focus();
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
-    cancelRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !busy) onCancel();
+      if (e.key === "Escape" && !busy) onCancelRef.current();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, busy, onCancel]);
+  }, [open, busy]);
 
   if (!open) return null;
 
