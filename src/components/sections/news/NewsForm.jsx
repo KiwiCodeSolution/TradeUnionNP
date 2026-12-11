@@ -26,7 +26,7 @@ const NewsForm = observer(({ news, part }) => {
   const [formData, setFormData] = useState({
     title: news?.title || "",
     sections: news?.sections || [],
-    metaTags: news?.metaTags.join(", ") || [],
+    metaTags: news?.metaTags?.join(", ") || "",
     status: news?.status || "published",
     author: news?.author ?? "Пресслужба",
     publishDate: news?.publishDate
@@ -131,7 +131,10 @@ const NewsForm = observer(({ news, part }) => {
     }
     const content = editorRef.current?.getContent() ?? formData.content;
 
-    const metaTagsArray = formData.metaTags.split(", ").map(tag => tag.trim());
+    const metaTagsArray = String(formData.metaTags || "")
+      .split(",")
+      .map(tag => tag.trim())
+      .filter(Boolean);
 
     const itemData = {
       ...formData,
@@ -375,6 +378,8 @@ const NewsForm = observer(({ news, part }) => {
               // вантажимо лише при збереженні (uploadImages у handleSubmit), інакше кожне
               // відкриття старої новини з base64 лишало б зайві файли на сервері
               automatic_uploads: false,
+              // не переписувати URL: інакше "/uploads/x.webp" стає "../../../uploads/x.webp" і ламається на сайті
+              convert_urls: false,
               paste_data_images: true,
               file_picker_types: "image", // Вибираємо тільки зображення
             }}
