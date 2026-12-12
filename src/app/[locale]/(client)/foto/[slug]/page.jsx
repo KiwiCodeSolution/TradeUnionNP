@@ -1,6 +1,6 @@
 import NewsPageComponent from "@/components/sections/news/NewsPageComponent";
 import { BaseURL } from "@/constants/BaseUrl";
-import { PREVIEW_ROBOTS, PreviewBanner, previewOrNotFound } from "@/utils/adminPreview";
+import { PREVIEW_ROBOTS, PreviewBanner, fetchAdminPreview } from "@/utils/adminPreview";
 import { notFound } from "next/navigation";
 
 // Фотозвіт за slug; бек відповідає 404, якщо його немає → сторінка 404.
@@ -11,13 +11,15 @@ async function getReport(slug) {
     method: "GET",
     cache: "no-store",
   });
-  if (response.status === 404) notFound();
+  if (response.status === 404) {
+    // чернетку й архів бек публічно не віддає — лише адміну через preview
+    const preview = await fetchAdminPreview("gallerey", slug);
+    if (!preview) notFound();
+    return { report: preview, isPreview: true };
+  }
   if (!response.ok) throw new Error(`Failed to fetch report ${slug}: ${response.status}`);
 
-  const report = await response.json();
-  const isPreview = await previewOrNotFound(report.status === "published");
-
-  return { report, isPreview };
+  return { report: await response.json(), isPreview: false };
 }
 
 // notFound() тут спрацьовує до стримінгу (loading.jsx), тому відповідь — справжній 404.

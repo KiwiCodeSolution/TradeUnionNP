@@ -40,3 +40,22 @@ export function PreviewBanner() {
     </p>
   );
 }
+
+// Перегляд неопублікованої новини/фотозвіту за slug. Публічний ендпоінт віддає лише
+// published, тож для чернетки й архіву йдемо на захищений preview-ендпоінт з токеном
+// адміна (бек перевіряє токен сам). Без сесії або з простроченою — null → 404.
+export async function fetchAdminPreview(kind: "news" | "gallerey", slug: string) {
+  const session = await getServerSession(authConfig);
+  const token = session?.user?.token;
+  if (!token || Number(session?.tokenExp) * 1000 <= Date.now()) return null;
+  try {
+    const res = await fetch(`${BaseURL}${kind}/preview/${encodeURIComponent(slug)}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}

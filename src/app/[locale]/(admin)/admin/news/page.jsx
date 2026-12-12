@@ -23,10 +23,10 @@ const NewsContent = observer(() => {
   }, []);
 
   useEffect(() => {
-    if (allNews.length === 0 && !isLoading) {
-      newsStore.fetchAllNews();
+    if (token && allNews.length === 0 && !isLoading) {
+      newsStore.fetchAllNews(token);
     }
-  }, [allNews, isLoading, newsStore]);
+  }, [allNews, isLoading, newsStore, token]);
 
   const handleArchiveToggle = async (slug, currentStatus) => {
     try {
@@ -57,7 +57,7 @@ const NewsContent = observer(() => {
     try {
       await deleteNews(slug, username, token);
       toast.success("Новину видалено!");
-      newsStore.fetchAllNews();
+      newsStore.fetchAllNews(token);
     } catch (error) {
       console.error("Error deleting news:", error);
       if (error.message === "News not found") {

@@ -23,10 +23,10 @@ const PhotoReportsComponenTPage = observer(() => {
   }, []);
 
   useEffect(() => {
-    if (allReports.length === 0 && !isLoading) {
-      photoReportsStore.fetchAllReports();
+    if (token && allReports.length === 0 && !isLoading) {
+      photoReportsStore.fetchAllReports(token);
     }
-  }, [allReports, isLoading, photoReportsStore]);
+  }, [allReports, isLoading, photoReportsStore, token]);
 
   const handleArchiveToggle = async (slug, currentStatus) => {
     try {
@@ -57,7 +57,7 @@ const PhotoReportsComponenTPage = observer(() => {
     try {
       await deleteReport(slug, username, token);
       toast.success("Запис видалено!");
-      photoReportsStore.fetchAllReports();
+      photoReportsStore.fetchAllReports(token);
     } catch (error) {
       console.error("Error deleting news:", error);
       if (error.message === "News not found") {
