@@ -1,6 +1,7 @@
-import { BaseURL } from "@/constants/BaseUrl";
+import { BaseURL, BaseURLImage } from "@/constants/BaseUrl";
 import { ALL_SECTION, SECTIONS, type Section } from "@/constants/news_sections";
 import type { CardsPage, NewsCard } from "@/types/news";
+import { withSiteOrigin } from "@/utils/siteOrigin";
 
 // Лише для серверних компонентів. Бек віддає картки порціями (без повного тексту).
 
@@ -28,7 +29,11 @@ export async function getCardsPage(
     next: { revalidate: REVALIDATE_SECONDS },
   });
   if (!res.ok) throw new Error(`Failed to fetch ${kind} page: ${res.status}`);
-  return res.json();
+  const data: CardsPage = await res.json();
+  return {
+    ...data,
+    items: data.items.map(item => ({ ...item, cover: withSiteOrigin(item.cover, BaseURLImage) })),
+  };
 }
 
 const time = (date: string | null) => Date.parse(date || "") || 0;
