@@ -48,12 +48,14 @@ class NewsStore {
       .sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate));
   }
 
-  async fetchAllNews() {
+  async fetchAllNews(token) {
     this.isLoading = true;
     this.error = null;
 
     try {
-      const res = await axios.get(`${BaseURL}news`);
+      const res = await axios.get(`${BaseURL}news/admin/list`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
       runInAction(() => {
         this.setItems(res.data);

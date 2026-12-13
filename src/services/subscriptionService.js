@@ -2,7 +2,6 @@ import axios from "axios";
 import { BaseURL } from "@/constants/BaseUrl";
 
 export const subscription = async data => {
-  console.log(data);
   try {
     const res = await axios.post(`${BaseURL}subscription`, data, {
       headers: {
@@ -23,7 +22,6 @@ export const subscription = async data => {
 };
 
 export const confirmSubscription = async data => {
-  console.log(data);
   try {
     const res = await axios.post(`${BaseURL}subscription/confirm`, data, {
       headers: {

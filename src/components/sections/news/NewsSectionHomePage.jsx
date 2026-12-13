@@ -1,21 +1,9 @@
-"use client";
-import { useEffect, useState } from "react";
 import BaseSection from "@/components/BaseSection";
 import Wrapper from "@/components/Wrapper";
 import FilterNews from "./FilterNews";
 import Title from "@/components/Title";
 
 const NewsSectionHomePage = ({ locale, page, items }) => {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  if (!isClient) {
-    return null;
-  }
-
   return locale === "uk" ? (
     <BaseSection style={"relative"}>
       <Wrapper styles={"pt-20 h-fit"}>

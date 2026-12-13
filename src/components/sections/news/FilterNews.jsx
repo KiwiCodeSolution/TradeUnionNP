@@ -1,45 +1,40 @@
 "use client";
 import { useState } from "react";
 import BlogItem from "../blog/BlogItem";
-import { NEWS_SECTIONS } from "@/constants/news_sections";
+import { SECTIONS, ALL_SECTION } from "@/constants/news_sections";
 import LinkButton from "@/components/UI/buttons/LinkButton";
 
-const BUTTONS = NEWS_SECTIONS;
-
-// items — картки з сервера (getHomeNews): по 3 найновіші загалом і в кожному розділі
+// items — картки з сервера (getHomeNews): по 3 найновіші загалом і в кожному розділі, від нових до старих
 export default function FilterNews({ locale, items: allNews = [] }) {
-  const [nameButton, setNameButton] = useState("Новини");
+  const [nameButton, setNameButton] = useState(ALL_SECTION.name);
 
   // Якщо новин немає після завантаження
   if (allNews.length === 0) {
     return <h3 className="text-center">Вибачте, новини не знайдені</h3>;
   }
 
-  const today = new Date();
-  const filteredNewsArray = allNews
-    // .filter(item => item.status === "published" && new Date(item.publishDate) <= today)
-    .filter(item => item.status === "published" )
-    .sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate));
-
-  const currentNews =
-    nameButton === "Новини"
-      ? filteredNewsArray.slice(0, 3)
-      : filteredNewsArray.filter(el => el.sections.includes(nameButton)).slice(0, 3);
+  const currentNews = (
+    nameButton === ALL_SECTION.name
+      ? allNews
+      : allNews.filter(el => el.sections.includes(nameButton))
+  ).slice(0, 3);
 
   return (
     <div className="relative z-[7]">
       <div className="w-fit flex flex-col md:flex-row mx-auto mb-6">
-        {BUTTONS.map((el, index) => (
+        {SECTIONS.map(({ slug, name }) => (
           <button
-            className={`w-full md:w-fit px-6 py-3 xl:px-10 xl:py-3 md:pt-0 md:pb-4 text-lg transition border-solid border-b-2 ${
-              el === nameButton
+            type="button"
+            className={`w-full md:w-fit px-6 py-3 xl:px-10 xl:py-3 md:pt-0 md:pb-4 text-lg transition border-solid border-b-2 hover:text-red ${
+              name === nameButton
                 ? "text-red border-red"
-                : "text-bgBlack border-main border-opacity-20"
+                : "text-bgBlack border-main border-opacity-20 hover:border-red/40"
             }`}
-            onClick={() => setNameButton(el)}
-            key={index + 58}
+            aria-pressed={name === nameButton}
+            onClick={() => setNameButton(name)}
+            key={slug}
           >
-            {el}
+            {name}
           </button>
         ))}
       </div>

@@ -35,12 +35,14 @@ class PhotoReportsStore {
     this.photoReports = items;
   }
 
-  async fetchAllReports() {
+  async fetchAllReports(token) {
     this.isLoading = true;
     this.error = null;
 
     try {
-      const res = await axios.get(`${BaseURL}gallerey`);
+      const res = await axios.get(`${BaseURL}gallerey/admin/list`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       console.log("fetchAllReports", res.data);
       runInAction(() => {
         this.setItems(res.data);

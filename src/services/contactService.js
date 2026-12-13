@@ -7,6 +7,10 @@ export const sendContactForm = async formData => {
     body: JSON.stringify(formData),
   });
 
+  if (response.status === 429) {
+    throw new Error("Забагато спроб. Спробуйте пізніше.");
+  }
+
   if (!response.ok) {
     const error = await response.json();
     throw new Error(error.message || "Помилка відправки");

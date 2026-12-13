@@ -4,50 +4,26 @@ import { deleteItem, toggleVisible } from "@/services/defenders";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useConfirmDelete } from "@/hooks/useConfirmDelete";
 import { Edit, Hide, Show, Trash } from "@/components/icons/IconsComponents";
 
 const FunctionalButtons = ({ item, token }) => {
   const router = useRouter();
 
-  const handleDelete = async () => {
-    const toastId = toast.custom(t => (
-      <div
-        className={`bg-white p-4 rounded shadow-lg flex flex-col ${
-          t.visible ? "animate-enter" : "animate-leave"
-        }`}
-      >
-        <p className="mb-3">Ви дійсно бажаєте видалити цей запис?</p>
-        <div className="flex justify-end gap-2">
-          <button
-            onClick={async () => {
-              toast.dismiss(t.id);
-              try {
-                await deleteItem(item._id, token);
-                toast.success("Запис видалено!");
-                router.refresh();
-              } catch (error) {
-                console.error("Error deleting news:", error);
-                if (error.message === "News not found") {
-                  toast.error("Такий запис не знайдено.");
-                } else {
-                  toast.error("Щось пішло не так. Спробуйте ще раз.");
-                }
-              }
-            }}
-            className="bg-red text-white px-3 py-1 rounded"
-          >
-            Так
-          </button>
-          <button
-            onClick={() => toast.dismiss(t.id)}
-            className="bg-black text-white px-3 py-1 rounded"
-          >
-            Ні
-          </button>
-        </div>
-      </div>
-    ));
-  };
+  const { askDelete, dialog } = useConfirmDelete(async id => {
+    try {
+      await deleteItem(id, token);
+      toast.success("Запис видалено!");
+      router.refresh();
+    } catch (error) {
+      console.error("Error deleting news:", error);
+      if (error.message === "News not found") {
+        toast.error("Такий запис не знайдено.");
+      } else {
+        toast.error("Щось пішло не так. Спробуйте ще раз.");
+      }
+    }
+  });
 
   const handleToggle = async () => {
     try {
@@ -78,11 +54,14 @@ const FunctionalButtons = ({ item, token }) => {
         )}
       </button>
       <button
-        onClick={handleDelete}
+        type="button"
+        aria-label="Видалити"
+        onClick={() => askDelete(item._id)}
         className="w-1/3 cursor-pointer text-center border-l-[1px] border-black/10 flex items-center justify-center"
       >
         <Trash />
       </button>
+      {dialog}
     </div>
   );
 };

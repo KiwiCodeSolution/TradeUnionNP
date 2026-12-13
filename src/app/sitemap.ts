@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { BaseURL } from "@/constants/BaseUrl";
+import { getNewsSitemap, getReportsSitemap } from "@/services/newsApi";
 import { LOCALES, SITE_URL } from "@/utils/seo";
 
-// Генерується на запит: build не залежить від доступності API (дані ~280 КБ, боти ходять рідко).
+// Генерується на запит: build не залежить від доступності API (боти ходять рідко).
 export const dynamic = "force-dynamic";
 
 // Публічні сторінки з обома мовами. Без пошуку й підписки (службові).
@@ -26,7 +27,6 @@ const STATIC_PATHS = [
   "/uhoda-korystuvacha",
 ];
 
-type Slugged = { slug?: string; status?: string };
 type Office = { link?: string; is_active?: boolean };
 
 // Помилка API має зламати генерацію (бот повторить), а не віддати sitemap без розділів.
@@ -37,8 +37,9 @@ async function getJson<T>(path: string): Promise<T[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [reports, offices] = await Promise.all([
-    getJson<Slugged>("gallerey"),
+  const [news, reports, offices] = await Promise.all([
+    getNewsSitemap(),
+    getReportsSitemap(),
     getJson<Office>("ppo"),
   ]);
 
@@ -52,13 +53,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   // Ті самі умови, що й у списках на сайті. Контент лише українською → лише /uk.
+  const newsPages = news.map(item => ({
+    url: `${SITE_URL}/uk/novyny/${encodeURIComponent(item.slug)}`,
+    ...(item.publishDate && { lastModified: item.publishDate }),
+  }));
+
+  // Бек віддає лише опубліковані фотозвіти.
   const reportPages = reports
-    .filter(item => item.status === "published" && item.slug)
+    .filter(item => item.slug)
     .map(item => ({ url: `${SITE_URL}/uk/foto/${encodeURIComponent(item.slug)}` }));
 
   const officePages = offices
     .filter(item => item.is_active !== false && item.link?.startsWith("/ppo/"))
     .map(item => ({ url: `${SITE_URL}/uk${item.link}` }));
 
-  return [...staticPages, ...reportPages, ...officePages];
+  return [...staticPages, ...newsPages, ...reportPages, ...officePages];
 }

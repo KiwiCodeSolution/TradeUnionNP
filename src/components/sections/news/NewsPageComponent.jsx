@@ -1,5 +1,3 @@
-"use client";
-
 import BaseSection from "@/components/BaseSection";
 import Title from "@/components/Title";
 import Wrapper from "@/components/Wrapper";
@@ -28,7 +26,9 @@ const NewsPageComponent = ({ news }) => {
     );
   };
 
-  const date = new Date(publishDate).toISOString().split("T")[0];
+  // без дати (старі записи) — не показуємо, замість падіння сторінки
+  const parsed = Date.parse(publishDate);
+  const date = Number.isNaN(parsed) ? "" : new Date(parsed).toISOString().split("T")[0];
 
   return (
     <BaseSection>

@@ -1,6 +1,6 @@
 import NewsPageComponent from "@/components/sections/news/NewsPageComponent";
 import { BaseURL } from "@/constants/BaseUrl";
-import { PREVIEW_ROBOTS, PreviewBanner, previewOrNotFound } from "@/utils/adminPreview";
+import { PREVIEW_ROBOTS, PreviewBanner, fetchAdminPreview } from "@/utils/adminPreview";
 import { metaDescription } from "@/utils/seo";
 import { notFound } from "next/navigation";
 
@@ -12,13 +12,15 @@ async function getNews(slug) {
     method: "GET",
     cache: "no-store",
   });
-  if (response.status === 404) notFound();
+  if (response.status === 404) {
+    // чернетку й архів бек публічно не віддає — лише адміну через preview
+    const preview = await fetchAdminPreview("news", slug);
+    if (!preview) notFound();
+    return { news: preview, isPreview: true };
+  }
   if (!response.ok) throw new Error(`Failed to fetch news ${slug}: ${response.status}`);
 
-  const news = await response.json();
-  const isPreview = await previewOrNotFound(news.status === "published");
-
-  return { news, isPreview };
+  return { news: await response.json(), isPreview: false };
 }
 
 // notFound() тут спрацьовує до стримінгу (loading.jsx), тому відповідь — справжній 404.

@@ -13,6 +13,7 @@ const UnsubscriptionPageComponent = ({ text }) => {
 
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
+  const token = searchParams.get("token");
 
   const didRun = useRef(false);
 
@@ -26,9 +27,10 @@ const UnsubscriptionPageComponent = ({ text }) => {
         setIsLoading(false);
         return;
       }
-      console.log(email);
       try {
-        const res = await fetch(`${BaseURL}subscription/unsubscribe?email=${email}`, {
+        // у старих листах токена немає — тоді лише email
+        const query = new URLSearchParams(token ? { email, token } : { email });
+        const res = await fetch(`${BaseURL}subscription/unsubscribe?${query}`, {
           method: "GET",
         });
 
@@ -45,7 +47,7 @@ const UnsubscriptionPageComponent = ({ text }) => {
     };
 
     unsubscribe();
-  }, [email, text.confirmationSuccess, text.confirmationError]);
+  }, [email, token, text.confirmationSuccess, text.confirmationError]);
 
   // ---- Поки статус не визначений, показуємо Loader ----
   if (isLoading || status === null) {

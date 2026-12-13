@@ -12,18 +12,17 @@ export function fixTinyMCEImages(content, baseURL) {
 
   var images = tempDiv.querySelectorAll("img");
   images.forEach(function (img) {
+    // старі новини: відносний шлях (../../../uploads) або адреса, збережена з локальної машини
+    // (http://localhost:3000/uploads) → адреса сайту, як це робить і публічна сторінка
+    const fix = (value: string) =>
+      value.replace(/^(\.\.\/){3}/, baseURL + "/").replace(/^https?:\/\/localhost:3000/i, baseURL);
+    const needsFix = (value: string) => /^(\.\.\/){3}|^https?:\/\/localhost:3000/i.test(value);
+
     var src = img.getAttribute("src") || "";
     var dataMceSrc = img.getAttribute("data-mce-src") || "";
 
-    if (src.startsWith("../../../")) {
-      src = src.replace(/^(\.\.\/){3}/, baseURL + "/");
-      img.setAttribute("src", src);
-    }
-
-    if (dataMceSrc.startsWith("../../../")) {
-      dataMceSrc = dataMceSrc.replace(/^(\.\.\/){3}/, baseURL + "/");
-      img.setAttribute("data-mce-src", dataMceSrc);
-    }
+    if (needsFix(src)) img.setAttribute("src", fix(src));
+    if (needsFix(dataMceSrc)) img.setAttribute("data-mce-src", fix(dataMceSrc));
   });
 
   return tempDiv.innerHTML;

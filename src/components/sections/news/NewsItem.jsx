@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 import { Link } from "@/navigation";
 import { extractFirstImage } from "@/utils/extractFirstImage";
 import { BaseURLImage } from "@/constants/BaseUrl";
+import { PHOTO_SECTIONS, sectionByName } from "@/constants/news_sections";
+import { listPath } from "@/utils/listParams";
 
 // Дата в київському часі — однаково на сервері (UTC) і в браузері, без розбіжності при гідрації.
 const kyivDateParts = value => {
@@ -20,8 +22,15 @@ const kyivDateParts = value => {
   return { year: get("year"), month: get("month") - 1, day: get("day") };
 };
 
-const NewsItem = ({ item, section, onToggleArchive, onDelete, part, locale }) => {
-  const hasCover = "cover" in item; // картка з services/newsCards: без тексту, обкладинка готова
+const NewsItem = ({
+  item,
+  section = "",
+  onToggleArchive = undefined,
+  onDelete = undefined,
+  part,
+  locale = undefined,
+}) => {
+  const hasCover = "cover" in item; // картка зі списку (services/newsApi): без тексту, обкладинка готова
   const imageItemLink = hasCover ? item.cover : extractFirstImage(item.content);
   const filteredSrc = item.previewImg === 'src="/preview/qwerty.jpeg"';
   const initialSrc =
@@ -77,6 +86,7 @@ const NewsItem = ({ item, section, onToggleArchive, onDelete, part, locale }) =>
             <div className="relative group w-full">
               <Link
                 href={`/admin/${part === "photo" ? "photo-report" : "news"}/${item._id}`}
+                aria-label="Редагування"
                 className="outline outline-1 outline-red rounded-xl text-red text-base hover:bg-red hover:text-white font-medium w-full py-2 flex items-center justify-center"
               >
                 <Edit className={"w-8 h-8"} />
@@ -88,6 +98,8 @@ const NewsItem = ({ item, section, onToggleArchive, onDelete, part, locale }) =>
 
             <div className="relative group w-full">
               <button
+                type="button"
+                aria-label={item.status === "archived" ? "Деархівувати" : "Архівувати"}
                 className="outline outline-1 outline-red rounded-xl text-red text-base hover:bg-red hover:text-white font-medium w-full py-2 flex items-center justify-center"
                 onClick={() => onToggleArchive(item.slug, item.status)}
               >
@@ -100,6 +112,8 @@ const NewsItem = ({ item, section, onToggleArchive, onDelete, part, locale }) =>
 
             <div className="relative group w-full">
               <button
+                type="button"
+                aria-label="Видалити"
                 className="outline outline-1 outline-red rounded-xl text-red text-base hover:bg-red hover:text-white font-medium w-full py-2 flex items-center justify-center"
                 onClick={() => onDelete(item.slug)}
               >
@@ -120,19 +134,12 @@ const NewsItem = ({ item, section, onToggleArchive, onDelete, part, locale }) =>
       </div>
       <div className="absolute top-0 left-[88px] flex items-center ">
         {item.sections.map(el => {
-          const path = part === "photo" ? "foto" : "novyny";
-          const currentLink =
-            el === "Новини"
-              ? `/${path}`
-              : el === "Дозвілля"
-              ? `/${path}?section=dozvilla`
-              : el === "Інтерв`ю"
-              ? `/${path}?section=interview`
-              : el === "Звітність"
-              ? `/${path}?section=zvitnist`
-              : el === "Стаття"
-              ? `/${path}?section=statta`
-              : `/${path}`;
+          const basePath = part === "photo" ? "/foto" : "/novyny";
+          // на /foto є лише вкладки PHOTO_SECTIONS: інший розділ дав би 404
+          const found = sectionByName(el);
+          const section =
+            part === "photo" && !PHOTO_SECTIONS.includes(found) ? undefined : found;
+          const currentLink = section ? listPath(basePath, section) : basePath;
           return (
             <Link
               href={currentLink}

@@ -7,7 +7,7 @@ import StepsTwoAndThree from "@/components/sections/join/StepsTwoAndThree";
 import StepSeven from "@/components/sections/join/StepSeven";
 import ManagersActions from "@/components/sections/join/ManagersActions";
 import NewsSectionHomePage from "@/components/sections/news/NewsSectionHomePage";
-import { getHomeNews } from "@/services/newsCards";
+import { getHomeNews } from "@/services/newsApi";
 import { pageAlternates } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
