@@ -1,14 +1,15 @@
 "use client";
 
 import { BaseURLImage } from "@/constants/BaseUrl";
-import { NEWS_SECTIONS } from "@/constants/news_sections";
+import { SECTION_NAMES } from "@/constants/news_sections";
 import useAuth from "@/hooks/useAuth";
 import { useStore } from "@/store/StoreProvider";
 import { fixTinyMCEImages } from "@/utils/fixTinyMCEImages";
+import { uploadEditorImage } from "@/utils/uploadEditorImage";
 import { Editor } from "@tinymce/tinymce-react";
 import { observer } from "mobx-react-lite";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
 const NewsForm = observer(({ news, part }) => {
@@ -16,11 +17,16 @@ const NewsForm = observer(({ news, part }) => {
   const { token } = useAuth();
   const { newsStore, photoReportsStore } = useStore();
   const router = useRouter();
+  const editorRef = useRef(null);
+  // init редактора зчитується один раз: обробник має бачити актуальний токен, а не токен першого рендеру
+  const tokenRef = useRef(token);
+  tokenRef.current = token;
+  const [submitting, setSubmitting] = useState(false);
 
   const [formData, setFormData] = useState({
     title: news?.title || "",
     sections: news?.sections || [],
-    metaTags: news?.metaTags.join(", ") || [],
+    metaTags: news?.metaTags?.join(", ") || "",
     status: news?.status || "published",
     author: news?.author ?? "Пресслужба",
     publishDate: news?.publishDate
@@ -29,6 +35,10 @@ const NewsForm = observer(({ news, part }) => {
     content: news?.content || "",
   });
 
+  // Редактор показуємо лише після виправлення адрес картинок (../../../uploads → повна адреса),
+  // інакше він спершу вантажить їх відносно адмінки і ловить 404
+  const [editorReady, setEditorReady] = useState(false);
+
   useEffect(() => {
     if (news?.content) {
       setFormData(prev => ({
@@ -36,6 +46,7 @@ const NewsForm = observer(({ news, part }) => {
         content: fixTinyMCEImages(news.content, BaseURLImage),
       }));
     }
+    setEditorReady(true);
   }, [news?.content]);
 
   // Обробник зміни текстових полів
@@ -86,8 +97,9 @@ const NewsForm = observer(({ news, part }) => {
 
   const handleSubmit = async e => {
     e.preventDefault();
+    if (submitting) return;
 
-    // Валідація форми
+    // Валідація форми — до завантаження картинок, щоб не лишати зайвих файлів на сервері
     if (!formData.title) {
       toast.error("Поле 'Назва' є обов'язковим полем");
       return;
@@ -96,15 +108,37 @@ const NewsForm = observer(({ news, part }) => {
       toast.error("Виберіть хоча б одну категорію");
       return;
     }
-    if (!formData.content) {
+    if (!(editorRef.current?.getContent() ?? formData.content)) {
       toast.error("Контент має бути заповненим");
       return;
     }
 
-    const metaTagsArray = formData.metaTags.split(", ").map(tag => tag.trim());
+    setSubmitting(true);
+    try {
+      await saveItem();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const saveItem = async () => {
+    // картинки, що ще вантажаться (вставлені щойно), дочекатися до збереження
+    try {
+      await editorRef.current?.uploadImages();
+    } catch {
+      toast.error("Не всі зображення завантажилися. Видаліть їх з тексту або додайте знову.");
+      return;
+    }
+    const content = editorRef.current?.getContent() ?? formData.content;
+
+    const metaTagsArray = String(formData.metaTags || "")
+      .split(",")
+      .map(tag => tag.trim())
+      .filter(Boolean);
 
     const itemData = {
       ...formData,
+      content,
       metaTags: metaTagsArray,
     };
 
@@ -170,7 +204,7 @@ const NewsForm = observer(({ news, part }) => {
       <div>
         <label className="block font-medium mb-2">Розділи</label>
         <div className="flex flex-wrap gap-4">
-          {NEWS_SECTIONS.map(section => (
+          {SECTION_NAMES.map(section => (
             <div key={section} className="custom-checkbox-container">
               <input
                 type="checkbox"
@@ -259,96 +293,107 @@ const NewsForm = observer(({ news, part }) => {
           Контент
         </label>
 
-        <Editor
-          apiKey={apiKey}
-          // value={formData.content}
-          value={formData.content}
-          id="news-editor"
-          init={{
-            height: 1000,
-            menubar: true,
-            language: "uk",
-            plugins: [
-              "advlist autolink lists link image charmap print preview anchor",
-              "searchreplace visualblocks code fullscreen",
-              "insertdatetime media table paste code help wordcount",
-              "emoticons textpattern template imagetools quickbars codesample",
-              "fontsize",
-              "fullscreen",
-              "emoticons",
-              "advlist",
-              "autolink",
-              "link",
-              "image",
-              "lists",
-              "charmap",
-              "preview",
-              "anchor",
-              "pagebreak",
-              "searchreplace",
-              "wordcount",
-              "visualblocks",
-              "visualchars",
-              "code",
-              "fullscreen",
-              "insertdatetime",
-              "media",
-              "table",
-              "emoticons",
-              "help",
-            ],
-            toolbar:
-              "undo redo | styles | fontsize | bold italic backcolor forecolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | link image | emoticons | help | fullscreen |",
-            fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
-            style_formats: [
-              { title: "Заголовок 1", format: "h1" },
-              { title: "Заголовок 2", format: "h2" },
-              { title: "Заголовок 3", format: "h3" },
-              { title: "Заголовок 4", format: "h4" },
-              { title: "Заголовок 5", format: "h5" },
-              { title: "Заголовок 6", format: "h6" },
-              { title: "Параграф", format: "p" },
-            ],
-            // external_plugins: {
-            //   preview: "/tinymce/plugins/preview/plugin.min.js",
-            //   searchreplace: "/tinymce/plugins/searchreplace/plugin.min.js",
-            //   directionality: "/tinymce/plugins/directionality/plugin.min.js",
-            //   visualchars: "/tinymce/plugins/visualchars/plugin.min.js",
-            //   visualblocks: "/tinymce/plugins/visualblocks/plugin.min.js",
-            //   autolink: "/tinymce/plugins/autolink/plugin.min.js",
-            //   fullscreen: "/tinymce/plugins/fullscreen/plugin.min.js",
-            //   media: "/tinymce/plugins/media/plugin.min.js",
-            //   codesample: "/tinymce/plugins/codesample/plugin.min.js",
-            //   charmap: "/tinymce/plugins/charmap/plugin.min.js",
-            //   pagebreak: "/tinymce/plugins/pagebreak/plugin.min.js",
-            //   anchor: "/tinymce/plugins/anchor/plugin.min.js",
-            //   nonbreaking: "/tinymce/plugins/nonbreaking/plugin.min.js",
-            //   insertdatetime: "/tinymce/plugins/insertdatetime/plugin.min.js",
-            //   advlist: "/tinymce/plugins/advlist/plugin.min.js",
-            //   wordcount: "/tinymce/plugins/wordcount/plugin.min.js",
-            //   help: "/tinymce/plugins/help/plugin.min.js",
-            // },
-            images_upload_handler: function (blobInfo, success, failure) {
-              // Конвертація зображення у Base64
-              const reader = new FileReader();
-              reader.readAsDataURL(blobInfo.blob()); // Читання зображення у форматі Base64
-              reader.onloadend = function () {
-                success(reader.result); // Повертаємо результат у форматі Base64
-              };
-              reader.onerror = function () {
-                failure("Failed to load image");
-              };
-            },
-            automatic_uploads: false, // Вимикаємо автоматичне завантаження через сервер
-            file_picker_types: "image", // Вибираємо тільки зображення
-            images_reuse_filename: true,
-          }}
-          onEditorChange={handleEditorChange}
-        />
+        {editorReady && (
+          <Editor
+            apiKey={apiKey}
+            onInit={(_event, editor) => {
+              editorRef.current = editor;
+            }}
+            // value={formData.content}
+            value={formData.content}
+            id="news-editor"
+            init={{
+              height: 1000,
+              menubar: true,
+              language: "uk",
+              plugins: [
+                "advlist autolink lists link image charmap print preview anchor",
+                "searchreplace visualblocks code fullscreen",
+                "insertdatetime media table paste code help wordcount",
+                "emoticons textpattern template imagetools quickbars codesample",
+                "fontsize",
+                "fullscreen",
+                "emoticons",
+                "advlist",
+                "autolink",
+                "link",
+                "image",
+                "lists",
+                "charmap",
+                "preview",
+                "anchor",
+                "pagebreak",
+                "searchreplace",
+                "wordcount",
+                "visualblocks",
+                "visualchars",
+                "code",
+                "fullscreen",
+                "insertdatetime",
+                "media",
+                "table",
+                "emoticons",
+                "help",
+              ],
+              toolbar:
+                "undo redo | styles | fontsize | bold italic backcolor forecolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | link image | emoticons | help | fullscreen |",
+              fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
+              style_formats: [
+                { title: "Заголовок 1", format: "h1" },
+                { title: "Заголовок 2", format: "h2" },
+                { title: "Заголовок 3", format: "h3" },
+                { title: "Заголовок 4", format: "h4" },
+                { title: "Заголовок 5", format: "h5" },
+                { title: "Заголовок 6", format: "h6" },
+                { title: "Параграф", format: "p" },
+              ],
+              // external_plugins: {
+              //   preview: "/tinymce/plugins/preview/plugin.min.js",
+              //   searchreplace: "/tinymce/plugins/searchreplace/plugin.min.js",
+              //   directionality: "/tinymce/plugins/directionality/plugin.min.js",
+              //   visualchars: "/tinymce/plugins/visualchars/plugin.min.js",
+              //   visualblocks: "/tinymce/plugins/visualblocks/plugin.min.js",
+              //   autolink: "/tinymce/plugins/autolink/plugin.min.js",
+              //   fullscreen: "/tinymce/plugins/fullscreen/plugin.min.js",
+              //   media: "/tinymce/plugins/media/plugin.min.js",
+              //   codesample: "/tinymce/plugins/codesample/plugin.min.js",
+              //   charmap: "/tinymce/plugins/charmap/plugin.min.js",
+              //   pagebreak: "/tinymce/plugins/pagebreak/plugin.min.js",
+              //   anchor: "/tinymce/plugins/anchor/plugin.min.js",
+              //   nonbreaking: "/tinymce/plugins/nonbreaking/plugin.min.js",
+              //   insertdatetime: "/tinymce/plugins/insertdatetime/plugin.min.js",
+              //   advlist: "/tinymce/plugins/advlist/plugin.min.js",
+              //   wordcount: "/tinymce/plugins/wordcount/plugin.min.js",
+              //   help: "/tinymce/plugins/help/plugin.min.js",
+              // },
+              // Файл йде на бек (він зменшує його й робить WebP), у тексті лишається лише адреса
+              images_upload_handler: async blobInfo => {
+                try {
+                  return await uploadEditorImage(blobInfo.blob(), part, tokenRef.current);
+                } catch (error) {
+                  toast.error(error.message);
+                  throw { message: error.message, remove: true };
+                }
+              },
+              // вантажимо лише при збереженні (uploadImages у handleSubmit), інакше кожне
+              // відкриття старої новини з base64 лишало б зайві файли на сервері
+              automatic_uploads: false,
+              // не переписувати URL: інакше "/uploads/x.webp" стає "../../../uploads/x.webp" і ламається на сайті
+              convert_urls: false,
+              paste_data_images: true,
+              file_picker_types: "image", // Вибираємо тільки зображення
+            }}
+            onEditorChange={handleEditorChange}
+          />
+        )}
       </div>
 
       {/* Кнопка для відправки */}
-      <button type="submit" className="px-4 py-2 bg-red text-white rounded hover:shadow-redButton">
+      <button
+        type="submit"
+        disabled={submitting}
+        className="px-4 py-2 bg-red text-white rounded hover:shadow-redButton disabled:opacity-50"
+      >
         {part === "news" && news && "Оновити новину"}
         {part === "news" && !news && "Створити новину"}
         {part === "photo" && news && "Оновити запис"}

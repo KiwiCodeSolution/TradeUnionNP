@@ -1,6 +1,6 @@
-const BaseSection = ({ children, style, id }) => {
+const BaseSection = ({ children, style = "", id = "" }) => {
   return (
-    <section className={`w-full overflow-hidden relative ${style}`} id={id || ""}>
+    <section className={`w-full overflow-hidden relative ${style}`} id={id}>
       {children}
     </section>
   );

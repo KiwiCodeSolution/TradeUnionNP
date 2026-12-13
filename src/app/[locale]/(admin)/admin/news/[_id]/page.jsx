@@ -1,12 +1,16 @@
 import ButtonBack from "@/components/sections/admin/ButtonBack";
 import TitleAdmin from "@/components/sections/admin/TitleAdmin";
 import NewsForm from "@/components/sections/news/NewsForm";
+import { authConfig } from "@/configs/auth";
 import { BaseURL } from "@/constants/BaseUrl";
 import { StoreProvider } from "@/store/StoreProvider";
+import { getServerSession } from "next-auth";
 
 async function fetchNewsById(id) {
+  const session = await getServerSession(authConfig);
   const res = await fetch(`${BaseURL}news/id/${id}`, {
     method: "GET",
+    headers: { Authorization: `Bearer ${session?.user?.token}` },
     cache: "no-store",
   });
   if (!res.ok) {
