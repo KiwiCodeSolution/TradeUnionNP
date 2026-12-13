@@ -16,11 +16,12 @@ const protectedPathnameRegex = new RegExp(`^(/(${locales.join("|")}))?/admin(/|$
 const authMiddleware = withAuth(req => intlMiddleware(req), {
   callbacks: {
     authorized: async ({ req }) => {
-      const token = await getToken({
-        req,
-        secret: process.env.NEXTAUTH_SECRET,
-        secureCookie: false,
-      });
+      // Назва cookie залежить від NEXTAUTH_URL: за https це __Secure-next-auth.session-token,
+      // за http — next-auth.session-token. Пробуємо обидві, підпис перевіряється секретом.
+      const secret = process.env.NEXTAUTH_SECRET;
+      const token =
+        (await getToken({ req, secret, secureCookie: true })) ??
+        (await getToken({ req, secret, secureCookie: false }));
 
       if (!token || !token.user) return false;
 
