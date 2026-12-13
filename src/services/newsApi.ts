@@ -54,3 +54,16 @@ export async function getNewsSitemap(): Promise<{ slug: string; publishDate: str
   if (!res.ok) throw new Error(`sitemap: news/sitemap → ${res.status}`);
   return res.json();
 }
+
+// Для sitemap: slug усіх опублікованих фотозвітів. Бек віддає їх порціями (до 50),
+// тому йдемо по сторінках до кінця. Помилка має зламати генерацію.
+const MAX_PAGE_SIZE = 50;
+
+export async function getReportsSitemap(): Promise<{ slug: string }[]> {
+  const slugs: { slug: string }[] = [];
+  for (let page = 1; ; page++) {
+    const { items, total } = await getCardsPage("photo", { page, limit: MAX_PAGE_SIZE });
+    slugs.push(...items.map(({ slug }) => ({ slug })));
+    if (items.length === 0 || page * MAX_PAGE_SIZE >= total) return slugs;
+  }
+}

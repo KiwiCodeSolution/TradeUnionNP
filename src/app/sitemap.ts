@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BaseURL } from "@/constants/BaseUrl";
-import { getNewsSitemap } from "@/services/newsApi";
+import { getNewsSitemap, getReportsSitemap } from "@/services/newsApi";
 import { LOCALES, SITE_URL } from "@/utils/seo";
 
 // Генерується на запит: build не залежить від доступності API (боти ходять рідко).
@@ -27,7 +27,6 @@ const STATIC_PATHS = [
   "/uhoda-korystuvacha",
 ];
 
-type Slugged = { slug?: string; status?: string };
 type Office = { link?: string; is_active?: boolean };
 
 // Помилка API має зламати генерацію (бот повторить), а не віддати sitemap без розділів.
@@ -40,7 +39,7 @@ async function getJson<T>(path: string): Promise<T[]> {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [news, reports, offices] = await Promise.all([
     getNewsSitemap(),
-    getJson<Slugged>("gallerey"),
+    getReportsSitemap(),
     getJson<Office>("ppo"),
   ]);
 
@@ -59,8 +58,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(item.publishDate && { lastModified: item.publishDate }),
   }));
 
+  // Бек віддає лише опубліковані фотозвіти.
   const reportPages = reports
-    .filter(item => item.status === "published" && item.slug)
+    .filter(item => item.slug)
     .map(item => ({ url: `${SITE_URL}/uk/foto/${encodeURIComponent(item.slug)}` }));
 
   const officePages = offices
