@@ -68,9 +68,7 @@ const ContactUs = ({ locale }) => {
 
     if (!captchaToken) {
       toast.error(
-        locale === "en"
-          ? "Please confirm you are not a robot"
-          : "Підтвердіть, що ви не робот"
+        locale === "en" ? "Please confirm you are not a robot" : "Підтвердіть, що ви не робот"
       );
       return;
     }
