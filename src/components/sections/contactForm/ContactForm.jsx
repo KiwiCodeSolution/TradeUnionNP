@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import Turnstile from "@/components/UI/turnstile/Turnstile";
 
 import Button from "@/components/UI/buttons/Buttons";
 import { regions } from "@/constants/regions";
@@ -13,6 +14,8 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
   const [phone, setPhone] = useState("");
   const [selectedOption, setSelectedOption] = useState("");
   const [formError, setFormError] = useState("");
+  const [captchaToken, setCaptchaToken] = useState(null);
+  const captchaRef = useRef(null);
 
   const handlePhoneChange = e => {
     setPhone(e.target.value);
@@ -37,9 +40,16 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
     const isPhoneValid = numericValue.length >= 9 && numericValue.length <= 12;
 
     if (isPhoneValid && selectedOption) {
+      if (!captchaToken) {
+        toast.error("Підтвердіть, що ви не робот");
+        return;
+      }
       try {
-        console.log({ region: selectedOption, phone });
-        const res = await joinUp({ region: selectedOption, phone });
+        const res = await joinUp({
+          region: selectedOption,
+          phone,
+          turnstileToken: captchaToken,
+        });
 
         if (res) {
           setFormError("");
@@ -53,6 +63,8 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
         }
       } catch (error) {
         toast.error(error.message || "Сталася помилка. Спробуйте ще раз.");
+      } finally {
+        captchaRef.current?.reset(); // токен одноразовий
       }
     } else {
       if (!isPhoneValid && !selectedOption) {
@@ -104,6 +116,8 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
           </option>
         ))}
       </select>
+
+      <Turnstile ref={captchaRef} onToken={setCaptchaToken} />
 
       <Button view="red" btnType="submit" style={section === "modal" ? "mx-auto mb-7" : ""} icon>
         {button}

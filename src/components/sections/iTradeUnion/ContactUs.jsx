@@ -4,7 +4,8 @@ import Title from "@/components/Title";
 import Button from "@/components/UI/buttons/Buttons";
 import Wrapper from "@/components/Wrapper";
 import { sendContactForm } from "@/services/contactService";
-import { useState } from "react";
+import Turnstile from "@/components/UI/turnstile/Turnstile";
+import { useRef, useState } from "react";
 import toast from "react-hot-toast";
 
 const ContactUs = ({ locale }) => {
@@ -16,6 +17,8 @@ const ContactUs = ({ locale }) => {
   });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState(null);
+  const captchaRef = useRef(null);
 
   const handleChange = e => {
     const { name, value } = e.target;
@@ -63,9 +66,16 @@ const ContactUs = ({ locale }) => {
       return;
     }
 
+    if (!captchaToken) {
+      toast.error(
+        locale === "en" ? "Please confirm you are not a robot" : "Підтвердіть, що ви не робот"
+      );
+      return;
+    }
+
     setIsSubmitting(true);
     try {
-      await sendContactForm(formData);
+      await sendContactForm({ ...formData, turnstileToken: captchaToken });
 
       resetForm();
       toast.success(
@@ -73,11 +83,11 @@ const ContactUs = ({ locale }) => {
       );
     } catch (error) {
       toast.error(
-        error.message || locale === "en"
-          ? "An error occurred. Try again."
-          : "Сталася помилка. Спробуйте ще раз."
+        error.message ||
+          (locale === "en" ? "An error occurred. Try again." : "Сталася помилка. Спробуйте ще раз.")
       );
     } finally {
+      captchaRef.current?.reset(); // токен одноразовий
       setIsSubmitting(false);
     }
   };
@@ -198,6 +208,8 @@ const ContactUs = ({ locale }) => {
             aria-hidden="true"
             className="absolute -left-[9999px] opacity-0 pointer-events-none"
           />
+
+          <Turnstile ref={captchaRef} onToken={setCaptchaToken} className="mx-auto" />
 
           <Button view="red" btnType="submit" style={"mx-auto mt-4"} icon disabled={isSubmitting}>
             {isSubmitting
