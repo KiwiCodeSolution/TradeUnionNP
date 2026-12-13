@@ -9,6 +9,9 @@ export const joinUp = async data => {
     if (error.response) {
       // Сервер відповів з помилкою
       const status = error.response.status;
+      if (status === 429) {
+        throw new Error("Забагато спроб. Спробуйте пізніше.");
+      }
       if (status === 500) {
         throw new Error("Сталася помилка на сервері. Спробуйте пізніше.");
       }
