@@ -20,7 +20,7 @@ const NavAdmin = ({ username, isRoot }) => {
         <p className="text-lg text-white text-center italic">Вітаю, {username}!</p>
       </div>
 
-      <nav className="h-full flex flex-col gap-y-10 justify-center items-center">
+      <nav className="h-full flex flex-col gap-y-6 justify-center items-center">
         <NavLink href="/uk/admin/news" currentPath={pathname}>
           Новини
         </NavLink>
@@ -42,6 +42,11 @@ const NavAdmin = ({ username, isRoot }) => {
         {isRoot && (
           <NavLink href="/uk/admin/users" currentPath={pathname}>
             Користувачі
+          </NavLink>
+        )}
+        {isRoot && (
+          <NavLink href="/uk/admin/journal" currentPath={pathname}>
+            Журнал
           </NavLink>
         )}
       </nav>
