@@ -10,7 +10,7 @@ import "./globals.css";
 
 import ButtonsWrapper from "@/components/ButtonsWrapper";
 import { fetchContacts } from "@/services/contactsService";
-import { SITE_URL } from "@/utils/seo";
+import { SITE_URL, ogImages } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
@@ -23,6 +23,7 @@ export async function generateMetadata({ params: { locale } }) {
     openGraph: {
       title: t("Root.Metadata_Home_Page"),
       url: "https://profspilka.org",
+      images: ogImages(locale),
     },
     icons: {
       icon: "/favicon.ico",

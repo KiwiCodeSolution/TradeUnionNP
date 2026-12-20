@@ -1,3 +1,4 @@
+import { ogImages } from "@/utils/seo";
 import BaseSection from "@/components/BaseSection";
 import Wrapper from "@/components/Wrapper";
 import RegionalOffice from "@/components/sections/regional_offices/RegionalOffice";
@@ -24,7 +25,7 @@ async function getOffice(slug) {
   return { office, isPreview };
 }
 
-export async function generateMetadata({ params: { slug } }) {
+export async function generateMetadata({ params: { locale, slug } }) {
   const { office, isPreview } = await getOffice(slug);
   const description = office.director
     ? `${office.region}. Голова: ${office.director}`
@@ -36,7 +37,12 @@ export async function generateMetadata({ params: { slug } }) {
     ...(isPreview && { robots: PREVIEW_ROBOTS }),
     // дані ППО лише українською — /en-версія вказує на /uk
     alternates: { canonical: `/uk/ppo/${slug}` },
-    openGraph: { title: `${office.region}`, description, url: `/uk/ppo/${slug}` },
+    openGraph: {
+      title: `${office.region}`,
+      description,
+      url: `/uk/ppo/${slug}`,
+      images: ogImages(locale),
+    },
   };
 }
 

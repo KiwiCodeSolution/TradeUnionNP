@@ -50,7 +50,7 @@ const SearchInput = ({ size }) => {
         type="text"
         className="w-full md:w-full h-[38px] py-2 px-3 border border-1 border-liteGrey rounded-lg"
       />
-      <button type="submit">
+      <button type="submit" className="tap-area [--tap-w:34px]">
         <Image
           src={Search}
           width={20}

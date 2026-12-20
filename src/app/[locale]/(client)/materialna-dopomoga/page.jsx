@@ -6,18 +6,20 @@ import Importantly from "@/components/sections/financialAid/Importantly";
 import Limitation from "@/components/sections/financialAid/Limitation";
 import Template from "@/components/sections/financialAid/Template";
 import { getTranslations } from "next-intl/server";
-import { pageAlternates } from "@/utils/seo";
+import { pageAlternates, ogImages } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
 
   return {
     title: t("Root.Metadata_FinancialAid_Page"),
+    description: t("Root.Description_FinancialAid_Page"),
     metadataBase: new URL("https://profspilka.org"),
     alternates: pageAlternates(locale, "/materialna-dopomoga"),
     openGraph: {
       title: t("Root.Metadata_FinancialAid_Page"),
       url: `/${locale}/materialna-dopomoga`,
+      images: ogImages(locale),
     },
   };
 }

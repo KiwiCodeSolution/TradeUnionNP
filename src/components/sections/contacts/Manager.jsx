@@ -11,7 +11,7 @@ const Manager = ({ item, index }) => {
         <Image src={Mail} width={21} height={27} alt="малюнок конверту червоного кольору" />
         <a
           href={`mailto:${item.mail}`}
-          className="text-red hover:underline hover:underline-offset-1"
+          className="tap-area text-red hover:underline hover:underline-offset-1"
         >
           {item.mail}
         </a>

@@ -64,7 +64,7 @@ const BlanksHealth = ({ documents, name }) => {
               <li className="flex">
                 <h4 className="text-lg font-bold mb-2.5">{t(`documents`)}:</h4>
                 <button
-                  className="w-6 h-6 flex items-center justify-center md:hidden"
+                  className="tap-area w-6 h-6 flex items-center justify-center md:hidden"
                   onClick={() => toggleItem(el.title)}
                 >
                   <Image

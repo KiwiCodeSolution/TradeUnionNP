@@ -80,7 +80,7 @@ const ConditionsHealth = () => {
           <a
             href={`${BaseURL}files/pologennya-ozdorovlennya.pdf`}
             target="_blank"
-            className="w-fit flex flex-row items-center gap-3 text-red text-sm uppercase font-bold mx-auto"
+            className="tap-area w-fit flex flex-row items-center gap-3 text-red text-sm uppercase font-bold mx-auto"
           >
             {t(`Financial_Aid.doc_button_healthy`)}
             <Image

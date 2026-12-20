@@ -10,18 +10,20 @@ import HeroAgreementsPage from "@/components/sections/hero/HeroAgreementsPage";
 import { fetchContacts } from "@/services/contactsService";
 import law from "@/data/law.json";
 import { getTranslations } from "next-intl/server";
-import { pageAlternates } from "@/utils/seo";
+import { pageAlternates, ogImages } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
 
   return {
     title: t("Root.Metadata_CollectiveAgreement_Page"),
+    description: t("Root.Description_CollectiveAgreement_Page"),
     metadataBase: new URL("https://profspilka.org"),
     alternates: pageAlternates(locale, "/kolektyvnyy-dohovir"),
     openGraph: {
       title: t("Root.Metadata_CollectiveAgreement_Page"),
       url: `/${locale}/kolektyvnyy-dohovir`,
+      images: ogImages(locale),
     },
   };
 }

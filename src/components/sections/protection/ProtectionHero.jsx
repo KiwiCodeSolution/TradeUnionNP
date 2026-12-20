@@ -27,6 +27,7 @@ const ProtectionHero = () => {
           </div>
           <Image
             src={HeroImage}
+            priority
             width={642}
             height={485}
             alt="малюнок двох чоловіків"

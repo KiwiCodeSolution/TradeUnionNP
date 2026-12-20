@@ -26,7 +26,11 @@ const ContactSection = ({ bgStyle, locale }) => {
 
           <p className="text-lg text-grey mt-5 mb-8">
             {t(`contact_section.subtitle.0`)}
-            <Link href="/blanky" className="text-red underline underline-offset-1" locale={locale}>
+            <Link
+              href="/blanky"
+              className="tap-area text-red underline underline-offset-1"
+              locale={locale}
+            >
               {t(`contact_section.subtitle.1`)}
             </Link>
             {t(`contact_section.subtitle.2`)}

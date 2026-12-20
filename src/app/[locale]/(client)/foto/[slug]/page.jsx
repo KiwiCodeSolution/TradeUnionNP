@@ -1,3 +1,4 @@
+import { ogImages } from "@/utils/seo";
 import NewsPageComponent from "@/components/sections/news/NewsPageComponent";
 import { BaseURL } from "@/constants/BaseUrl";
 import { PREVIEW_ROBOTS, PreviewBanner, fetchAdminPreview } from "@/utils/adminPreview";
@@ -23,7 +24,7 @@ async function getReport(slug) {
 }
 
 // notFound() тут спрацьовує до стримінгу (loading.jsx), тому відповідь — справжній 404.
-export async function generateMetadata({ params: { slug } }) {
+export async function generateMetadata({ params: { locale, slug } }) {
   const { report, isPreview } = await getReport(slug);
   const metaTags = report.metaTags ?? [];
   // previewText у фотозвітах переважно «...» — беремо теги, як і раніше
@@ -36,7 +37,12 @@ export async function generateMetadata({ params: { slug } }) {
     ...(isPreview && { robots: PREVIEW_ROBOTS }),
     // фотозвіти лише українською — /en-версія вказує на /uk
     alternates: { canonical: `/uk/foto/${slug}` },
-    openGraph: { title: report.title, description, url: `/uk/foto/${slug}` },
+    openGraph: {
+      title: report.title,
+      description,
+      url: `/uk/foto/${slug}`,
+      images: ogImages(locale, report.previewImg),
+    },
   };
 }
 

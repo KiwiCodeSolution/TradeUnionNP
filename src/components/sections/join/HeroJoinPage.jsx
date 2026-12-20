@@ -24,6 +24,9 @@ const HeroJoinPage = () => {
           </div>
           <Image
             src={HeroImage}
+            priority
+            // нижче xl картинка прихована: preload бере найменший варіант
+            sizes="(min-width: 1280px) 824px, 1px"
             width={824}
             height={824}
             alt=""
@@ -32,6 +35,8 @@ const HeroJoinPage = () => {
         </div>
         <Image
           src={HeroImageMobTab}
+          priority
+          sizes="(min-width: 1280px) 1px, 344px"
           width={260}
           height={389}
           alt=""

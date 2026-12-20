@@ -34,6 +34,7 @@ const HeroDef = () => {
           <div className="w-[328px] h-[300px] ml-20 md:ml-10 xl:ml-0 md:w-[292px] md:h-[303px] xl:w-[657px] xl:h-[700px] overflow-hidden order-1 md:order-2">
             <Image
               src="/images/defenders/hero.png"
+              priority
               width={328}
               height={300}
               alt=""

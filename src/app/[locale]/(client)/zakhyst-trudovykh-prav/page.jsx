@@ -11,17 +11,19 @@ export async function generateMetadata({ params: { locale } }) {
 
   return {
     title: t("Root.Metadata_Protection_Page"),
+    description: t("Root.Description_Protection_Page"),
     metadataBase: new URL("https://profspilka.org"),
     alternates: pageAlternates(locale, "/zakhyst-trudovykh-prav"),
     openGraph: {
       title: t("Root.Metadata_Protection_Page"),
       url: `/${locale}/zakhyst-trudovykh-prav`,
+      images: ogImages(locale),
     },
   };
 }
 
 import data from "@/data/law_protect.json";
-import { pageAlternates } from "@/utils/seo";
+import { pageAlternates, ogImages } from "@/utils/seo";
 
 export default function ProtectionPage({ params }) {
   return (

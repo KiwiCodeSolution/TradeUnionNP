@@ -123,8 +123,10 @@ const NewsForm = observer(({ news, part }) => {
 
   const saveItem = async () => {
     // картинки, що ще вантажаться (вставлені щойно), дочекатися до збереження
+    // редактор не кидає помилку про невдале завантаження, а повертає status: false
     try {
-      await editorRef.current?.uploadImages();
+      const uploads = (await editorRef.current?.uploadImages()) ?? [];
+      if (uploads.some(upload => !upload.status)) throw new Error("Image upload failed");
     } catch {
       toast.error("Не всі зображення завантажилися. Видаліть їх з тексту або додайте знову.");
       return;
@@ -372,7 +374,8 @@ const NewsForm = observer(({ news, part }) => {
                   return await uploadEditorImage(blobInfo.blob(), part, tokenRef.current);
                 } catch (error) {
                   toast.error(error.message);
-                  throw { message: error.message, remove: true };
+                  // remove: false — інакше редактор прибере картинку, і наступне збереження піде без неї
+                  throw { message: error.message, remove: false };
                 }
               },
               // вантажимо лише при збереженні (uploadImages у handleSubmit), інакше кожне

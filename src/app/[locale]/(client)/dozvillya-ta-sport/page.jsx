@@ -7,18 +7,20 @@ import RecreationProjects from "@/components/sections/recreation/RecreationProje
 import StatuteRecreationPage from "@/components/sections/recreation/StatuteRecreationPage";
 import { getCardsPage } from "@/services/newsApi";
 import { getTranslations } from "next-intl/server";
-import { pageAlternates } from "@/utils/seo";
+import { pageAlternates, ogImages } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
 
   return {
     title: t("Root.Metadata_Recreation_Page"),
+    description: t("Root.Description_Recreation_Page"),
     metadataBase: new URL("https://profspilka.org"),
     alternates: pageAlternates(locale, "/dozvillya-ta-sport"),
     openGraph: {
       title: t("Root.Metadata_Recreation_Page"),
       url: `/${locale}/dozvillya-ta-sport`,
+      images: ogImages(locale),
     },
   };
 }

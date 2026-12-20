@@ -21,7 +21,7 @@ const Blank = ({ title, text, link }) => {
           href={`${BaseURL}${link}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-lg text-red underline underline-offset-1 hover:underline-offset-4"
+          className="tap-area text-lg text-red underline underline-offset-1 hover:underline-offset-4"
         >
           {t(`link`)}
           <span className="no-underline"> &gt;</span>

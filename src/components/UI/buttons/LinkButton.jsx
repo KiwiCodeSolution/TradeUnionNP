@@ -4,7 +4,7 @@ import { Link } from "@/navigation";
 import Image from "next/image";
 
 const buttonsStyle = {
-  transparent: "h-fit text-red",
+  transparent: "tap-area h-fit text-red",
   red: "w-fit h-[60px] rounded-[100px] bg-red text-white font-bold uppercase py-[15px] px-[33px] shadow-redButton hover:shadow-redButtonHover",
   round: "w-[54px] h-[54px] rounded-full bg-white hover:bg-red",
 };
