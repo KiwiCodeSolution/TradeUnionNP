@@ -47,6 +47,7 @@ const HeroHomePage = () => {
             height={445}
             alt="малюнок трьох людей, один тримає коробку та планшет з документами, інший на візку везе посилки, третя сидить за столом. Їх накриває парасолькою, яку тримають у руці"
             className="md:hidden"
+            priority
           />
           <Image
             src={HeroImageFirst}
@@ -54,6 +55,7 @@ const HeroHomePage = () => {
             height={628}
             alt="малюнок двох людей, один тримає коробку та планшет з документами, інший на візку везе посилки"
             className="hidden md:block"
+            priority
           />
           <Image
             src={HeroImageSecond}

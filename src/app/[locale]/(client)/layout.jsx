@@ -1,6 +1,5 @@
 import Analytics from "@/components/Analytics";
 import Header from "@/components/Header.jsx";
-import { Providers } from "@/components/Providers";
 import Footer from "@/components/sections/footer/Footer";
 
 import { NextIntlClientProvider } from "next-intl";
@@ -41,20 +40,18 @@ export default async function RootLayout({ children, params: { locale } }) {
     <html lang={locale} className="h-full">
       <body className={`${roboto.className} min-h-screen flex flex-col`}>
         <Analytics />
-        <Providers>
-          <NextIntlClientProvider messages={messages}>
-            <div className="flex flex-col min-h-screen ">
-              <Header locale={locale} contacts={initialContacts} />
+        <NextIntlClientProvider messages={messages}>
+          <div className="flex flex-col min-h-screen ">
+            <Header locale={locale} contacts={initialContacts} />
 
-              {/* Контейнер для основного контенту */}
-              <div className="flex-grow">{children}</div>
-              <ButtonsWrapper locale={locale} contacts={initialContacts} />
-              <Footer locale={locale} />
-            </div>
-            <Toaster />
-            <div id="modal-root"></div>
-          </NextIntlClientProvider>
-        </Providers>
+            {/* Контейнер для основного контенту */}
+            <div className="flex-grow">{children}</div>
+            <ButtonsWrapper locale={locale} contacts={initialContacts} />
+            <Footer locale={locale} />
+          </div>
+          <Toaster />
+          <div id="modal-root"></div>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

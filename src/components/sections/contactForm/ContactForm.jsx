@@ -14,6 +14,7 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
   const [phone, setPhone] = useState("");
   const [selectedOption, setSelectedOption] = useState("");
   const [formError, setFormError] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot - людина це поле не бачить
   const [captchaToken, setCaptchaToken] = useState(null);
   const captchaRef = useRef(null);
 
@@ -31,6 +32,7 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
     setFormError("");
     setSelectedOption("");
     setPhone("");
+    setWebsite("");
   };
 
   const handleSubmit = async e => {
@@ -48,6 +50,7 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
         const res = await joinUp({
           region: selectedOption,
           phone,
+          website,
           turnstileToken: captchaToken,
         });
 
@@ -78,10 +81,15 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
   };
 
   return (
-    <form className="flex flex-col gap-y-5 pb-7 relative" onSubmit={handleSubmit}>
+    <form className="flex flex-col gap-y-5 pb-7 relative" onSubmit={handleSubmit} noValidate>
       <div className="w-full h-full relative">
         <input
           type="text"
+          name="phone"
+          autoComplete="tel"
+          inputMode="tel"
+          maxLength={30}
+          required
           value={phone}
           onChange={handlePhoneChange}
           placeholder="+38 (___) ___-__-__"
@@ -101,6 +109,8 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
       </div>
 
       <select
+        name="region"
+        required
         value={selectedOption}
         onChange={handleSelectChange}
         className={`text-[15px] ${section === "modal" ? "w-full" : "w-full md:w-4/5"} ${
@@ -116,6 +126,18 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
           </option>
         ))}
       </select>
+
+      {/* honeypot: приховане від людей поле-пастка для ботів */}
+      <input
+        type="text"
+        name="website"
+        value={website}
+        onChange={e => setWebsite(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] opacity-0 pointer-events-none"
+      />
 
       <Turnstile ref={captchaRef} onToken={setCaptchaToken} />
 

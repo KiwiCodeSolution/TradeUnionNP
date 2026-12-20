@@ -7,6 +7,22 @@ const nextConfig = {
   // Lint runs separately (`npm run lint`) until existing warnings are cleaned up;
   // a lint error must not break the production build on the server.
   eslint: { ignoreDuringBuilds: true },
+  poweredByHeader: false,
+  // CSP is not set yet: it has to be tuned against GTM, GA and Turnstile first.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
   // API is called at profspilka.org, so pages opened on www are blocked by CORS.
   // Temporary (not permanent) until nginx does this redirect itself.
   async redirects() {

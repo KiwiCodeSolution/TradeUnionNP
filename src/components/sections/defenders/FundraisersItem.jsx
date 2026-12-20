@@ -1,6 +1,5 @@
 import LinkButton from "@/components/UI/buttons/LinkButton";
 import { BaseURLImage } from "@/constants/BaseUrl";
-import useAuth from "@/hooks/useAuth";
 import Image from "next/image";
 import Link from "next/link";
 import FunctionalButtons from "./FunctionalButtons";
@@ -8,7 +7,6 @@ import NoPhoto from "@/images/no-photo.png";
 
 const FundraisersItem = ({ item, locale, section = "client" }) => {
   const imageUrl = item.image ? BaseURLImage + item.image : NoPhoto;
-  const { token } = useAuth();
 
   return (
     <article
@@ -18,7 +16,7 @@ const FundraisersItem = ({ item, locale, section = "client" }) => {
           : ""
       }`}
     >
-      {section === "admin" && <FunctionalButtons item={item} token={token} />}
+      {section === "admin" && <FunctionalButtons item={item} />}
 
       <div className="w-full h-[146px] overflow-hidden">
         <Image
