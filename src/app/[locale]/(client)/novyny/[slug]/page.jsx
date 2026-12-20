@@ -1,7 +1,7 @@
 import NewsPageComponent from "@/components/sections/news/NewsPageComponent";
 import { BaseURL } from "@/constants/BaseUrl";
 import { PREVIEW_ROBOTS, PreviewBanner, fetchAdminPreview } from "@/utils/adminPreview";
-import { metaDescription } from "@/utils/seo";
+import { metaDescription, ogImages } from "@/utils/seo";
 import { notFound } from "next/navigation";
 
 // Новина за slug; бек відповідає 404, якщо її немає → сторінка 404.
@@ -24,7 +24,7 @@ async function getNews(slug) {
 }
 
 // notFound() тут спрацьовує до стримінгу (loading.jsx), тому відповідь — справжній 404.
-export async function generateMetadata({ params: { slug } }) {
+export async function generateMetadata({ params: { locale, slug } }) {
   const { news, isPreview } = await getNews(slug);
   const metaTags = news.metaTags ?? [];
   // у кількох старих новин анонс порожній або «...» — тоді теги
@@ -38,7 +38,12 @@ export async function generateMetadata({ params: { slug } }) {
     ...(isPreview && { robots: PREVIEW_ROBOTS }),
     // текст новин лише українською — /en-версія вказує на /uk
     alternates: { canonical: `/uk/novyny/${slug}` },
-    openGraph: { title: news.title, description, url: `/uk/novyny/${slug}` },
+    openGraph: {
+      title: news.title,
+      description,
+      url: `/uk/novyny/${slug}`,
+      images: ogImages(locale, news.previewImg),
+    },
   };
 }
 

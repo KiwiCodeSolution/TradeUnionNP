@@ -4,7 +4,7 @@ import { PHOTO_SECTIONS } from "@/constants/news_sections";
 import { getTranslations } from "next-intl/server";
 import { listPath } from "@/utils/listParams";
 import { loadList } from "@/utils/loadList";
-import { pageAlternates } from "@/utils/seo";
+import { pageAlternates, ogImages } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale }, searchParams }) {
   const t = await getTranslations({ locale });
@@ -13,11 +13,13 @@ export async function generateMetadata({ params: { locale }, searchParams }) {
 
   return {
     title: t("Root.Metadata_Photo_Page"),
+    description: t("Root.Description_Photo_Page"),
     metadataBase: new URL("https://profspilka.org"),
     alternates: pageAlternates(locale, path),
     openGraph: {
       title: t("Root.Metadata_Photo_Page"),
       url: `/${locale}${path}`,
+      images: ogImages(locale),
     },
   };
 }

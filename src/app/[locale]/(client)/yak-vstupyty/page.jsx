@@ -8,18 +8,20 @@ import StepSeven from "@/components/sections/join/StepSeven";
 import ManagersActions from "@/components/sections/join/ManagersActions";
 import NewsSectionHomePage from "@/components/sections/news/NewsSectionHomePage";
 import { getHomeNews } from "@/services/newsApi";
-import { pageAlternates } from "@/utils/seo";
+import { pageAlternates, ogImages } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
 
   return {
     title: t("Root.Metadata_Join_Page"),
+    description: t("Root.Description_Join_Page"),
     metadataBase: new URL("https://profspilka.org"),
     alternates: pageAlternates(locale, "/yak-vstupyty"),
     openGraph: {
       title: t("Root.Metadata_Join_Page"),
       url: `/${locale}/yak-vstupyty`,
+      images: ogImages(locale),
     },
   };
 }

@@ -8,18 +8,20 @@ import RunningLine from "@/components/sections/health/RunningLine";
 import ReviewPlaces from "@/components/sections/health/ReviewPlaces";
 import Importantly from "@/components/sections/financialAid/Importantly";
 import { getTranslations } from "next-intl/server";
-import { pageAlternates } from "@/utils/seo";
+import { pageAlternates, ogImages } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
 
   return {
     title: t("Root.Metadata_Healthy_Page"),
+    description: t("Root.Description_Healthy_Page"),
     metadataBase: new URL("https://profspilka.org"),
     alternates: pageAlternates(locale, "/ozdorovlennya"),
     openGraph: {
       title: t("Root.Metadata_Healthy_Page"),
       url: `/${locale}/ozdorovlennya`,
+      images: ogImages(locale),
     },
   };
 }

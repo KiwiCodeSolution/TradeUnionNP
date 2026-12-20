@@ -7,7 +7,7 @@ import Interview from "@/components/sections/interview/Interview";
 import NewsSectionHomePage from "@/components/sections/news/NewsSectionHomePage";
 import Values from "@/components/sections/numbers/ValuesHomepage";
 import { getHomeNews } from "@/services/newsApi";
-import { pageAlternates } from "@/utils/seo";
+import { pageAlternates, ogImages } from "@/utils/seo";
 import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata({ params: { locale } }) {
@@ -15,7 +15,7 @@ export async function generateMetadata({ params: { locale } }) {
 
   return {
     alternates: pageAlternates(locale, ""),
-    openGraph: { title: t("Root.Metadata_Home_Page"), url: `/${locale}` },
+    openGraph: { title: t("Root.Metadata_Home_Page"), url: `/${locale}`, images: ogImages(locale) },
   };
 }
 

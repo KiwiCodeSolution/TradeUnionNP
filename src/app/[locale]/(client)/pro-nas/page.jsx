@@ -7,18 +7,20 @@ import { getTranslations } from "next-intl/server";
 import { INTERVIEW_SECTION } from "@/constants/news_sections";
 import { getCardsPage } from "@/services/newsApi";
 import BlogSection from "@/components/sections/blog/BlogSection";
-import { pageAlternates } from "@/utils/seo";
+import { pageAlternates, ogImages } from "@/utils/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale });
 
   return {
     title: t("Root.Metadata_AboutUs_Page"),
+    description: t("Root.Description_AboutUs_Page"),
     metadataBase: new URL("https://profspilka.org"),
     alternates: pageAlternates(locale, "/pro-nas"),
     openGraph: {
       title: t("Root.Metadata_AboutUs_Page"),
       url: `/${locale}/pro-nas`,
+      images: ogImages(locale),
     },
   };
 }

@@ -4,7 +4,7 @@ import { SECTIONS } from "@/constants/news_sections";
 import { getTranslations } from "next-intl/server";
 import { listPath } from "@/utils/listParams";
 import { loadList } from "@/utils/loadList";
-import { pageAlternates } from "@/utils/seo";
+import { pageAlternates, ogImages } from "@/utils/seo";
 
 // Генерація метаданих для сторінки: canonical від розділу й сторінки
 export async function generateMetadata({ params: { locale }, searchParams }) {
@@ -14,11 +14,13 @@ export async function generateMetadata({ params: { locale }, searchParams }) {
 
   return {
     title: t("Root.Metadata_News_Page"),
+    description: t("Root.Description_News_Page"),
     metadataBase: new URL("https://profspilka.org"),
     alternates: pageAlternates(locale, path),
     openGraph: {
       title: t("Root.Metadata_News_Page"),
       url: `/${locale}${path}`,
+      images: ogImages(locale),
     },
   };
 }
