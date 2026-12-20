@@ -2,6 +2,7 @@ import { withAuth } from "next-auth/middleware";
 import { getToken } from "next-auth/jwt";
 import createIntlMiddleware from "next-intl/middleware";
 import type { NextRequest } from "next/server";
+import { buildCsp, CSP_REPORT_GROUP, CSP_REPORT_URL } from "@/utils/csp";
 
 const locales = ["uk", "en"];
 
@@ -39,12 +40,29 @@ const authMiddleware = withAuth(req => intlMiddleware(req), {
   },
 });
 
-export default function middleware(req: NextRequest) {
+const adminPagesRegex = new RegExp(`^(/(${locales.join("|")}))?/(admin|signin)(/|$)`, "i");
+const CSP_HEADER = "Content-Security-Policy-Report-Only";
+
+function route(req: NextRequest) {
   if (protectedPathnameRegex.test(req.nextUrl.pathname)) {
     // withAuth очікує NextRequestWithAuth; сам додає токен під час виклику
     return (authMiddleware as unknown as (req: NextRequest) => Response | Promise<Response>)(req);
   }
   return intlMiddleware(req);
+}
+
+export default async function middleware(req: NextRequest) {
+  const nonce = btoa(crypto.randomUUID());
+  const csp = buildCsp(nonce, adminPagesRegex.test(req.nextUrl.pathname));
+  // next-intl передає заголовки запиту далі: з політики Next бере nonce для своїх скриптів,
+  // x-nonce читає layout для скриптів аналітики
+  req.headers.set("x-nonce", nonce);
+  req.headers.set(CSP_HEADER, csp);
+
+  const res = await route(req);
+  res.headers.set(CSP_HEADER, csp);
+  res.headers.set("Reporting-Endpoints", `${CSP_REPORT_GROUP}="${CSP_REPORT_URL}"`);
+  return res;
 }
 
 export const config = {
