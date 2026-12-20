@@ -78,7 +78,7 @@ const HelpsList = () => {
 
             <p className={`${inter.className} text-lg text-red font-bold`}>
               {t("helps_items.1.text.3")}{" "}
-              <a href="+380674077225" className="tap-area [--tap-h:36px]">
+              <a href="tel:+380674077225" className="tap-area [--tap-h:36px]">
                 067 407 72 25
               </a>
             </p>
@@ -93,7 +93,7 @@ const HelpsList = () => {
           <div className="mt-4">
             <p className={`${inter.className} text-lg font-bold xl:ml-[72px]`}>
               {t("helps_items.2.text.0")}{" "}
-              <a href="+380674510739" className="tap-area [--tap-h:36px] text-red">
+              <a href="tel:+380674510739" className="tap-area [--tap-h:36px] text-red">
                 067 451 07 39
               </a>
             </p>
@@ -124,7 +124,7 @@ const HelpsList = () => {
                 </p>
                 <p className={`${inter.className} text-lg font-bold`}>
                   {t("helps_items.2.text.5")}{" "}
-                  <a href="+380675453525" className="tap-area">
+                  <a href="tel:+380675453525" className="tap-area">
                     +38 067 545 35 25
                   </a>
                 </p>
