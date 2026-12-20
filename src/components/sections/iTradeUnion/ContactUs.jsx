@@ -134,6 +134,9 @@ const ContactUs = ({ locale }) => {
               id="name"
               name="name"
               type="text"
+              autoComplete="name"
+              maxLength={100}
+              required
               value={formData.name}
               onChange={handleChange}
               placeholder={locale === "en" ? "Name" : "Ваше ім'я"}
@@ -159,6 +162,9 @@ const ContactUs = ({ locale }) => {
               id="email"
               name="email"
               type="email"
+              autoComplete="email"
+              maxLength={254}
+              required
               value={formData.email}
               onChange={handleChange}
               placeholder="your@email.com"
@@ -184,6 +190,8 @@ const ContactUs = ({ locale }) => {
             <textarea
               id="message"
               name="message"
+              maxLength={5000}
+              required
               value={formData.message}
               onChange={handleChange}
               placeholder={locale === "en" ? "Your message..." : "Ваше повідомлення..."}

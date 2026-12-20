@@ -4,11 +4,13 @@ import { deleteItem, toggleVisible } from "@/services/defenders";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import useAuth from "@/hooks/useAuth";
 import { useConfirmDelete } from "@/hooks/useConfirmDelete";
 import { Edit, Hide, Show, Trash } from "@/components/icons/IconsComponents";
 
-const FunctionalButtons = ({ item, token }) => {
+const FunctionalButtons = ({ item }) => {
   const router = useRouter();
+  const { token } = useAuth();
 
   const { askDelete, dialog } = useConfirmDelete(async id => {
     try {
