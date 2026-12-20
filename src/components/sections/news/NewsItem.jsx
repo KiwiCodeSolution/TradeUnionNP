@@ -68,7 +68,7 @@ const NewsItem = ({
 
   return (
     <article
-      className={`w-full flex gap-x-3 md:gap-x-6 items-start mx-auto md:py-8 md:px-4 relative ${
+      className={`w-full flex gap-x-3 md:gap-x-6 items-start mx-auto pt-8 md:py-8 md:px-4 relative ${
         item.status === "created" ? "opacity-35" : ""
       } ${section === "admin" ? "h-[630px]" : "h-full"}`}
     >
