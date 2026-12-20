@@ -24,7 +24,7 @@ const Importantly = ({ locale, page }) => {
             </p>
             <p className="text-lg text-grey">
               {t(`important_text.0`)}{" "}
-              <Link href="/blanky" className="text-red underline hover:underline-offset-2">
+              <Link href="/blanky" className="tap-area text-red underline hover:underline-offset-2">
                 {t(`important_text.1`)}
               </Link>{" "}
               {t(`important_text.2`)}{" "}

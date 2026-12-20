@@ -10,7 +10,7 @@ const Proposal = ({ email }) => {
         <p className="text-center text-lg text-black-100">
           {t(`proposal`)}
           {email && (
-            <a className="text-red underline font-semibold" href={`mailto:${email}`}>
+            <a className="tap-area text-red underline font-semibold" href={`mailto:${email}`}>
               {email}
             </a>
           )}

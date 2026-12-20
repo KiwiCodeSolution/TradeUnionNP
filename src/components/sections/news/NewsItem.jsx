@@ -137,13 +137,12 @@ const NewsItem = ({
           const basePath = part === "photo" ? "/foto" : "/novyny";
           // на /foto є лише вкладки PHOTO_SECTIONS: інший розділ дав би 404
           const found = sectionByName(el);
-          const section =
-            part === "photo" && !PHOTO_SECTIONS.includes(found) ? undefined : found;
+          const section = part === "photo" && !PHOTO_SECTIONS.includes(found) ? undefined : found;
           const currentLink = section ? listPath(basePath, section) : basePath;
           return (
             <Link
               href={currentLink}
-              className="mr-2 pr-2 border-r border-r-[#6366f1] last:border-none hover:underline hover:underline-offset-2 decoration-[#6366f1]"
+              className="tap-area mr-2 pr-2 border-r border-r-[#6366f1] last:border-none hover:underline hover:underline-offset-2 decoration-[#6366f1]"
               key={item._id + el}
             >
               <h3 className="text-[#6366f1] uppercase text-[15px] tracking-widest font-medium">

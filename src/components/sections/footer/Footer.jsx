@@ -68,7 +68,7 @@ const Footer = ({ locale }) => {
           </p>
           <Link
             href="/uhoda-korystuvacha"
-            className="text-[15px] text-red underline underline-offset-1 hover:underline-offset-4"
+            className="tap-area text-[15px] text-red underline underline-offset-1 hover:underline-offset-4"
           >
             {t(`HomePage.footer.user_agreement`)}
           </Link>

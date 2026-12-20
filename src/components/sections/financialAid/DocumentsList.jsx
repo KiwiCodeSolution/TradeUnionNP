@@ -35,7 +35,7 @@ const DocumentsList = ({ documents, button, link }) => {
             <p className="text-lg text-grey">{el.text}</p>
             <div className="w-full flex flex-col gap-y-8 items-start">
               <button
-                className="text-lg text-red hover:underline hover:underline-offset-2"
+                className="tap-area text-lg text-red hover:underline hover:underline-offset-2"
                 onClick={() => handleCurrentDoc(index)}
               >
                 {button} <span> &gt;</span>
@@ -43,7 +43,7 @@ const DocumentsList = ({ documents, button, link }) => {
               <a
                 href={`${BaseURL}files/${el.file}`}
                 target="_blank"
-                className="text-lg text-red hover:underline hover:underline-offset-2"
+                className="tap-area text-lg text-red hover:underline hover:underline-offset-2"
               >
                 {link} <span> &gt;</span>
               </a>

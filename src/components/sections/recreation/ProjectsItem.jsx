@@ -16,7 +16,7 @@ const ProjectsItem = ({ item }) => {
       </div>
 
       <h3 className="text-[15px] font-bold">{item.text}</h3>
-      <Link href={item.link} className="font-bold w-[163px] h-fit text-red">
+      <Link href={item.link} className="tap-area font-bold w-[163px] h-fit text-red">
         ПЕРЕГЛЯНУТИ
       </Link>
       {/* <LinkButton view={"transparent"} goToPage icon goTo={item.link} style={"font-bold w-[163px]"}>

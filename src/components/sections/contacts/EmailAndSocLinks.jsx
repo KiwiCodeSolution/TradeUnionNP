@@ -93,7 +93,7 @@ const EmailAndSocLinksComponent = observer(({ section, title, isMobile }) => {
   return isMobile ? (
     <>
       {mail && (
-        <a href={`mailto:${mail}`} className="text-white text-base mt-10">
+        <a href={`mailto:${mail}`} className="tap-area [--tap-h:40px] text-white text-base mt-10">
           {mail}
         </a>
       )}
@@ -106,7 +106,7 @@ const EmailAndSocLinksComponent = observer(({ section, title, isMobile }) => {
                 key={el.link}
                 href={el.link}
                 target="_blank"
-                className="flex items-center justify-center"
+                className="tap-area [--tap-w:33px] flex items-center justify-center"
               >
                 <Image
                   src={el.iconWhite}
@@ -133,7 +133,7 @@ const EmailAndSocLinksComponent = observer(({ section, title, isMobile }) => {
       {mail && (
         <a
           href={`mailto:${mail}`}
-          className="text-red text-base text-center md:text-left underline underline-offset-1 hover:underline-offset-4"
+          className="tap-area [--tap-h:40px] text-red text-base text-center md:text-left underline underline-offset-1 hover:underline-offset-4"
         >
           {mail}
         </a>
@@ -147,7 +147,7 @@ const EmailAndSocLinksComponent = observer(({ section, title, isMobile }) => {
                 key={el.title}
                 href={el.link}
                 target="_blank"
-                className="flex items-center justify-center"
+                className="tap-area [--tap-w:33px] flex items-center justify-center"
               >
                 <Image
                   src={el.iconRed}

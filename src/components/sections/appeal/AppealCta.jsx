@@ -16,7 +16,7 @@ const AppealCta = ({ email, chatBotLink }) => {
           <p className="text-lg text-grey max-w-2xl">
             {t(`cta_text_before`)}
             {email && (
-              <a className="text-red underline font-semibold" href={`mailto:${email}`}>
+              <a className="tap-area text-red underline font-semibold" href={`mailto:${email}`}>
                 {email}
               </a>
             )}

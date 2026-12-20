@@ -13,7 +13,7 @@ const NavBarFooter = ({ navItems, aboutLinks, titleLinks, titleAboutLinks, local
     return (
       <Link
         href={link}
-        className={`text-base border-b-2 leading-[22px] ${
+        className={`tap-area [--tap-h:32px] text-base border-b-2 leading-[22px] ${
           isActive
             ? "border-red text-red"
             : "text-grey border-transparent hover:border-red hover:text-red"
