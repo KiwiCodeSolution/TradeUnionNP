@@ -14,44 +14,52 @@ const NavAdmin = ({ username, isRoot }) => {
   };
 
   return (
-    <div className="w-1/5 h-screen flex flex-col items-center gap-y-20 bg-red py-10 px-8 rounded-r-2xl overflow-auto">
-      <div className="flex flex-col gap-y-5">
+    <div className="w-1/5 h-screen flex flex-col items-center gap-y-20 bg-red py-10 px-8 rounded-r-2xl overflow-hidden">
+      <div className="shrink-0 flex flex-col gap-y-5">
         <Image src={Logo} width={200} height={165} alt="Логотип компанії" />
         <p className="text-lg text-white text-center italic">Вітаю, {username}!</p>
       </div>
 
-      <nav className="h-full flex flex-col gap-y-6 justify-center items-center">
-        <NavLink href="/uk/admin/news" currentPath={pathname}>
-          Новини
-        </NavLink>
-        <NavLink href="/uk/admin/photo-report" currentPath={pathname}>
-          Фотозвіти
-        </NavLink>
-        <NavLink href="/uk/admin/contacts" currentPath={pathname}>
-          Контакти
-        </NavLink>
-        <NavLink href="/uk/admin/files" currentPath={pathname}>
-          Файли
-        </NavLink>
-        <NavLink href="/uk/admin/ppo" currentPath={pathname}>
-          ППО
-        </NavLink>
-        <NavLink href="/uk/admin/defenders" currentPath={pathname}>
-          Збори
-        </NavLink>
-        {isRoot && (
-          <NavLink href="/uk/admin/users" currentPath={pathname}>
-            Користувачі
+      {/* прокручується лише меню, «Вийти» лишається внизу панелі */}
+      <nav className="flex-1 min-h-0 self-stretch -mx-8 overflow-x-hidden overflow-y-auto [scrollbar-width:thin]">
+        <div className="min-h-full flex flex-col gap-y-6 justify-center items-center">
+          <NavLink href="/uk/admin/news" currentPath={pathname}>
+            Новини
           </NavLink>
-        )}
-        {isRoot && (
-          <NavLink href="/uk/admin/journal" currentPath={pathname}>
-            Журнал
+          <NavLink href="/uk/admin/photo-report" currentPath={pathname}>
+            Фотозвіти
           </NavLink>
-        )}
+          <NavLink href="/uk/admin/contacts" currentPath={pathname}>
+            Контакти
+          </NavLink>
+          <NavLink href="/uk/admin/files" currentPath={pathname}>
+            Файли
+          </NavLink>
+          <NavLink href="/uk/admin/ppo" currentPath={pathname}>
+            ППО
+          </NavLink>
+          <NavLink href="/uk/admin/defenders" currentPath={pathname}>
+            Збори
+          </NavLink>
+          {isRoot && (
+            <NavLink href="/uk/admin/users" currentPath={pathname}>
+              Користувачі
+            </NavLink>
+          )}
+          {isRoot && (
+            <NavLink href="/uk/admin/journal" currentPath={pathname}>
+              Журнал
+            </NavLink>
+          )}
+          {isRoot && (
+            <NavLink href="/uk/admin/csp-reports" currentPath={pathname}>
+              CSP-звіти
+            </NavLink>
+          )}
+        </div>
       </nav>
       <button
-        className="w-full h-20 mx-auto flex items-center justify-center border border-white text-red font-semibold text-xl bg-white rounded-md hover:bg-red hover:text-white"
+        className="shrink-0 w-full h-20 mx-auto flex items-center justify-center border border-white text-red font-semibold text-xl bg-white rounded-md hover:bg-red hover:text-white"
         onClick={handleLogout}
       >
         Вийти

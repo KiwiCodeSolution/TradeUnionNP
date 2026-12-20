@@ -8,7 +8,7 @@ const nextConfig = {
   // a lint error must not break the production build on the server.
   eslint: { ignoreDuringBuilds: true },
   poweredByHeader: false,
-  // CSP is not set yet: it has to be tuned against GTM, GA and Turnstile first.
+  // CSP needs a per-request nonce, so it is set in src/middleware.ts (report-only for now).
   async headers() {
     return [
       {
