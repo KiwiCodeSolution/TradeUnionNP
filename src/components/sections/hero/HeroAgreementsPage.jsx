@@ -25,7 +25,13 @@ const HeroAgreementsPage = () => {
             <p className="text-lg">{t(`hero_text.0`)}</p>
             <p className="text-lg">{t(`hero_text.1`)}</p>
           </div>
-          <Image src={"/images/agreement/hero.png"} width={400} height={350} className="shrink-0" />
+          <Image
+            src={"/images/agreement/hero.png"}
+            width={400}
+            height={350}
+            priority
+            className="shrink-0"
+          />
         </div>
         <div className="flex flex-col xl:flex-row mt-8 xl:mt-10 gap-6 xl:items-center justify-between">
           <a

@@ -21,6 +21,7 @@ const HeroAppealSections = () => {
           </div>
           <Image
             src={HeroImage}
+            priority
             width={536}
             height={526}
             alt="Малюнок людини, що тримає документ зі зверненням"

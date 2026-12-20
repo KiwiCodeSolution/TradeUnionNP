@@ -74,6 +74,7 @@ const HealthHero = () => {
           <div className="w-full xl:w-3/5 xl:my-auto lg:relative">
             <Image
               src={HealthImage}
+              priority
               width={825}
               height={520}
               alt="Зображення Дівчини у капелюсі, що тримає на руках хлопчика, та квитки."

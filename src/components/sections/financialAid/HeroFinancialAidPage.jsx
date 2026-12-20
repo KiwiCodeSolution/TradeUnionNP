@@ -38,6 +38,7 @@ const HeroFinancialAidPage = () => {
           <div className="w-full md:w-3/5 flex flex-col">
             <Image
               src={HeroImages}
+              priority
               width={710}
               height={124}
               alt="зображення листа що виходить з принтера"
