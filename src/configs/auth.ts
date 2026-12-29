@@ -27,10 +27,13 @@ export const authConfig: NextAuthOptions = {
           });
 
           if (response.status === 200) {
-            const decoded = jwtDecode<JwtPayload & { role?: string }>(response.data.access_token);
+            const decoded = jwtDecode<JwtPayload & { role?: string; username?: string }>(
+              response.data.access_token
+            );
             return {
               id: decoded.sub ?? credentials.username,
-              username: credentials.username,
+              // логін з бека: регістр при вході може відрізнятися від збереженого
+              username: decoded.username ?? credentials.username,
               token: response.data.access_token,
               role: decoded.role === "root" ? "root" : "admin",
               exp: decoded.exp,

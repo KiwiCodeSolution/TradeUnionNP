@@ -41,6 +41,9 @@ const NavAdmin = ({ username, isRoot }) => {
           <NavLink href="/uk/admin/defenders" currentPath={pathname}>
             Збори
           </NavLink>
+          <NavLink href="/uk/admin/password" currentPath={pathname}>
+            Мій пароль
+          </NavLink>
           {isRoot && (
             <NavLink href="/uk/admin/users" currentPath={pathname}>
               Користувачі
