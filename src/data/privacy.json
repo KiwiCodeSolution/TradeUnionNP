@@ -1,0 +1,357 @@
+{
+  "uk": {
+    "title": "Політика конфіденційності та використання файлів cookie",
+    "subtitle": "Всеукраїнської професійної спілки працівників Товариства з обмеженою відповідальністю «НОВА ПОШТА»",
+    "updated": "Остання редакція: 16.12.2026",
+    "blocks": [
+      [
+        "p",
+        "Ця Політика конфіденційності пояснює, які персональні дані збирає **Всеукраїнська професійна спілка працівників Товариства з обмеженою відповідальністю \"НОВА ПОШТА\"** через офіційний вебсайт https://profspilka.org, навіщо ми їх обробляємо, кому передаємо та як ви можете керувати своїми даними."
+      ],
+
+      ["h2", "1. Хто ми та як із нами зв’язатися"],
+      [
+        "p",
+        "Вебсайт https://profspilka.org є офіційним онлайн-ресурсом **Всеукраїнської професійної спілки працівників Товариства з обмеженою відповідальністю \"НОВА ПОШТА\"** (далі — **Профспілка**). Профспілка є володільцем (контролером) персональних даних: вона визначає, навіщо і як обробляються ваші дані, та відповідає за їхній захист."
+      ],
+      [
+        "ul",
+        [
+          "**Офіційна назва:** Всеукраїнська професійна спілка працівників Товариства з обмеженою відповідальністю \"НОВА ПОШТА\"",
+          "**Код ЄДРПОУ:** 40021314",
+          "**Юридична адреса:** 36011, Україна, Полтавська обл., місто Полтава, проспект Першотравневий, будинок 19, кімната 21",
+          "**Контакт з питань захисту персональних даних:** help@profspilka.org"
+        ]
+      ],
+      [
+        "p",
+        "Ми обробляємо персональні дані відповідно до Закону України «Про захист персональних даних» від 01.06.2010 № 2297-VI, Закону України «Про професійні спілки, їх права та гарантії діяльності», а також орієнтуємося на стандарти Регламенту ЄС 2016/679 (GDPR)."
+      ],
+
+      ["h2", "2. Які дані ми збираємо на сайті"],
+      [
+        "p",
+        "Ми збираємо лише мінімально необхідний обсяг інформації залежно від того, як саме ви взаємодієте із сайтом:"
+      ],
+      ["h3", "2.1. Форма «Зв'яжіться з нами»:"],
+      ["ul", ["ім’я;", "адреса електронної пошти;", "текст вашого повідомлення."]],
+      ["h3", "2.2. Форма «Заявка на вступ до Профспілки»:"],
+      ["ul", ["номер телефону;", "регіон (область/населений пункт)."]],
+      ["h3", "2.3. Підписка на новини:"],
+      [
+        "ul",
+        [
+          "адреса електронної пошти;",
+          "дата підписки та ознака її підтвердження. (Примітка: наразі функція нової підписки на сайті закрита, але ми продовжуємо підтримувати базу тих, хто підписався раніше, до моменту їхньої відписки)."
+        ]
+      ],
+      ["h3", "2.4. Файли cookie, аналітика та вбудоване відео:"],
+      [
+        "ul",
+        [
+          "**Статистика відвідувань (Google Analytics):** сайт використовує інструмент Google Analytics для аналізу трафіку. Для цього Google встановлює у вашому браузері аналітичні файли cookie (зокрема _ga), які фіксують знеособлені технічні дані про відвідування сторінок.",
+          "**Вбудоване відео (YouTube):** на сторінці «Про нас» та в окремих новинах розміщено відеоплеєр YouTube (належить компанії Google). Після натискання на відео YouTube може встановлювати власні файли cookie та отримувати технічні дані про ваш пристрій і перегляд."
+        ]
+      ],
+      [
+        "p",
+        "Аналітичні файли cookie Google Analytics встановлюються лише після вашої згоди в банері на сайті. Відео YouTube завантажується лише після того, як ви натиснете на нього. Свій вибір щодо cookie ви можете змінити будь-коли за посиланням «Налаштування cookie» внизу сторінки."
+      ],
+
+      ["h2", "3. Навіщо ми обробляємо дані та на якій підставі"],
+      [
+        "table",
+        {
+          "head": ["Мета обробки", "Які дані використовуються", "Правова підстава"],
+          "rows": [
+            [
+              "Відповідь на ваше звернення",
+              "Дані з форми «Зв'яжіться з нами» (п. 2.1)",
+              "Ваша однозначна згода (ст. 7, ст. 11 Закону)"
+            ],
+            [
+              "Розгляд заявки на вступ та зв’язок із кандидатом",
+              "Номер телефону та регіон (п. 2.2)",
+              "Ваша однозначна згода (ст. 7, ст. 11 Закону)"
+            ],
+            [
+              "Надсилання новин Профспілки",
+              "Електронна пошта та статус підписки (п. 2.3)",
+              "Ваша згода на отримання розсилки"
+            ],
+            [
+              "Захист форм сайту від спаму та ботів",
+              "Технічні сигнали браузера та IP-адреса (п. 4)",
+              "Законний інтерес Профспілки у забезпеченні безпеки та працездатності сайту"
+            ],
+            [
+              "Аналіз відвідуваності та покращення сайту",
+              "Дані аналітики Google Analytics (п. 2.4)",
+              "Ваша згода через банер cookie (ст. 11 Закону)"
+            ]
+          ]
+        }
+      ],
+
+      ["h2", "4. Захист форм від спаму: Cloudflare Turnstile"],
+      [
+        "p",
+        "Щоб захистити форми «Зв'яжіться з нами» і «Заявка на вступ» від спаму та автоматичних атак, ми використовуємо сервіс безпеки **Cloudflare Turnstile**."
+      ],
+      [
+        "p",
+        "Під час заповнення або відправлення форми ваш браузер автоматично обмінюється із серверами Cloudflare технічними сигналами (зокрема IP-адресою, параметрами браузера та заголовками запиту), щоб відрізнити живу людину від бота. Ці дані не використовуються для реклами чи відстеження вашої активності на інших сайтах."
+      ],
+      [
+        "p",
+        "Cloudflare обробляє ці технічні дані відповідно до своєї Політики конфіденційності та спеціального доповнення **Turnstile Privacy Addendum**: https://www.cloudflare.com/turnstile-privacy-policy/"
+      ],
+
+      ["h2", "5. Кому ми передаємо дані"],
+      [
+        "p",
+        "**Профспілка суворо дотримується конфіденційності: ми не передаємо роботодавцю (Товариству з обмеженою відповідальністю «Нова пошта») інформацію про ваші звернення на сайт чи подані заявки на вступ без вашої прямої згоди.**"
+      ],
+      ["p", "Для технічної роботи сайту дані можуть передаватися лише таким отримувачам:"],
+      [
+        "ul",
+        [
+          "**Cloudflare, Inc.** — для перевірки форм на захист від спаму та ботів (п. 4);",
+          "**Google LLC** — для збору статистики відвідувань (Google Analytics) та відтворення відео (YouTube) (п. 2.4);",
+          "**Постачальники хостингу та електронної пошти** — технічні підрядники, які забезпечують роботу серверів сайту та доставку листів із форм на офіційну пошту Профспілки."
+        ]
+      ],
+      [
+        "p",
+        "Інші треті особи не отримують доступу до ваших даних, за винятком випадків, прямо передбачених законодавством України."
+      ],
+      [
+        "p",
+        "**Міжнародна передача даних:** Google та Cloudflare можуть обробляти технічні дані на серверах за межами України, зокрема в ЄС та США. Передача здійснюється відповідно до статті 29 Закону України «Про захист персональних даних». Надсилаючи форму та погоджуючись на cookie, ви також даєте згоду на таку передачу."
+      ],
+
+      ["h2", "6. Скільки часу ми зберігаємо дані"],
+      ["p", "Ми зберігаємо дані не довше, ніж це потрібно для досягнення мети їх збору:"],
+      [
+        "ul",
+        [
+          "**Листи з форм («Зв'яжіться з нами» та «Заявка на вступ»):** зберігаються в офіційній поштовій скриньці Профспілки протягом 1 року після завершення листування. Якщо ви стали членом Профспілки, дані із заявки зберігаються в обліку членів протягом строку членства.",
+          "**Дані підписки на новини:** зберігаються до моменту вашої відписки від розсилки.",
+          "**Дані статистики в Google Analytics:** зберігаються протягом 2 місяців. Узагальнена статистика без ідентифікації відвідувачів може зберігатися довше."
+        ]
+      ],
+
+      ["h2", "7. Ваші права та як ними скористатися"],
+      ["p", "Відповідно до законодавства України ви маєте право:"],
+      [
+        "ul",
+        [
+          "знати, які саме ваші персональні дані та з якою метою ми обробляємо;",
+          "вимагати виправлення неточних даних або їх повного видалення;",
+          "у будь-який момент відкликати свою згоду на обробку даних;",
+          "звернутися зі скаргою щодо порушення ваших прав до **Уповноваженого Верховної Ради України з прав людини** або до суду."
+        ]
+      ],
+      ["p", "**Як реалізувати свої права:**"],
+      [
+        "ul",
+        [
+          "**Відписатися від новин:** натисніть посилання «Відписатися» внизу будь-якого отриманого від нас листа.",
+          "**Запитати доступ, зміну або видалення даних:** надішліть листа на електронну адресу help@profspilka.org. Ми розглянемо ваш запит і надамо відповідь протягом **30 календарних днів** з дня його отримання (якщо коротший строк не передбачено законом).",
+          "**Заблокувати файли cookie:** ви можете будь-коли видалити збережені файли cookie або заборонити їх збереження в налаштуваннях вашого браузера."
+        ]
+      ],
+
+      ["h2", "8. Безпека даних"],
+      [
+        "p",
+        "Обмін даними між вашим браузером і сайтом https://profspilka.org відбувається через захищене криптографічне з’єднання за протоколом **HTTPS**, що унеможливлює перехоплення введеної у формах інформації сторонніми особами. Доступ до поштової скриньки, куди надходять заявки, мають лише уповноважені представники Профспілки."
+      ],
+
+      ["h2", "9. Зміни до цієї Політики"],
+      [
+        "p",
+        "Профспілка може періодично оновлювати цю Політику конфіденційності у разі зміни технічних сервісів сайту або вимог законодавства. Нова редакція публікується на цій сторінці із зазначенням оновленої дати у верхній частині документа."
+      ]
+    ]
+  },
+  "en": {
+    "title": "Privacy and Cookie Policy",
+    "subtitle": "of the All-Ukrainian Trade Union of Employees of NOVA POSHTA Limited Liability Company",
+    "updated": "Last updated: 16.12.2026",
+    "blocks": [
+      [
+        "p",
+        "This Privacy Policy explains what personal data the **All-Ukrainian Trade Union of Employees of NOVA POSHTA Limited Liability Company** collects through its official website https://profspilka.org, why we process it, who we share it with and how you can control your data."
+      ],
+
+      ["h2", "1. Who we are and how to contact us"],
+      [
+        "p",
+        "The website https://profspilka.org is the official online resource of the **All-Ukrainian Trade Union of Employees of NOVA POSHTA Limited Liability Company** (the **Trade Union**). The Trade Union is the owner (controller) of personal data: it determines why and how your data is processed and is responsible for protecting it."
+      ],
+      [
+        "ul",
+        [
+          "**Official name:** All-Ukrainian Trade Union of Employees of NOVA POSHTA Limited Liability Company",
+          "**EDRPOU code:** 40021314",
+          "**Registered address:** room 21, 19 Pershotravnevyi Avenue, Poltava, Poltava Oblast, 36011, Ukraine",
+          "**Contact for personal data protection:** help@profspilka.org"
+        ]
+      ],
+      [
+        "p",
+        "We process personal data in accordance with the Law of Ukraine “On Personal Data Protection” No. 2297-VI of 1 June 2010 and the Law of Ukraine “On Trade Unions, Their Rights and Guarantees of Activity”, and we also follow the standards of EU Regulation 2016/679 (GDPR)."
+      ],
+
+      ["h2", "2. What data we collect on the website"],
+      [
+        "p",
+        "We collect only the minimum information needed, depending on how you use the website:"
+      ],
+      ["h3", "2.1. “Contact Us” form:"],
+      ["ul", ["name;", "email address;", "the text of your message."]],
+      ["h3", "2.2. “Application to join the Trade Union” form:"],
+      ["ul", ["phone number;", "region (oblast/locality)."]],
+      ["h3", "2.3. News subscription:"],
+      [
+        "ul",
+        [
+          "email address;",
+          "subscription date and confirmation status. (Note: new subscriptions are currently closed, but we keep the list of earlier subscribers until they unsubscribe)."
+        ]
+      ],
+      ["h3", "2.4. Cookies, analytics and embedded video:"],
+      [
+        "ul",
+        [
+          "**Visit statistics (Google Analytics):** the website uses Google Analytics to analyse traffic. For this, Google sets analytics cookies in your browser (in particular _ga), which record anonymised technical data about page visits.",
+          "**Embedded video (YouTube):** the “About us” page and some news items contain a YouTube video player (YouTube belongs to Google). After you click a video, YouTube may set its own cookies and receive technical data about your device and viewing."
+        ]
+      ],
+      [
+        "p",
+        "Google Analytics cookies are set only after you consent in the banner on the website. YouTube video loads only after you click it. You can change your cookie choice at any time using the “Cookie settings” link at the bottom of the page."
+      ],
+
+      ["h2", "3. Why we process data and on what basis"],
+      [
+        "table",
+        {
+          "head": ["Purpose", "Data used", "Legal basis"],
+          "rows": [
+            [
+              "Replying to your enquiry",
+              "Data from the “Contact Us” form (clause 2.1)",
+              "Your unambiguous consent (Articles 7 and 11 of the Law)"
+            ],
+            [
+              "Reviewing an application to join and contacting the applicant",
+              "Phone number and region (clause 2.2)",
+              "Your unambiguous consent (Articles 7 and 11 of the Law)"
+            ],
+            [
+              "Sending Trade Union news",
+              "Email address and subscription status (clause 2.3)",
+              "Your consent to receive the newsletter"
+            ],
+            [
+              "Protecting website forms from spam and bots",
+              "Technical browser signals and IP address (clause 4)",
+              "The Trade Union’s legitimate interest in keeping the website secure and working"
+            ],
+            [
+              "Analysing traffic and improving the website",
+              "Google Analytics data (clause 2.4)",
+              "Your consent given through the cookie banner (Article 11 of the Law)"
+            ]
+          ]
+        }
+      ],
+
+      ["h2", "4. Spam protection for forms: Cloudflare Turnstile"],
+      [
+        "p",
+        "To protect the “Contact Us” and “Application to join” forms from spam and automated attacks, we use the **Cloudflare Turnstile** security service."
+      ],
+      [
+        "p",
+        "While you fill in or send a form, your browser automatically exchanges technical signals with Cloudflare servers (including IP address, browser parameters and request headers) to tell a human from a bot. This data is not used for advertising or for tracking your activity on other websites."
+      ],
+      [
+        "p",
+        "Cloudflare processes this technical data in accordance with its Privacy Policy and the **Turnstile Privacy Addendum**: https://www.cloudflare.com/turnstile-privacy-policy/"
+      ],
+
+      ["h2", "5. Who we share data with"],
+      [
+        "p",
+        "**The Trade Union strictly observes confidentiality: we do not pass information about your enquiries or membership applications to the employer (NOVA POSHTA Limited Liability Company) without your explicit consent.**"
+      ],
+      [
+        "p",
+        "For the technical operation of the website, data may be passed only to the following recipients:"
+      ],
+      [
+        "ul",
+        [
+          "**Cloudflare, Inc.** — to check forms for spam and bots (clause 4);",
+          "**Google LLC** — to collect visit statistics (Google Analytics) and play video (YouTube) (clause 2.4);",
+          "**Hosting and email providers** — technical contractors that run the website servers and deliver form messages to the Trade Union’s official mailbox."
+        ]
+      ],
+      [
+        "p",
+        "No other third parties get access to your data, except where the law of Ukraine expressly requires it."
+      ],
+      [
+        "p",
+        "**International data transfer:** Google and Cloudflare may process technical data on servers outside Ukraine, including in the EU and the USA. The transfer is carried out under Article 29 of the Law of Ukraine “On Personal Data Protection”. By sending a form and accepting cookies you also consent to this transfer."
+      ],
+
+      ["h2", "6. How long we keep data"],
+      ["p", "We keep data no longer than needed for the purpose it was collected for:"],
+      [
+        "ul",
+        [
+          "**Messages from forms (“Contact Us” and “Application to join”):** kept in the Trade Union’s official mailbox for 1 year after the correspondence ends. If you become a member of the Trade Union, the data from your application is kept in the membership records for as long as you are a member.",
+          "**News subscription data:** kept until you unsubscribe.",
+          "**Google Analytics statistics:** kept for 2 months. Aggregated statistics that do not identify visitors may be kept longer."
+        ]
+      ],
+
+      ["h2", "7. Your rights and how to use them"],
+      ["p", "Under the law of Ukraine you have the right to:"],
+      [
+        "ul",
+        [
+          "know which of your personal data we process and why;",
+          "demand that inaccurate data be corrected or deleted completely;",
+          "withdraw your consent to data processing at any time;",
+          "file a complaint about a violation of your rights with the **Ukrainian Parliament Commissioner for Human Rights** or with a court."
+        ]
+      ],
+      ["p", "**How to exercise your rights:**"],
+      [
+        "ul",
+        [
+          "**Unsubscribe from news:** click the “Unsubscribe” link at the bottom of any email from us.",
+          "**Request access, changes or deletion:** email help@profspilka.org. We will review your request and reply within **30 calendar days** of receiving it (unless the law sets a shorter period).",
+          "**Block cookies:** you can delete stored cookies or block them in your browser settings at any time."
+        ]
+      ],
+
+      ["h2", "8. Data security"],
+      [
+        "p",
+        "Data between your browser and https://profspilka.org is exchanged over an encrypted **HTTPS** connection, which makes it impossible for outsiders to intercept what you enter in the forms. Only authorised representatives of the Trade Union have access to the mailbox that receives applications."
+      ],
+
+      ["h2", "9. Changes to this Policy"],
+      [
+        "p",
+        "The Trade Union may update this Privacy Policy from time to time if the website’s technical services or legal requirements change. A new version is published on this page with the updated date at the top of the document."
+      ]
+    ]
+  }
+}

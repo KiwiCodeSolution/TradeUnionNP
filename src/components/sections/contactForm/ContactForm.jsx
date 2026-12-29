@@ -1,13 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Turnstile from "@/components/UI/turnstile/Turnstile";
 
 import Button from "@/components/UI/buttons/Buttons";
+import ConsentCheckbox from "@/components/UI/form/ConsentCheckbox";
 import { regions } from "@/constants/regions";
 import Flag from "@/images/flag.svg";
 import Image from "next/image";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 import { joinUp } from "@/services/joinService";
 
 const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, button }) => {
@@ -17,6 +19,9 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
   const [website, setWebsite] = useState(""); // honeypot - людина це поле не бачить
   const [captchaToken, setCaptchaToken] = useState(null);
   const captchaRef = useRef(null);
+  const [consent, setConsent] = useState(false);
+  const consentId = useId();
+  const t = useTranslations("Consent");
 
   const handlePhoneChange = e => {
     setPhone(e.target.value);
@@ -33,6 +38,7 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
     setSelectedOption("");
     setPhone("");
     setWebsite("");
+    setConsent(false);
   };
 
   const handleSubmit = async e => {
@@ -42,6 +48,10 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
     const isPhoneValid = numericValue.length >= 9 && numericValue.length <= 12;
 
     if (isPhoneValid && selectedOption) {
+      if (!consent) {
+        setFormError(t("required"));
+        return;
+      }
       if (!captchaToken) {
         toast.error("Підтвердіть, що ви не робот");
         return;
@@ -137,6 +147,16 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
         autoComplete="off"
         aria-hidden="true"
         className="absolute -left-[9999px] opacity-0 pointer-events-none"
+      />
+
+      <ConsentCheckbox
+        id={consentId}
+        checked={consent}
+        onChange={value => {
+          setConsent(value);
+          setFormError("");
+        }}
+        className={section === "modal" ? "w-full" : "w-full md:w-4/5"}
       />
 
       <Turnstile ref={captchaRef} onToken={setCaptchaToken} />

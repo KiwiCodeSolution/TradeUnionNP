@@ -25,6 +25,7 @@ const STATIC_PATHS = [
   "/yak-vstupyty",
   "/zvernennya",
   "/uhoda-korystuvacha",
+  "/polityka-konfidentsiynosti",
 ];
 
 type Office = { link?: string; is_active?: boolean };
