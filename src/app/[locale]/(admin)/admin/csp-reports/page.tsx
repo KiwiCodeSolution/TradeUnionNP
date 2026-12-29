@@ -35,6 +35,22 @@ export default async function AdminCspReportsPage() {
       <TitleAdmin>CSP-звіти</TitleAdmin>
       <AdminBaseSection styles="p-10">
         <div className="flex flex-col gap-y-6">
+          <section aria-label="Про цей розділ" className="flex flex-col gap-y-2 max-w-3xl">
+            <p>
+              Тут видно, звідки сторінки сайту намагаються щось завантажити або куди передають дані
+              поза списком дозволених адрес. Так можна помітити чужий скрипт, якщо він з’явиться на
+              сайті.
+            </p>
+            <p>
+              Нічого не блокується: сайт працює як завжди, а записи лише накопичуються. Адреси
+              Google зазвичай належать аналітиці. Незнайому адресу покажіть розробникам.
+            </p>
+            <p>
+              Розділ бачить лише Root. Список краще не очищувати: за накопиченими даними вирішують,
+              що дозволити перед увімкненням блокування. Відновити їх після очищення не можна.
+            </p>
+          </section>
+
           <div className="flex flex-wrap items-center justify-between gap-5">
             <p className="text-gray-500">
               Груп: {groups.length}. Зберігаються 30 днів з останнього порушення. Час київський.
@@ -50,7 +66,7 @@ export default async function AdminCspReportsPage() {
           )}
 
           {groups.length === 0 ? (
-            <p className="text-lg">Порушень не зафіксовано.</p>
+            <p className="text-lg">Записів поки немає.</p>
           ) : (
             <table className="w-full text-left">
               <thead>
@@ -59,7 +75,7 @@ export default async function AdminCspReportsPage() {
                     Директива
                   </th>
                   <th scope="col" className="py-2 pr-4">
-                    Заблоковане джерело
+                    Джерело поза списком
                   </th>
                   <th scope="col" className="py-2 pr-4">
                     Кількість

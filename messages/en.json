@@ -1,4 +1,15 @@
 {
+  "Consent": {
+    "title": "Cookies",
+    "text": "We use Google Analytics to count visits. Analytics cookies are set only with your consent.",
+    "more": "Learn more",
+    "accept": "Accept",
+    "decline": "Decline",
+    "checkbox": "I consent to the processing of my personal data in accordance with the",
+    "policy": "Privacy Policy",
+    "required": "Your consent to data processing is required",
+    "video": "Watch the video on YouTube. After you click, YouTube may store cookies."
+  },
   "Root": {
     "navBarLinks": [
       { "title": "About us", "link": "/pro-nas" },
@@ -37,6 +48,8 @@
     "Description_Photo_Page": "Photo reports from union events: recreation, health breaks, children's celebrations, contests and sports.",
     "Description_RegionalCells_Page": "Regional union branches: heads, where to send membership and financial aid applications, local news and forms.",
     "Description_Blanks_Page": "Application forms for union membership and financial aid. Download, fill in and send using the template.",
+    "Metadata_Privacy_Page": "Privacy and Cookie Policy",
+    "Description_Privacy_Page": "What personal data the website of the Nova Poshta Workers Trade Union collects, why we process it and how you can control it.",
     "Description_UserAgreement_Page": "Terms of use for the materials and services of profspilka.org.",
     "Content": "Official site of the Trade Union of the Nova Poshta group of companies | All-Ukrainian Professional Union of Employees of Nova Poshta LLC | VPSP 'Nova Poshta' LLC",
     "Metadata_Blanks_Page": "Forms | Trade union LLC 'Nova Poshta' | VPSP 'Nova Poshta' LLC",
@@ -200,6 +213,8 @@
     "footer": {
       "titles": ["ABOUT US", "AREAS OF WORK", "CONTACTS"],
       "rights": "All rights reserved",
+      "privacy_policy": "Privacy Policy",
+      "cookie_settings": "Cookie settings",
       "user_agreement": "User Agreement"
     }
   },

@@ -2,11 +2,13 @@
 
 import Title from "@/components/Title";
 import Button from "@/components/UI/buttons/Buttons";
+import ConsentCheckbox from "@/components/UI/form/ConsentCheckbox";
 import Wrapper from "@/components/Wrapper";
 import { sendContactForm } from "@/services/contactService";
 import Turnstile from "@/components/UI/turnstile/Turnstile";
 import { useRef, useState } from "react";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 
 const ContactUs = ({ locale }) => {
   const [formData, setFormData] = useState({
@@ -19,6 +21,8 @@ const ContactUs = ({ locale }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [captchaToken, setCaptchaToken] = useState(null);
   const captchaRef = useRef(null);
+  const [consent, setConsent] = useState(false);
+  const t = useTranslations("Consent");
 
   const handleChange = e => {
     const { name, value } = e.target;
@@ -49,12 +53,17 @@ const ContactUs = ({ locale }) => {
       newErrors.message = locale === "en" ? "Minimum 10 characters" : "Мінімум 10 символів";
     }
 
+    if (!consent) {
+      newErrors.consent = t("required");
+    }
+
     return newErrors;
   };
 
   const resetForm = () => {
     setFormData({ name: "", email: "", message: "", website: "" });
     setErrors({});
+    setConsent(false);
   };
 
   const handleSubmit = async e => {
@@ -75,7 +84,7 @@ const ContactUs = ({ locale }) => {
 
     setIsSubmitting(true);
     try {
-      await sendContactForm({ ...formData, turnstileToken: captchaToken });
+      await sendContactForm({ ...formData, consent, turnstileToken: captchaToken });
 
       resetForm();
       toast.success(
@@ -216,6 +225,23 @@ const ContactUs = ({ locale }) => {
             aria-hidden="true"
             className="absolute -left-[9999px] opacity-0 pointer-events-none"
           />
+
+          <div>
+            <ConsentCheckbox
+              id="contact-consent"
+              checked={consent}
+              invalid={!!errors.consent}
+              onChange={value => {
+                setConsent(value);
+                setErrors(prev => ({ ...prev, consent: "" }));
+              }}
+            />
+            {errors.consent && (
+              <span role="alert" className="text-red text-sm italic">
+                {errors.consent}
+              </span>
+            )}
+          </div>
 
           <Turnstile ref={captchaRef} onToken={setCaptchaToken} className="mx-auto" />
 

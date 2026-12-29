@@ -13,7 +13,7 @@ export default function CspClearButton({ disabled }: { disabled: boolean }) {
   const [busy, setBusy] = useState(false);
 
   const handleClick = async () => {
-    if (!token || !window.confirm("Видалити всі CSP-звіти?")) return;
+    if (!token || !window.confirm("Видалити всі CSP-звіти? Відновити їх буде неможливо.")) return;
     setBusy(true);
     try {
       await axios.delete(`${BaseURL}csp-report`, {
