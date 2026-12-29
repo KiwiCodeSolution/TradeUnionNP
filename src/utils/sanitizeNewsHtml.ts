@@ -1,4 +1,5 @@
 import DOMPurify from "isomorphic-dompurify";
+import { YOUTUBE_ALLOW, youtubeFacade } from "@/utils/youtubeFacade";
 
 // iframe пропускаємо лише з відеохостингу: довільна чужа сторінка в новині = фішинг
 const TRUSTED_VIDEO_SRC = /^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com)\/embed\//i;
@@ -21,6 +22,15 @@ export function sanitizeNewsHtml(html: string): string {
   // перша зазвичай у першому екрані (LCP), її не відкладаємо
   let imageIndex = 0;
   DOMPurify.addHook("afterSanitizeAttributes", node => {
+    // відео завантажується лише після кліку (Політика конфіденційності, п. 2.4)
+    if (node.tagName === "IFRAME") {
+      const facade = youtubeFacade(node.getAttribute("src") || "", "Дивитися відео на YouTube");
+      if (facade) {
+        node.setAttribute("srcdoc", facade);
+        node.setAttribute("allow", YOUTUBE_ALLOW);
+        node.removeAttribute("src");
+      }
+    }
     if (node.tagName === "IMG") {
       if (imageIndex++ > 0) node.setAttribute("loading", "lazy");
       node.setAttribute("decoding", "async");

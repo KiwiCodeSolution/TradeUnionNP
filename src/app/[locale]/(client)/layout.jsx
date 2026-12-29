@@ -1,4 +1,4 @@
-import Analytics from "@/components/Analytics";
+import CookieConsent from "@/components/CookieConsent";
 import Header from "@/components/Header.jsx";
 import Footer from "@/components/sections/footer/Footer";
 
@@ -41,7 +41,6 @@ export default async function RootLayout({ children, params: { locale } }) {
   return (
     <html lang={locale} className="h-full">
       <body className={`${roboto.className} min-h-screen flex flex-col`}>
-        <Analytics nonce={headers().get("x-nonce") ?? undefined} />
         <NextIntlClientProvider messages={messages}>
           <div className="flex flex-col min-h-screen ">
             <Header locale={locale} contacts={initialContacts} />
@@ -51,6 +50,7 @@ export default async function RootLayout({ children, params: { locale } }) {
             <ButtonsWrapper locale={locale} contacts={initialContacts} />
             <Footer locale={locale} />
           </div>
+          <CookieConsent nonce={headers().get("x-nonce") ?? undefined} />
           <Toaster />
           <div id="modal-root"></div>
         </NextIntlClientProvider>

@@ -1,4 +1,6 @@
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 import Wrapper from "@/components/Wrapper";
+import { PRIVACY_PATH } from "@/constants/consent";
 import LogoFooterUA from "@/images/logo_bottom.svg";
 import LogoFooterEn from "@/images/logo_bottom_eng.svg";
 import { useTranslations } from "next-intl";
@@ -66,12 +68,24 @@ const Footer = ({ locale }) => {
           <p className="text-[15px] md:text-lg text-grey">
             ©<span>{year}</span>, {t(`HomePage.footer.rights`)}
           </p>
-          <Link
-            href="/uhoda-korystuvacha"
-            className="tap-area text-[15px] text-red underline underline-offset-1 hover:underline-offset-4"
-          >
-            {t(`HomePage.footer.user_agreement`)}
-          </Link>
+          <div className="flex flex-col md:flex-row items-center gap-3 md:gap-6">
+            <Link
+              href={PRIVACY_PATH}
+              className="tap-area text-[15px] text-red underline underline-offset-1 hover:underline-offset-4"
+            >
+              {t(`HomePage.footer.privacy_policy`)}
+            </Link>
+            <CookieSettingsButton
+              label={t(`HomePage.footer.cookie_settings`)}
+              className="tap-area text-[15px] text-red underline underline-offset-1 hover:underline-offset-4"
+            />
+            <Link
+              href="/uhoda-korystuvacha"
+              className="tap-area text-[15px] text-red underline underline-offset-1 hover:underline-offset-4"
+            >
+              {t(`HomePage.footer.user_agreement`)}
+            </Link>
+          </div>
         </div>
       </Wrapper>
     </footer>
