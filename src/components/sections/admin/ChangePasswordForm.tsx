@@ -22,6 +22,8 @@ export default function ChangePasswordForm() {
   const { token, username } = useAuth();
   const [form, setForm] = useState(EMPTY_FORM);
   const [busy, setBusy] = useState(false);
+  // нове значення перестворює поля: після збереження пароль знову прихований
+  const [savedCount, setSavedCount] = useState(0);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -34,6 +36,7 @@ export default function ChangePasswordForm() {
     try {
       await changeOwnPassword(form.current, form.next, token);
       setForm(EMPTY_FORM);
+      setSavedCount(n => n + 1);
       toast.success("Пароль змінено");
     } catch (error) {
       toast.error(apiErrorMessage(error));
@@ -59,6 +62,7 @@ export default function ChangePasswordForm() {
             {label}
           </label>
           <PasswordInput
+            key={savedCount}
             id={`password-${name}`}
             name={name}
             className={fieldClass}

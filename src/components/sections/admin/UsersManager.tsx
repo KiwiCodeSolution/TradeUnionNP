@@ -30,6 +30,8 @@ export default function UsersManager({ initialUsers }: { initialUsers: AdminUser
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<UserFormValues>(EMPTY_FORM);
   const [busy, setBusy] = useState(false);
+  // нове значення перестворює поле пароля: після збереження воно знову приховане
+  const [resetCount, setResetCount] = useState(0);
 
   const isEditing = editingId !== null;
 
@@ -51,6 +53,7 @@ export default function UsersManager({ initialUsers }: { initialUsers: AdminUser
   const resetForm = () => {
     setEditingId(null);
     setForm(EMPTY_FORM);
+    setResetCount(n => n + 1);
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -202,7 +205,7 @@ export default function UsersManager({ initialUsers }: { initialUsers: AdminUser
               {isEditing ? "Новий пароль (порожнє — не змінювати)" : "Пароль"}
             </label>
             <PasswordInput
-              key={editingId ?? "new"}
+              key={`${editingId ?? "new"}-${resetCount}`}
               id="user-password"
               name="password"
               className={fieldClass}
