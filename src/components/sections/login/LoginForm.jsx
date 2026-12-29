@@ -3,6 +3,7 @@
 import { Hide, Show } from "@/components/icons/IconsComponents";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { signIn } from "next-auth/react";
 import Loader from "@/components/UI/loader/Loader";
 import toast from "react-hot-toast";
@@ -101,6 +102,9 @@ const LoginForm = () => {
       >
         Вхід
       </button>
+      <Link href="/uk/forgot-password" className="-mt-4 text-center text-red underline">
+        Забули пароль?
+      </Link>
     </form>
   );
 };
