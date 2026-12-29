@@ -26,6 +26,15 @@ export async function deleteUser(id: string, token: string): Promise<void> {
   await axios.delete(`${BaseURL}user/${id}`, auth(token));
 }
 
+// Власний пароль — для будь-якого адміна
+export async function changeOwnPassword(
+  currentPassword: string,
+  newPassword: string,
+  token: string
+): Promise<void> {
+  await axios.put(`${BaseURL}auth/password`, { currentPassword, newPassword }, auth(token));
+}
+
 // Текст помилки бека (рядок або масив від ValidationPipe) для toast
 export function apiErrorMessage(error: unknown): string {
   const message = axios.isAxiosError(error) ? error.response?.data?.message : undefined;

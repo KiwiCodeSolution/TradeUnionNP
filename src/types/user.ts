@@ -5,7 +5,6 @@ export interface AdminUser {
   _id: string;
   username: string;
   email: string;
-  phone: string;
   // у старих записах поля немає → admin
   role?: UserRole;
 }
@@ -13,7 +12,6 @@ export interface AdminUser {
 export interface UserFormValues {
   username: string;
   email: string;
-  phone: string;
   role: UserRole;
   // при редагуванні порожній = не змінювати
   password: string;
