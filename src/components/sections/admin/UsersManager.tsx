@@ -6,11 +6,11 @@ import useAuth from "@/hooks/useAuth";
 import { signOutToSignin } from "@/lib/api/signOutToSignin";
 import { apiErrorMessage, createUser, deleteUser, updateUser } from "@/services/usersService";
 import { MIN_PASSWORD_LENGTH, type AdminUser, type UserFormValues } from "@/types/user";
+import PasswordInput from "./PasswordInput";
 
 const EMPTY_FORM: UserFormValues = {
   username: "",
   email: "",
-  phone: "",
   role: "admin",
   password: "",
 };
@@ -43,7 +43,6 @@ export default function UsersManager({ initialUsers }: { initialUsers: AdminUser
     setForm({
       username: user.username,
       email: user.email,
-      phone: user.phone,
       role: user.role ?? "admin",
       password: "",
     });
@@ -110,9 +109,6 @@ export default function UsersManager({ initialUsers }: { initialUsers: AdminUser
               Email
             </th>
             <th scope="col" className="py-2 pr-4">
-              Телефон
-            </th>
-            <th scope="col" className="py-2 pr-4">
               Роль
             </th>
             <th scope="col" className="py-2">
@@ -130,7 +126,6 @@ export default function UsersManager({ initialUsers }: { initialUsers: AdminUser
                 )}
               </td>
               <td className="py-3 pr-4">{user.email}</td>
-              <td className="py-3 pr-4">{user.phone}</td>
               <td className="py-3 pr-4">{ROLE_LABELS[user.role ?? "admin"]}</td>
               <td className="py-3">
                 <div className="flex justify-end gap-x-3">
@@ -191,19 +186,6 @@ export default function UsersManager({ initialUsers }: { initialUsers: AdminUser
             />
           </label>
           <label className="flex flex-col gap-y-2">
-            <span className="text-lg font-semibold">Телефон</span>
-            <input
-              name="phone"
-              type="tel"
-              className={fieldClass}
-              value={form.phone}
-              onChange={handleChange}
-              required
-              maxLength={30}
-              autoComplete="off"
-            />
-          </label>
-          <label className="flex flex-col gap-y-2">
             <span className="text-lg font-semibold">Роль</span>
             <select
               name="role"
@@ -215,13 +197,14 @@ export default function UsersManager({ initialUsers }: { initialUsers: AdminUser
               <option value="root">{ROLE_LABELS.root}</option>
             </select>
           </label>
-          <label className="flex flex-col gap-y-2 col-span-2">
-            <span className="text-lg font-semibold">
+          <div className="flex flex-col gap-y-2 col-span-2">
+            <label htmlFor="user-password" className="text-lg font-semibold">
               {isEditing ? "Новий пароль (порожнє — не змінювати)" : "Пароль"}
-            </span>
-            <input
+            </label>
+            <PasswordInput
+              key={editingId ?? "new"}
+              id="user-password"
               name="password"
-              type="password"
               className={fieldClass}
               value={form.password}
               onChange={handleChange}
@@ -231,7 +214,7 @@ export default function UsersManager({ initialUsers }: { initialUsers: AdminUser
               autoComplete="new-password"
             />
             <span className="text-sm text-gray-500">Щонайменше {MIN_PASSWORD_LENGTH} символів</span>
-          </label>
+          </div>
         </div>
 
         <div className="flex gap-x-5">
