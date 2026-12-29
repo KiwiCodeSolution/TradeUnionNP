@@ -84,7 +84,7 @@ const ContactUs = ({ locale }) => {
 
     setIsSubmitting(true);
     try {
-      await sendContactForm({ ...formData, turnstileToken: captchaToken });
+      await sendContactForm({ ...formData, consent, turnstileToken: captchaToken });
 
       resetForm();
       toast.success(

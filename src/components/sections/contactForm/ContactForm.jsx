@@ -60,6 +60,7 @@ const ContactForm = ({ onFormSubmit, section, inputStyle, placeholder, errors, b
         const res = await joinUp({
           region: selectedOption,
           phone,
+          consent,
           website,
           turnstileToken: captchaToken,
         });
